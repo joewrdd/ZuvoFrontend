@@ -20,7 +20,7 @@ class ConstantColors {
 
   // Background Colors
   static const Color light = Color(0xFFF6F6F6);
-  static const Color dark = Color(0xFF080A12);
+  static const Color dark = Color.fromARGB(255, 6, 7, 14);
   static const Color primaryBackground = Color(0xFFF3F5FF);
 
   // Background Container Colors

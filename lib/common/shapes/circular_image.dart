@@ -1,0 +1,254 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:image/image.dart' as img;
+import 'package:zuvo/utils/constants/colors.dart';
+import 'package:zuvo/utils/constants/sizes.dart';
+
+class CustomCircularImage extends StatefulWidget {
+  const CustomCircularImage({
+    super.key,
+    this.fit = BoxFit.cover,
+    required this.image,
+    this.isNetworkImage = false,
+    this.overlayColor,
+    this.backgroundColor,
+    this.width = 55,
+    this.height = 55,
+    this.padding = ConstantSizes.sm,
+    this.radius = 100,
+    this.circularRadius = 100,
+    this.useImageColors = false,
+    this.blurIntensity = 5.0,
+  });
+
+  final BoxFit? fit;
+  final String image;
+  final bool isNetworkImage;
+  final Color? overlayColor;
+  final Color? backgroundColor;
+  final double width, height, padding, radius, circularRadius;
+  final bool useImageColors;
+  final double blurIntensity;
+
+  @override
+  State<CustomCircularImage> createState() => _CustomCircularImageState();
+}
+
+class _CustomCircularImageState extends State<CustomCircularImage> {
+  Color? _dominantColor;
+  Color? _secondaryColor;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.useImageColors) {
+      _extractColors();
+    } else {
+      _isLoading = false;
+    }
+  }
+
+  @override
+  void didUpdateWidget(CustomCircularImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Re-extract colors if image or useImageColors property changed
+    if (widget.image != oldWidget.image ||
+        widget.useImageColors != oldWidget.useImageColors ||
+        widget.isNetworkImage != oldWidget.isNetworkImage) {
+      if (widget.useImageColors) {
+        setState(() {
+          _isLoading = true;
+        });
+        _extractColors();
+      } else {
+        setState(() {
+          _dominantColor = null;
+          _secondaryColor = null;
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _extractColors() async {
+    try {
+      Uint8List bytes;
+
+      if (widget.isNetworkImage) {
+        // For network images, we'll use a simpler approach
+        setState(() {
+          _dominantColor = _getColorFromImageName(widget.image);
+          _secondaryColor = _dominantColor?.withOpacity(0.7);
+          _isLoading = false;
+        });
+        return;
+      }
+
+      // Load asset image
+      final ByteData data = await rootBundle.load(widget.image);
+      bytes = data.buffer.asUint8List();
+
+      // Decode image
+      final img.Image? decodedImage = img.decodeImage(bytes);
+      if (decodedImage == null) {
+        _setFallbackColors();
+        return;
+      }
+
+      // Sample colors from different parts of the image
+      final colors = <Color>[];
+      final width = decodedImage.width;
+      final height = decodedImage.height;
+
+      // Sample from center and corners
+      final samplePoints = [
+        [width ~/ 2, height ~/ 2], // center
+        [width ~/ 4, height ~/ 4], // top-left area
+        [3 * width ~/ 4, height ~/ 4], // top-right area
+        [width ~/ 4, 3 * height ~/ 4], // bottom-left area
+        [3 * width ~/ 4, 3 * height ~/ 4], // bottom-right area
+      ];
+
+      for (final point in samplePoints) {
+        final pixel = decodedImage.getPixel(point[0], point[1]);
+        final color = Color.fromARGB(
+          pixel.a.toInt(),
+          pixel.r.toInt(),
+          pixel.g.toInt(),
+          pixel.b.toInt(),
+        );
+        colors.add(color);
+      }
+
+      // Find the most vibrant color
+      Color dominantColor = colors.first;
+      double maxSaturation = 0;
+
+      for (final color in colors) {
+        final hsl = HSLColor.fromColor(color);
+        if (hsl.saturation > maxSaturation) {
+          maxSaturation = hsl.saturation;
+          dominantColor = color;
+        }
+      }
+
+      setState(() {
+        _dominantColor = dominantColor;
+        _secondaryColor =
+            HSLColor.fromColor(dominantColor)
+                .withSaturation(
+                  (HSLColor.fromColor(dominantColor).saturation * 0.7),
+                )
+                .withLightness(
+                  (HSLColor.fromColor(dominantColor).lightness * 0.8),
+                )
+                .toColor();
+        _isLoading = false;
+      });
+    } catch (e) {
+      _setFallbackColors();
+    }
+  }
+
+  void _setFallbackColors() {
+    setState(() {
+      _dominantColor = _getColorFromImageName(widget.image);
+      _secondaryColor = _dominantColor?.withOpacity(0.7);
+      _isLoading = false;
+    });
+  }
+
+  Color _getColorFromImageName(String imagePath) {
+    // Simple color mapping based on common image names/paths
+    final path = imagePath.toLowerCase();
+    if (path.contains('red')) return Colors.red;
+    if (path.contains('blue')) return Colors.blue;
+    if (path.contains('green')) return Colors.green;
+    if (path.contains('yellow')) return Colors.yellow;
+    if (path.contains('purple')) return Colors.purple;
+    if (path.contains('orange')) return Colors.orange;
+    if (path.contains('pink')) return Colors.pink;
+    if (path.contains('icon') || path.contains('logo'))
+      return ConstantColors.primary;
+
+    // Default colors based on app theme
+    return ConstantColors.primary;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.useImageColors && _isLoading) {
+      return Container(
+        width: widget.width,
+        height: widget.height,
+        decoration: BoxDecoration(
+          color: Colors.grey.withOpacity(0.3),
+          borderRadius: BorderRadius.circular(widget.circularRadius),
+        ),
+        child: const Center(
+          child: SizedBox(
+            width: 20,
+            height: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+      );
+    }
+
+    final backgroundColor =
+        widget.useImageColors
+            ? (_dominantColor ?? ConstantColors.primary)
+            : (widget.backgroundColor ?? ConstantColors.white);
+
+    return Container(
+      width: widget.width,
+      height: widget.height,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(widget.circularRadius),
+        gradient:
+            widget.useImageColors && _dominantColor != null
+                ? RadialGradient(
+                  center: Alignment.center,
+                  radius: 1.5,
+                  colors: [
+                    _dominantColor!.withOpacity(0.8),
+                    (_secondaryColor ?? _dominantColor!).withOpacity(0.6),
+                    _dominantColor!.withOpacity(0.4),
+                    _dominantColor!.withOpacity(0.2),
+                  ],
+                  stops: const [0.0, 0.4, 0.7, 1.0],
+                )
+                : null,
+        color: widget.useImageColors ? null : backgroundColor,
+        boxShadow:
+            widget.useImageColors && _dominantColor != null
+                ? [
+                  BoxShadow(
+                    color: _dominantColor!.withOpacity(0.3),
+                    blurRadius: widget.blurIntensity,
+                    spreadRadius: 2,
+                    offset: const Offset(0, 2),
+                  ),
+                ]
+                : null,
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(widget.padding),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(widget.radius),
+          child: Image(
+            fit: widget.fit,
+            width: double.infinity,
+            height: double.infinity,
+            image:
+                widget.isNetworkImage
+                    ? NetworkImage(widget.image)
+                    : AssetImage(widget.image) as ImageProvider,
+            color: widget.overlayColor,
+          ),
+        ),
+      ),
+    );
+  }
+}

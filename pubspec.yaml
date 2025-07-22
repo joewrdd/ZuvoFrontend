@@ -46,6 +46,10 @@ dependencies:
   heroicons: ^0.11.0
   eva_icons_flutter: ^3.1.0
   gradient_icon: ^2.0.9
+  flutter_svg: ^2.2.0
+  shadcn_ui: ^0.28.1
+  flutter_slidable: ^4.0.0
+  flutter_vector_icons: ^2.0.0
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
