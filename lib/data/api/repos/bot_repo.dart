@@ -1,0 +1,175 @@
+import '../api_client.dart';
+import '../exceptions.dart';
+
+class BotRepository {
+  final ApiClient _apiClient = ApiClient();
+
+  // =====================
+  // CHAT ENDPOINTS
+  // =====================
+
+  // POST /bot/chat
+  Future<Map<String, dynamic>> chatWithRecommendationBot({
+    required String message,
+  }) async {
+    try {
+      final response = await _apiClient.post(
+        'bot/chat',
+        data: {'message': message},
+      );
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // POST /bot/buddy/chat
+  Future<Map<String, dynamic>> chatWithBuddyBot({
+    required String message,
+  }) async {
+    try {
+      final response = await _apiClient.post(
+        'bot/buddy/chat',
+        data: {'message': message},
+      );
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // POST /bot/unified/chat
+  Future<Map<String, dynamic>> chatWithUnifiedBot({
+    required String botType, // "recommendation" or "buddy"
+    required String message,
+  }) async {
+    try {
+      final response = await _apiClient.post(
+        'bot/unified/chat',
+        data: {'bot_type': botType, 'message': message},
+      );
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // GET /bot/health
+  Future<Map<String, dynamic>> getBotHealthCheck() async {
+    try {
+      final response = await _apiClient.get('bot/health');
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // =====================
+  // BUDDY BOT SPECIFIC
+  // =====================
+
+  // POST /bot/buddy/clear
+  Future<Map<String, dynamic>> clearBuddyConversation() async {
+    try {
+      final response = await _apiClient.post('bot/buddy/clear');
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // GET /bot/buddy/summary
+  Future<Map<String, dynamic>> getBuddyConversationSummary() async {
+    try {
+      final response = await _apiClient.get('bot/buddy/summary');
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // =====================
+  // CONVERSATION MANAGEMENT
+  // =====================
+
+  // GET /bot/conversations
+  Future<Map<String, dynamic>> getUserConversations() async {
+    try {
+      final response = await _apiClient.get('bot/conversations');
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // GET /bot/conversations/{conversation_id}/messages
+  Future<Map<String, dynamic>> getConversationMessages(
+    String conversationId,
+  ) async {
+    try {
+      final response = await _apiClient.get(
+        'bot/conversations/$conversationId/messages',
+      );
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // DELETE /bot/conversations/{conversation_id}
+  Future<Map<String, dynamic>> deleteConversation(String conversationId) async {
+    try {
+      final response = await _apiClient.delete(
+        'bot/conversations/$conversationId',
+      );
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // =====================
+  // BOT SETTINGS
+  // =====================
+
+  // GET /bot/me
+  Future<Map<String, dynamic>> getMyBot() async {
+    try {
+      final response = await _apiClient.get('bot/me');
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // PUT /bot/me
+  Future<Map<String, dynamic>> updateMyBot({
+    String? name,
+    String? personality,
+    String? currentMode,
+    bool? isActive,
+    Map<String, dynamic>? settings,
+  }) async {
+    try {
+      final Map<String, dynamic> data = {};
+
+      if (name != null) data['name'] = name;
+      if (personality != null) data['personality'] = personality;
+      if (currentMode != null) data['current_mode'] = currentMode;
+      if (isActive != null) data['is_active'] = isActive;
+      if (settings != null) data['settings'] = settings;
+
+      final response = await _apiClient.put('bot/me', data: data);
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  Exception _handleError(dynamic error) {
+    if (error is AppException) {
+      return error;
+    }
+    return FetchDataException('An unexpected error occurred: $error');
+  }
+}
