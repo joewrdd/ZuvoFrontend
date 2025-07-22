@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:zuvo/ui/main/views/auth/screens/register/register.dart';
 import '../bin/general_bindings.dart';
 import '../routes/app_routes.dart';
 import '../utils/theme/theme.dart';
-import 'ui/main/views/home/home.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 Future<void> main() async {
@@ -14,6 +14,7 @@ Future<void> main() async {
   await GetStorage.init();
 
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+  FlutterNativeSplash.remove();
   runApp(const RootApp());
 }
 
@@ -30,7 +31,7 @@ class RootApp extends StatelessWidget {
       darkTheme: AppTheme.darkTheme,
       initialBinding: GeneralBindings(),
       getPages: AppRoutes.pages,
-      home: const HomeScreen(),
+      home: const RegisterScreen(),
     );
   }
 }

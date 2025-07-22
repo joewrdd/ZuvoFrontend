@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 
 class ConstantColors {
   // App Theme Colors
-  static const Color primary = Color(0xFF111111);
-  static const Color secondary = Color(0xFF222222);
-  static const Color thirdly = Color(0xFF333333);
-  static const Color fourth = Color(0xFF444444);
+  static const Color primary = Color(0xFF89C7EB);
+  static const LinearGradient secondary = LinearGradient(
+    colors: [Color(0xFFFF69B4), Color(0xFF0CC0DF)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+  static const Color thirdly = Color(0xFFA6A6A6);
+  static const Color fourthDark = Color(0xFF1A1D23);
+  static const Color fourthLight = Color(0xFFEDEDED);
   static const Color accent = Color(0xFF555555);
 
   // Text Colors
@@ -15,7 +20,7 @@ class ConstantColors {
 
   // Background Colors
   static const Color light = Color(0xFFF6F6F6);
-  static const Color dark = Color(0xFF272727);
+  static const Color dark = Color(0xFF080A12);
   static const Color primaryBackground = Color(0xFFF3F5FF);
 
   // Background Container Colors
@@ -37,6 +42,7 @@ class ConstantColors {
   static const Color warning = Color(0xFFF57C00);
 
   // Neutral Shades
+  static const Color darkBlack = Color(0xFF080A12);
   static const Color black = Color(0xFF232323);
   static const Color darkerGrey = Color(0xFF4F4F4F);
   static const Color darkGrey = Color(0xFF939393);

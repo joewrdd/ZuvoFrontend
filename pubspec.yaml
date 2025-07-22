@@ -73,14 +73,29 @@ flutter:
     - assets/designs/
     - assets/app/
 
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
+  fonts:
+    - family: SFProDisplay
+      fonts:
+        - asset: assets/fonts/SF/SFPRODISPLAYREGULAR.otf
+        - asset: assets/fonts/SF/SFPRODISPLAYMEDIUM.otf
+          weight: 500
+        - asset: assets/fonts/SF/SFPRODISPLAYBOLD.otf
+          weight: 700
+        - asset: assets/fonts/SF/SFPRODISPLAYLIGHTITALIC.otf
+          weight: 300
+          style: italic
+        - asset: assets/fonts/SF/SFPRODISPLAYTHINITALIC.otf
+          weight: 100
+          style: italic
+        - asset: assets/fonts/SF/SFPRODISPLAYULTRALIGHTITALIC.otf
+          weight: 200
+          style: italic
+        - asset: assets/fonts/SF/SFPRODISPLAYSEMIBOLDITALIC.otf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/SF/SFPRODISPLAYHEAVYITALIC.otf
+          weight: 800
+          style: italic
+        - asset: assets/fonts/SF/SFPRODISPLAYBLACKITALIC.otf
+          weight: 900
+          style: italic
