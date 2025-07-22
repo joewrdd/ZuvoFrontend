@@ -31,16 +31,16 @@ class TappableContainerAnimated extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                width: 400,
-                height: 40,
+                width: 415,
+                height: 42,
                 alignment: Alignment.center,
                 padding: EdgeInsets.symmetric(
-                  horizontal: ConstantSizes.defaultSpace - 10,
+                  horizontal: ConstantSizes.defaultSpace,
                 ),
                 decoration: BoxDecoration(
                   color: ConstantColors.primary.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(
-                    ConstantSizes.borderRadiusLg + 5,
+                    ConstantSizes.borderRadiusLg + 10,
                   ),
                 ),
                 child: Center(
@@ -50,8 +50,8 @@ class TappableContainerAnimated extends StatelessWidget {
                       color: ConstantColors.textWhite,
                       fontFamily: 'SFProDisplay',
                       letterSpacing: -0.25,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w300,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),

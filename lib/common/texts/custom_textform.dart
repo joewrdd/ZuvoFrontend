@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
 
 class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({
@@ -49,6 +50,7 @@ class CustomTextFormField extends StatelessWidget {
   final AutovalidateMode? autovalidateMode;
   @override
   Widget build(BuildContext context) {
+    final isDark = HelperFunctions.isDarkMode(context);
     return TextFormField(
       controller: controller,
       validator: validator,
@@ -71,10 +73,13 @@ class CustomTextFormField extends StatelessWidget {
         contentPadding: EdgeInsets.only(
           left: ConstantSizes.defaultSpace - 10,
           right: ConstantSizes.defaultSpace - 10,
-          top: isDescription ? 30 : 10,
-          bottom: 10,
+          top: isDescription ? 30 : 18,
+          bottom: 18,
         ),
-        fillColor: ConstantColors.thirdly.withValues(alpha: 0.1),
+        fillColor:
+            isDark
+                ? ConstantColors.thirdly.withValues(alpha: 0.1)
+                : ConstantColors.thirdly.withValues(alpha: 0.1),
         filled: true,
         floatingLabelBehavior: FloatingLabelBehavior.never,
         label: Column(
@@ -88,7 +93,10 @@ class CustomTextFormField extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w300,
                 letterSpacing: -0.25,
-                color: ConstantColors.textWhite.withValues(alpha: 0.55),
+                color:
+                    isDark
+                        ? ConstantColors.textWhite.withValues(alpha: 0.55)
+                        : ConstantColors.darkBlack.withValues(alpha: 0.55),
               ),
             ),
             SizedBox(height: 5),
@@ -99,35 +107,56 @@ class CustomTextFormField extends StatelessWidget {
                 fontSize: 10,
                 fontWeight: FontWeight.w300,
                 letterSpacing: -0.25,
-                color: ConstantColors.textWhite.withValues(alpha: 0.35),
+                color:
+                    isDark
+                        ? ConstantColors.textWhite.withValues(alpha: 0.35)
+                        : ConstantColors.darkBlack.withValues(alpha: 0.35),
               ),
             ),
           ],
         ),
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
-            color: ConstantColors.thirdly.withValues(alpha: 0.2),
+            color:
+                isDark
+                    ? ConstantColors.thirdly.withValues(alpha: 0.1)
+                    : ConstantColors.thirdly.withValues(alpha: 0.3),
             width: 1,
           ),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(15),
+          gapPadding: 10,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color:
+                isDark
+                    ? ConstantColors.white.withValues(alpha: 0.25)
+                    : ConstantColors.darkBlack.withValues(alpha: 0.45),
+            width: 1,
+          ),
+          borderRadius: BorderRadius.circular(15),
           gapPadding: 10,
         ),
         border: OutlineInputBorder(
           borderSide: BorderSide(
-            color: ConstantColors.primary.withValues(alpha: 0.4),
+            color:
+                isDark
+                    ? ConstantColors.primary.withValues(alpha: 0.1)
+                    : ConstantColors.primary.withValues(alpha: 0.1),
             width: 1,
           ),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(15),
           gapPadding: 10,
         ),
       ),
-      cursorColor: ConstantColors.fourthLight,
+      cursorColor:
+          isDark ? ConstantColors.fourthLight : ConstantColors.darkBlack,
       style: TextStyle(
         fontFamily: 'SFProDisplay',
         fontSize: 12,
         fontWeight: FontWeight.w300,
         letterSpacing: -0.25,
-        color: ConstantColors.textWhite,
+        color: isDark ? ConstantColors.textWhite : ConstantColors.darkBlack,
       ),
     );
   }

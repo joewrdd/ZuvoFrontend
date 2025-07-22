@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:zuvo/common/buttons/tappable_container.dart';
+import 'package:zuvo/common/texts/custom_textform.dart';
+import 'package:zuvo/ui/main/views/auth/screens/register/widgets/or_divider.dart';
+import 'package:zuvo/ui/main/views/auth/screens/register/widgets/social_auth_buttons.dart';
+import 'package:zuvo/ui/main/views/auth/screens/register/widgets/switch_login.dart';
+import 'package:zuvo/ui/main/views/auth/screens/register/widgets/user_policy.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
@@ -12,56 +18,81 @@ class RegisterScreen extends StatelessWidget {
     final isDark = HelperFunctions.isDarkMode(context);
     return Scaffold(
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.asset(
-              ConstantImages.msgIcon,
-              width: 90,
-              height: 90,
-              fit: BoxFit.contain,
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          const SizedBox(height: 130),
+          Image.asset(
+            ConstantImages.msgIcon,
+            width: 90,
+            height: 90,
+            fit: BoxFit.contain,
+          ),
+          const SizedBox(height: ConstantSizes.spaceBtwItems),
+          Text(
+            'Hi new friend, I\'m Zuv',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: isDark ? ConstantColors.light : ConstantColors.darkBlack,
+              fontFamily: 'SFProDisplay',
+              letterSpacing: -0.9,
+              wordSpacing: 0.01,
             ),
-            const SizedBox(height: ConstantSizes.spaceBtwItems),
-            Text(
-              'Hi new friend, I\'m Zuv',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: isDark ? ConstantColors.light : ConstantColors.darkBlack,
-                fontFamily: 'SFProDisplay',
-                letterSpacing: -0.9,
-                wordSpacing: 0.01,
-              ),
+          ),
+          Text(
+            'welcome to Zuvo',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: isDark ? ConstantColors.light : ConstantColors.darkBlack,
+              fontFamily: 'SFProDisplay',
+              letterSpacing: -0.9,
+              wordSpacing: 0.01,
             ),
-            Text(
-              'welcome to Zuvo',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: isDark ? ConstantColors.light : ConstantColors.darkBlack,
-                fontFamily: 'SFProDisplay',
-                letterSpacing: -0.9,
-                wordSpacing: 0.01,
-              ),
+          ),
+          const SizedBox(height: ConstantSizes.spaceBtwItems + 5),
+          Text(
+            'Enter your email to get started',
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w400,
+              color:
+                  isDark
+                      ? ConstantColors.fourthLight
+                      : ConstantColors.fourthDark,
+              fontFamily: 'SFProDisplay',
+              letterSpacing: -0.9,
+              wordSpacing: 0.01,
             ),
-            const SizedBox(height: ConstantSizes.spaceBtwItems + 5),
-            Text(
-              'Enter your email to get started',
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w400,
-                color:
-                    isDark
-                        ? ConstantColors.fourthLight
-                        : ConstantColors.fourthDark,
-                fontFamily: 'SFProDisplay',
-                letterSpacing: -0.9,
-                wordSpacing: 0.01,
-              ),
+          ),
+          const SizedBox(height: ConstantSizes.spaceBtwItems + 5),
+          Padding(
+            padding: const EdgeInsets.only(
+              left: ConstantSizes.defaultSpace / 2,
+              right: ConstantSizes.defaultSpace / 2,
             ),
-          ],
-        ),
+            child: CustomTextFormField(
+              title: 'Email',
+              example: 'example@gmail.com',
+            ),
+          ),
+          const SizedBox(height: ConstantSizes.spaceBtwInputFields + 5),
+          TappableContainerAnimated(
+            title: 'Continue',
+            onTap: () {},
+            icon: Icons.abc,
+          ),
+          const SizedBox(height: ConstantSizes.spaceBtwInputFields + 5),
+          const UserPolicyWidget(),
+          const SizedBox(height: ConstantSizes.spaceBtwSections * 1.5),
+          const OrDividerWidget(),
+          const SizedBox(height: ConstantSizes.spaceBtwSections * 1.5),
+          const SocialAuthButtonsWidget(),
+          const SizedBox(height: ConstantSizes.spaceBtwSections * 5.5),
+
+          const SwitchLoginWidget(),
+        ],
       ),
     );
   }
