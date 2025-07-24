@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
 
 class CustomAuthFormField extends StatelessWidget {
   const CustomAuthFormField({
@@ -23,7 +24,10 @@ class CustomAuthFormField extends StatelessWidget {
   final bool isPassword;
   @override
   Widget build(BuildContext context) {
+    final isDark = HelperFunctions.isDarkMode(context);
     return TextFormField(
+      cursorColor:
+          isDark ? ConstantColors.fourthLight : ConstantColors.fourthDark,
       keyboardType:
           isPassword ? TextInputType.visiblePassword : TextInputType.text,
       obscureText: isPassword,
@@ -31,8 +35,8 @@ class CustomAuthFormField extends StatelessWidget {
         contentPadding: EdgeInsets.only(
           left: ConstantSizes.defaultSpace - 10,
           right: ConstantSizes.defaultSpace - 10,
-          top: isDescription ? 30 : 10,
-          bottom: 10,
+          top: isDescription ? 30 : 17,
+          bottom: 17,
         ),
         prefixIcon: Icon(icon, color: iconColor, size: iconSize),
         suffixIcon:
@@ -40,7 +44,7 @@ class CustomAuthFormField extends StatelessWidget {
                 ? Icon(
                   Icons.visibility_off_outlined,
                   color: ConstantColors.textWhite,
-                  size: 20,
+                  size: 16,
                 )
                 : null,
         fillColor: ConstantColors.thirdly.withValues(alpha: 0.1),
@@ -59,10 +63,13 @@ class CustomAuthFormField extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w300,
                 letterSpacing: -0.25,
-                color: ConstantColors.textWhite,
+                color:
+                    isDark
+                        ? ConstantColors.textWhite
+                        : ConstantColors.darkBlack,
               ),
             ),
-            if (example.isNotEmpty) SizedBox(height: 5),
+            if (example.isNotEmpty) const SizedBox(height: 5),
             Text(
               example,
               style: TextStyle(
@@ -70,7 +77,10 @@ class CustomAuthFormField extends StatelessWidget {
                 fontSize: 10,
                 fontWeight: FontWeight.w300,
                 letterSpacing: -0.25,
-                color: ConstantColors.textWhite.withValues(alpha: 0.35),
+                color:
+                    isDark
+                        ? ConstantColors.textWhite.withValues(alpha: 0.35)
+                        : ConstantColors.darkBlack.withValues(alpha: 0.35),
               ),
             ),
           ],
@@ -92,13 +102,12 @@ class CustomAuthFormField extends StatelessWidget {
           gapPadding: 10,
         ),
       ),
-      cursorColor: ConstantColors.fourthLight,
       style: TextStyle(
         fontFamily: 'SFProDisplay',
         fontSize: 12,
         fontWeight: FontWeight.w300,
-        letterSpacing: -0.25,
-        color: ConstantColors.textWhite,
+        letterSpacing: -0.15,
+        color: isDark ? ConstantColors.textWhite : ConstantColors.darkBlack,
       ),
     );
   }

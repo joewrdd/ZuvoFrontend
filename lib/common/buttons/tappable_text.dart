@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class TappableTextButton extends StatefulWidget {
   final String text;
@@ -34,10 +33,12 @@ class TappableTextButtonState extends State<TappableTextButton> {
       onTapCancel: () => setState(() => _isPressed = false),
       child: Text(
         widget.text,
-        style: GoogleFonts.mulish(
+        style: TextStyle(
           color: (_isPressed ? widget.fadedColor : widget.textColor),
           fontSize: widget.fontSize,
           fontWeight: widget.fontWeight,
+          fontFamily: 'SFProDisplay',
+          letterSpacing: -0.5,
         ),
       ),
     );

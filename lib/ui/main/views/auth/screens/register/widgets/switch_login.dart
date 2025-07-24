@@ -37,10 +37,7 @@ class SwitchLoginWidget extends StatelessWidget {
             child: Icon(
               HugeIcons.strokeRoundedArrowRight01,
               size: 15,
-              color:
-                  isDark
-                      ? ConstantColors.textWhite.withValues(alpha: 0.85)
-                      : ConstantColors.darkBlack.withValues(alpha: 0.85),
+              color: ConstantColors.primary,
             ),
           ),
         ],

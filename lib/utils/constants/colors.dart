@@ -12,6 +12,7 @@ class ConstantColors {
   static const Color fourthDark = Color(0xFF1A1D23);
   static const Color fourthLight = Color(0xFFEDEDED);
   static const Color accent = Color(0xFF555555);
+  static const Color primaryGrey = Color.fromARGB(255, 76, 76, 80);
 
   // Text Colors
   static const Color textPrimary = Color(0xFF333333);

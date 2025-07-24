@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:zuvo/common/buttons/tappable_container.dart';
-import 'package:zuvo/common/texts/custom_textform.dart';
+import 'package:zuvo/common/texts/custom_authform.dart';
+import 'package:zuvo/routes/routes.dart';
 import 'package:zuvo/ui/main/views/auth/screens/register/widgets/or_divider.dart';
 import 'package:zuvo/ui/main/views/auth/screens/register/widgets/social_auth_buttons.dart';
 import 'package:zuvo/ui/main/views/auth/screens/register/widgets/switch_login.dart';
@@ -72,15 +75,19 @@ class RegisterScreen extends StatelessWidget {
               left: ConstantSizes.defaultSpace / 2,
               right: ConstantSizes.defaultSpace / 2,
             ),
-            child: CustomTextFormField(
+            child: CustomAuthFormField(
               title: 'Email',
               example: 'example@gmail.com',
+              icon: HugeIcons.strokeRoundedUser03,
+              iconColor:
+                  isDark ? ConstantColors.textWhite : ConstantColors.darkBlack,
+              iconSize: 16,
             ),
           ),
           const SizedBox(height: ConstantSizes.spaceBtwInputFields + 5),
           TappableContainerAnimated(
             title: 'Continue',
-            onTap: () {},
+            onTap: () => Get.toNamed(CustomRoutes.verifyEmail),
             icon: Icons.abc,
           ),
           const SizedBox(height: ConstantSizes.spaceBtwInputFields + 5),
