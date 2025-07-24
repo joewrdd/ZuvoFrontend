@@ -7,6 +7,12 @@ import '../ui/main/views/auth/screens/forget_pass/forget_pass.dart';
 import '../ui/main/views/auth/screens/verify_email/verify_email.dart';
 import '../ui/main/views/auth/screens/create_username/create_username.dart';
 import '../ui/main/views/auth/screens/create_pass/create_password.dart';
+import '../ui/main/views/post/screens/post.dart';
+import '../ui/main/views/chat/screens/chat.dart';
+import '../ui/main/views/notis/screens/inbox.dart';
+import '../ui/main/views/search/screens/search.dart';
+import '../ui/main/views/profile/screens/profile.dart';
+import '../ui/main/views/settings/screens/settings.dart';
 
 class AppRoutes {
   static final pages = [
@@ -29,5 +35,11 @@ class AppRoutes {
       name: CustomRoutes.createPassword,
       page: () => const CreatePasswordScreen(),
     ),
+    GetPage(name: CustomRoutes.post, page: () => const PostScreen()),
+    GetPage(name: CustomRoutes.chat, page: () => const ChatScreen()),
+    GetPage(name: CustomRoutes.inbox, page: () => const InboxScreen()),
+    GetPage(name: CustomRoutes.search, page: () => const SearchScreen()),
+    GetPage(name: CustomRoutes.profile, page: () => const ProfileScreen()),
+    GetPage(name: CustomRoutes.settings, page: () => const SettingsScreen()),
   ];
 }
