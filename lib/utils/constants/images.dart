@@ -34,6 +34,8 @@ class ConstantImages {
   // -- Icons
   static const String messageLogoIcon = 'assets/app/messageLogoIcon.png';
   static const String msgIcon = 'assets/icons/msgIcon.png';
+  static const String zuvoAge = 'assets/icons/zuvoAge.png';
+  static const String zuvoPost = 'assets/icons/zuvoPosts.png';
 
   // -- Animations
 

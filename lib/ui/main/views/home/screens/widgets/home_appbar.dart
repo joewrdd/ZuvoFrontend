@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:get/get.dart';
 import 'package:zuvo/common/shapes/circular_container.dart';
+import 'package:zuvo/ui/main/views/drawer/controllers/drawer_controller.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/avatar_container.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
@@ -15,6 +17,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
+    final drawerController = Get.find<CustomDrawerController>();
     return AppBar(
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
       leadingWidth: 250,
@@ -46,7 +49,11 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Positioned(child: AvatarContainerWidget(onTap: () {})),
+              Positioned(
+                child: AvatarContainerWidget(
+                  onTap: drawerController.handleMenuButtonPressed,
+                ),
+              ),
               Positioned(
                 top: 27,
                 right: 37,
