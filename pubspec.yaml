@@ -51,6 +51,9 @@ dependencies:
   flutter_slidable: ^4.0.0
   flutter_vector_icons: ^2.0.0
   rive_animated_icon: ^2.0.5
+  liquid_pull_refresh: ^1.0.6
+  micro_loaders: ^0.0.5
+  custom_refresh_indicator: ^4.0.1
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
