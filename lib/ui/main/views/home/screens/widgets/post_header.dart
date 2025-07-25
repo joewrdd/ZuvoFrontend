@@ -1,0 +1,96 @@
+import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:zuvo/common/shapes/circular_image.dart';
+import 'package:zuvo/utils/constants/images.dart';
+import 'package:zuvo/utils/constants/sizes.dart';
+import 'package:zuvo/utils/constants/colors.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
+
+class PostHeaderWidget extends StatelessWidget {
+  const PostHeaderWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = HelperFunctions.isDarkMode(context);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 3),
+          child: Row(
+            children: [
+              CustomCircularImage(
+                image: ConstantImages.postDemoLogo7,
+                width: 30,
+                height: 30,
+                backgroundColor: Colors.transparent,
+                padding: 0,
+              ),
+              const SizedBox(width: ConstantSizes.spaceBtwItemsSmall / 2),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 2),
+                    child: Text(
+                      'mercedesbenz',
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: 'SFProDisplay',
+                        color:
+                            isDark ? ConstantColors.light : ConstantColors.dark,
+                      ),
+                    ),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Icon(
+                          Icons.location_on_outlined,
+                          size: 9.5,
+                          color:
+                              isDark
+                                  ? ConstantColors.fourthLight
+                                  : ConstantColors.fourthDark,
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      Text(
+                        'Santa Monica, USA',
+                        style: TextStyle(
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w300,
+                          color:
+                              isDark
+                                  ? ConstantColors.fourthLight
+                                  : ConstantColors.fourthDark,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(
+            top: ConstantSizes.spaceBtwItemsSmall,
+            right: ConstantSizes.spaceBtwItemsSmall,
+          ),
+          child: Icon(
+            HugeIcons.strokeRoundedMoreHorizontalCircle01,
+            size: 13,
+            color:
+                isDark ? ConstantColors.fourthLight : ConstantColors.fourthDark,
+          ),
+        ),
+      ],
+    );
+  }
+}

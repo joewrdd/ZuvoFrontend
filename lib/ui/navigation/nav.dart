@@ -18,10 +18,11 @@ class NavigationMenu extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border(
             top: BorderSide(
+              width: 0.5,
               color:
                   isDark
-                      ? ConstantColors.fourthDark.withValues(alpha: 0.35)
-                      : ConstantColors.fourthLight.withValues(alpha: 0.35),
+                      ? ConstantColors.fourthLight.withValues(alpha: 0.15)
+                      : ConstantColors.fourthDark.withValues(alpha: 0.15),
             ),
           ),
           color: isDark ? ConstantColors.dark : ConstantColors.light,
@@ -37,16 +38,24 @@ class NavigationMenu extends StatelessWidget {
                 if (states.contains(WidgetState.selected)) {
                   return TextStyle(
                     color: isDark ? Colors.white : Colors.black,
-                    fontSize: 11.5,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'SFProDisplay',
+                    fontSize: 10,
+                    height: 0.5,
                   );
                 }
-                return TextStyle(color: Colors.grey, fontSize: 11.5);
+                return TextStyle(
+                  color: Colors.grey,
+                  fontSize: 10,
+                  fontFamily: 'SFProDisplay',
+                  height: 0.5,
+                );
               }),
             ),
             child: Padding(
-              padding: const EdgeInsets.only(left: 5, right: 5, top: 10),
+              padding: const EdgeInsets.only(left: 2, right: 2, top: 8),
               child: NavigationBar(
-                height: 55,
+                height: 40,
                 elevation: 0,
                 selectedIndex: controller.selectedIndex.value,
                 onDestinationSelected: (index) {

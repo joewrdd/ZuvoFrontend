@@ -19,33 +19,33 @@ class AvatarContainerWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 65,
-        height: 65,
+        width: 50,
+        height: 50,
         clipBehavior: Clip.hardEdge,
         decoration: BoxDecoration(
           color:
               isDark
                   ? ConstantColors.darkerGrey.withValues(alpha: 0.3)
-                  : ConstantColors.lightContainer.withValues(alpha: 0.3),
+                  : ConstantColors.darkGrey.withValues(alpha: 0.25),
           shape: BoxShape.circle,
         ),
         child: Transform.translate(
-          offset: const Offset(-1, 8),
+          offset: const Offset(-1, 10),
           child: Transform.scale(
-            scale: 1.35,
+            scale: 1.55,
             child: Transform.flip(
               flipX: true,
               child:
                   isNetworkImage
                       ? Image.network(
                         ConstantImages.zuvDesignMain,
-                        width: 65,
-                        height: 65,
+                        width: 55,
+                        height: 55,
                       )
                       : Image.asset(
-                        ConstantImages.zuvDesignMain,
-                        width: 65,
-                        height: 65,
+                        ConstantImages.zuvDesignMain12,
+                        width: 55,
+                        height: 55,
                       ),
             ),
           ),

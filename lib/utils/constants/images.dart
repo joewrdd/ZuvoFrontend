@@ -6,12 +6,26 @@ class ConstantImages {
   static const String zuvoName = 'assets/icons/zuvoName.png';
   static const String emptyAvatar = 'assets/images/emptyAvatar.png';
 
+  static const String testUser1 = 'assets/images/testUser.jpg';
+
   // -- Nav Icons
   static const String homeIcon = 'assets/icons/nav-icons/1.png';
   static const String searchIcon = 'assets/icons/nav-icons/2.png';
   static const String postIcon = 'assets/icons/nav-icons/3.png';
   static const String chatIcon = 'assets/icons/nav-icons/4.png';
   static const String inbocIcon = 'assets/icons/nav-icons/5.png';
+
+  // -- Post Demo
+  static const String postDemo1 = 'assets/images/mercedes/1.jpg';
+  static const String postDemo2 = 'assets/images/mercedes/2.jpg';
+  static const String postDemo3 = 'assets/images/mercedes/3.jpg';
+  static const String postDemo4 = 'assets/images/mercedes/4.jpg';
+  static const String postDemo5 = 'assets/images/mercedes/5.jpg';
+  static const String postDemo6 = 'assets/images/mercedes/6.jpg';
+  static const String postDemo7 = 'assets/images/mercedes/7.jpg';
+  static const String postDemo8 = 'assets/images/mercedes/8.jpg';
+  static const String postDemo9 = 'assets/images/mercedes/9.jpg';
+  static const String postDemoLogo7 = 'assets/images/mercedes/logoDemo.png';
 
   // -- Social Logos
 
@@ -27,6 +41,18 @@ class ConstantImages {
 
   // -- ZuvDesigns
   static const String zuvDesignMain = 'assets/designs/zuv.png';
+  static const String zuvDesignMain2 = 'assets/designs/1.png';
+  static const String zuvDesignMain3 = 'assets/designs/2.png';
+  static const String zuvDesignMain4 = 'assets/designs/3.png';
+  static const String zuvDesignMain5 = 'assets/designs/4.png';
+  static const String zuvDesignMain6 = 'assets/designs/5.png';
+  static const String zuvDesignMain7 = 'assets/designs/6.png';
+  static const String zuvDesignMain8 = 'assets/designs/7.png';
+  static const String zuvDesignMain9 = 'assets/designs/8.png';
+  static const String zuvDesignMain10 = 'assets/designs/9.png';
+  static const String zuvDesignMain11 = 'assets/designs/10.png';
+  static const String zuvDesignMain12 = 'assets/designs/11.png';
+  static const String zuvDesignMain13 = 'assets/designs/12.png';
 
   // -- Payment Methods
 }
