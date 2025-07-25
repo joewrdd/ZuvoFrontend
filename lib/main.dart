@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:zuvo/ui/main/views/auth/screens/register/register.dart';
+import 'package:zuvo/ui/navigation/nav.dart';
 import '../bin/general_bindings.dart';
 import '../routes/app_routes.dart';
 import '../utils/theme/theme.dart';
@@ -31,7 +31,7 @@ class RootApp extends StatelessWidget {
       darkTheme: AppTheme.darkTheme,
       initialBinding: GeneralBindings(),
       getPages: AppRoutes.pages,
-      home: const RegisterScreen(),
+      home: const NavigationMenu(),
     );
   }
 }

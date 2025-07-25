@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:zuvo/utils/constants/colors.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
 
 class CustomCircularContainer extends StatelessWidget {
   const CustomCircularContainer({
@@ -23,6 +24,7 @@ class CustomCircularContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = HelperFunctions.isDarkMode(context);
     return Container(
       width: width,
       height: height,
@@ -30,6 +32,10 @@ class CustomCircularContainer extends StatelessWidget {
       padding: EdgeInsets.all(padding),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
+        border: Border.all(
+          color: isDark ? ConstantColors.dark : ConstantColors.light,
+          width: 2,
+        ),
         color: backgroundColor is Color ? backgroundColor : null,
         gradient: backgroundColor is LinearGradient ? backgroundColor : null,
       ),

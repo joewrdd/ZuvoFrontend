@@ -3,6 +3,8 @@ class ConstantImages {
   // -- App Logos
   static const String appLogo = 'assets/app/zuvoAppLogo.png';
   static const String zuvoLogoName = 'assets/icons/zuvoLogo.png';
+  static const String zuvoName = 'assets/icons/zuvoName.png';
+  static const String emptyAvatar = 'assets/images/emptyAvatar.png';
 
   // -- Nav Icons
   static const String homeIcon = 'assets/icons/nav-icons/1.png';

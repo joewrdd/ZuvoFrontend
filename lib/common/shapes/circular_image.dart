@@ -19,6 +19,8 @@ class CustomCircularImage extends StatefulWidget {
     this.circularRadius = 100,
     this.useImageColors = false,
     this.blurIntensity = 5.0,
+    this.imageWidth,
+    this.imageHeight,
   });
 
   final BoxFit? fit;
@@ -29,7 +31,8 @@ class CustomCircularImage extends StatefulWidget {
   final double width, height, padding, radius, circularRadius;
   final bool useImageColors;
   final double blurIntensity;
-
+  final double? imageWidth;
+  final double? imageHeight;
   @override
   State<CustomCircularImage> createState() => _CustomCircularImageState();
 }
@@ -239,8 +242,8 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
           borderRadius: BorderRadius.circular(widget.radius),
           child: Image(
             fit: widget.fit,
-            width: double.infinity,
-            height: double.infinity,
+            width: widget.imageWidth,
+            height: widget.imageHeight,
             image:
                 widget.isNetworkImage
                     ? NetworkImage(widget.image)

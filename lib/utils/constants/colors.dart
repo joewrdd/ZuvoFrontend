@@ -39,7 +39,7 @@ class ConstantColors {
 
   // Error & Validation Colors
   static const Color error = Color(0xFFD32F2F);
-  static const Color success = Color(0xFF388E3C);
+  static const Color success = Color(0xFF32CD32);
   static const Color warning = Color(0xFFF57C00);
 
   // Neutral Shades
