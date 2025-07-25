@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:zuvo/common/buttons/tappable_container.dart';
 import 'package:zuvo/common/texts/custom_authform.dart';
+import 'package:zuvo/ui/navigation/nav.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
@@ -76,7 +77,7 @@ class CreatePasswordScreen extends StatelessWidget {
               Center(
                 child: TappableContainerAnimated(
                   title: 'Continue',
-                  onTap: () => {},
+                  onTap: () => Get.to(NavigationMenu()),
                   icon: Icons.abc,
                 ),
               ),

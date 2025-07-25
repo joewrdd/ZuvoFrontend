@@ -4,6 +4,13 @@ class ConstantImages {
   static const String appLogo = 'assets/app/zuvoAppLogo.png';
   static const String zuvoLogoName = 'assets/icons/zuvoLogo.png';
 
+  // -- Nav Icons
+  static const String homeIcon = 'assets/icons/nav-icons/1.png';
+  static const String searchIcon = 'assets/icons/nav-icons/2.png';
+  static const String postIcon = 'assets/icons/nav-icons/3.png';
+  static const String chatIcon = 'assets/icons/nav-icons/4.png';
+  static const String inbocIcon = 'assets/icons/nav-icons/5.png';
+
   // -- Social Logos
 
   // -- Category Icons
