@@ -104,7 +104,10 @@ class CustomDrawer extends StatelessWidget {
                   ),
                   leading: Icon(
                     HugeIcons.strokeRoundedUser03,
-                    color: ConstantColors.textWhite.withValues(alpha: 0.8),
+                    color:
+                        isDark
+                            ? ConstantColors.textWhite.withValues(alpha: 0.8)
+                            : ConstantColors.darkBlack.withValues(alpha: 0.8),
                     size: 18,
                   ),
                   title: Text(
@@ -129,7 +132,10 @@ class CustomDrawer extends StatelessWidget {
                   minTileHeight: 50,
                   leading: Icon(
                     HugeIcons.strokeRoundedEnergyEllipse,
-                    color: ConstantColors.textWhite.withValues(alpha: 0.8),
+                    color:
+                        isDark
+                            ? ConstantColors.textWhite.withValues(alpha: 0.8)
+                            : ConstantColors.darkBlack.withValues(alpha: 0.8),
                     size: 18,
                   ),
                   title: Text(
@@ -161,7 +167,10 @@ class CustomDrawer extends StatelessWidget {
                   ),
                   leading: Icon(
                     HugeIcons.strokeRoundedDiamond02,
-                    color: ConstantColors.textWhite.withValues(alpha: 0.8),
+                    color:
+                        isDark
+                            ? ConstantColors.textWhite.withValues(alpha: 0.8)
+                            : ConstantColors.darkBlack.withValues(alpha: 0.8),
                     size: 18,
                   ),
                   title: Text(
@@ -186,7 +195,10 @@ class CustomDrawer extends StatelessWidget {
                   minTileHeight: 50,
                   leading: Icon(
                     HugeIcons.strokeRoundedChatBot,
-                    color: ConstantColors.textWhite.withValues(alpha: 0.8),
+                    color:
+                        isDark
+                            ? ConstantColors.textWhite.withValues(alpha: 0.8)
+                            : ConstantColors.darkBlack.withValues(alpha: 0.8),
                     size: 18,
                   ),
                   title: Text(
@@ -211,7 +223,10 @@ class CustomDrawer extends StatelessWidget {
                   minTileHeight: 50,
                   leading: Icon(
                     HugeIcons.strokeRoundedBookmark02,
-                    color: ConstantColors.textWhite.withValues(alpha: 0.8),
+                    color:
+                        isDark
+                            ? ConstantColors.textWhite.withValues(alpha: 0.8)
+                            : ConstantColors.darkBlack.withValues(alpha: 0.8),
                     size: 18,
                   ),
                   title: Text(
@@ -236,7 +251,10 @@ class CustomDrawer extends StatelessWidget {
                   minTileHeight: 50,
                   leading: Icon(
                     HugeIcons.strokeRoundedWorkHistory,
-                    color: ConstantColors.textWhite.withValues(alpha: 0.8),
+                    color:
+                        isDark
+                            ? ConstantColors.textWhite.withValues(alpha: 0.8)
+                            : ConstantColors.darkBlack.withValues(alpha: 0.8),
                     size: 18,
                   ),
                   title: Text(
@@ -261,7 +279,10 @@ class CustomDrawer extends StatelessWidget {
                   minTileHeight: 50,
                   leading: Icon(
                     HugeIcons.strokeRoundedLicenseDraft,
-                    color: ConstantColors.textWhite.withValues(alpha: 0.8),
+                    color:
+                        isDark
+                            ? ConstantColors.textWhite.withValues(alpha: 0.8)
+                            : ConstantColors.darkBlack.withValues(alpha: 0.8),
                     size: 18,
                   ),
                   title: Text(
@@ -286,7 +307,10 @@ class CustomDrawer extends StatelessWidget {
                   minTileHeight: 50,
                   leading: Icon(
                     HugeIcons.strokeRoundedSettings02,
-                    color: ConstantColors.textWhite.withValues(alpha: 0.8),
+                    color:
+                        isDark
+                            ? ConstantColors.textWhite.withValues(alpha: 0.8)
+                            : ConstantColors.darkBlack.withValues(alpha: 0.8),
                     size: 18,
                   ),
                   title: Text(
