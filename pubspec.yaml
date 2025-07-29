@@ -55,6 +55,7 @@ dependencies:
   micro_loaders: ^0.0.5
   custom_refresh_indicator: ^4.0.1
   flutter_advanced_drawer: ^1.5.0
+  giphy_get: ^3.6.1
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1

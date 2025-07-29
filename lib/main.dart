@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:giphy_get/l10n.dart';
 import 'package:zuvo/ui/navigation/nav.dart';
 import '../bin/general_bindings.dart';
 import '../routes/app_routes.dart';
@@ -12,6 +13,7 @@ Future<void> main() async {
       WidgetsFlutterBinding.ensureInitialized();
 
   await GetStorage.init();
+  GiphyGetUILocalizations.delegate;
 
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   FlutterNativeSplash.remove();

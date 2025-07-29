@@ -7,6 +7,12 @@ class ConstantImages {
   static const String emptyAvatar = 'assets/images/emptyAvatar.png';
 
   static const String testUser1 = 'assets/images/testUser.jpg';
+  static const String testUser2 = 'assets/images/testUser2.png';
+  static const String testUser3 = 'assets/images/testUser3.png';
+  static const String testUser4 = 'assets/images/testUser4.png';
+  static const String testUser5 = 'assets/images/testUser5.png';
+  static const String testUser6 = 'assets/images/testUser6.png';
+  static const String testUser7 = 'assets/images/testUser7.png';
 
   // -- Nav Icons
   static const String homeIcon = 'assets/icons/nav-icons/1.png';

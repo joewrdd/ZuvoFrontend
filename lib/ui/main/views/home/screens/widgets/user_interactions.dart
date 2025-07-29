@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:zuvo/ui/main/views/comments/comments.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/rive_like_button.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
@@ -37,7 +38,22 @@ class UserInteractionsWidget extends StatelessWidget {
             const SizedBox(width: ConstantSizes.spaceBtwItems / 2),
             Row(
               children: [
-                Icon(LucideIcons.messageCircle, size: 23),
+                GestureDetector(
+                  onTap:
+                      () => showModalBottomSheet(
+                        backgroundColor:
+                            isDark
+                                ? const Color.fromARGB(255, 25, 26, 28)
+                                : ConstantColors.light,
+                        isScrollControlled: true,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        context: context,
+                        builder: (context) => const CommentsScreen(),
+                      ),
+                  child: Icon(LucideIcons.messageCircle, size: 23),
+                ),
                 const SizedBox(width: 3),
                 Text(
                   '43',
