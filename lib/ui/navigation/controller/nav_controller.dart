@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zuvo/ui/main/views/home/screens/home.dart';
 import 'package:zuvo/ui/main/views/notis/screens/inbox.dart';
@@ -11,8 +12,22 @@ class NavigationController extends GetxController {
   final screens = [
     const HomeScreen(),
     const SearchScreen(),
-    const PostScreen(),
+    Container(),
     const InboxScreen(),
     const ChatScreen(),
   ];
+
+  void handleTabSelection(BuildContext context, int index) {
+    if (index == 2) {
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        enableDrag: false,
+        builder: (context) => const PostScreen(),
+      );
+    } else {
+      selectedIndex.value = index;
+    }
+  }
 }

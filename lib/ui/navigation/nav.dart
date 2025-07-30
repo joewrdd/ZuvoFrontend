@@ -58,9 +58,8 @@ class NavigationMenu extends StatelessWidget {
                 height: 40,
                 elevation: 0,
                 selectedIndex: controller.selectedIndex.value,
-                onDestinationSelected: (index) {
-                  controller.selectedIndex.value = index;
-                },
+                onDestinationSelected:
+                    (index) => controller.handleTabSelection(context, index),
                 destinations: [
                   NavigationDestination(
                     icon: Image.asset(
