@@ -313,8 +313,6 @@ class PostScreen extends StatelessWidget {
                 );
               }),
             ),
-
-            // Bottom Action Bar
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(

@@ -72,7 +72,6 @@ class PostController extends GetxController {
             selectedAsset.value = asset;
           }
         } else {
-          // Show max limit message
           Get.snackbar(
             'Limit Reached',
             'You can select up to $maxSelectCount images only',
