@@ -3,86 +3,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-
-class LocationModel {
-  final String name;
-  final String address;
-  final double? distance;
-  final double? latitude;
-  final double? longitude;
-  final String? placeId;
-
-  LocationModel({
-    required this.name,
-    required this.address,
-    this.distance,
-    this.latitude,
-    this.longitude,
-    this.placeId,
-  });
-
-  factory LocationModel.fromGooglePlace(
-    Map<String, dynamic> json,
-    Position? currentPosition,
-  ) {
-    final geometry = json['geometry'];
-    final location = geometry?['location'];
-    final lat = location?['lat']?.toDouble();
-    final lng = location?['lng']?.toDouble();
-
-    double? distance;
-    if (currentPosition != null && lat != null && lng != null) {
-      distance =
-          Geolocator.distanceBetween(
-            currentPosition.latitude,
-            currentPosition.longitude,
-            lat,
-            lng,
-          ) /
-          1000;
-    }
-
-    return LocationModel(
-      name: json['name'] ?? '',
-      address: json['vicinity'] ?? json['formatted_address'] ?? '',
-      distance: distance,
-      latitude: lat,
-      longitude: lng,
-      placeId: json['place_id'],
-    );
-  }
-
-  factory LocationModel.fromTextSearch(
-    Map<String, dynamic> json,
-    Position? currentPosition,
-  ) {
-    final geometry = json['geometry'];
-    final location = geometry?['location'];
-    final lat = location?['lat']?.toDouble();
-    final lng = location?['lng']?.toDouble();
-
-    double? distance;
-    if (currentPosition != null && lat != null && lng != null) {
-      distance =
-          Geolocator.distanceBetween(
-            currentPosition.latitude,
-            currentPosition.longitude,
-            lat,
-            lng,
-          ) /
-          1000;
-    }
-
-    return LocationModel(
-      name: json['name'] ?? '',
-      address: json['formatted_address'] ?? '',
-      distance: distance,
-      latitude: lat,
-      longitude: lng,
-      placeId: json['place_id'],
-    );
-  }
-}
+import 'package:zuvo/ui/main/views/post/models/location_model.dart';
+import 'package:zuvo/utils/popups/loaders.dart';
 
 class LocationController extends GetxController {
   static LocationController get instance => Get.find();
@@ -107,7 +29,10 @@ class LocationController extends GetxController {
     try {
       _apiKey = dotenv.env['GOOGLE_PLACES_API'];
     } catch (e) {
-      print('Error loading API key: $e');
+      Loaders.errorSnackBar(
+        title: 'Error',
+        message: 'Error initializing API key',
+      );
     }
   }
 
@@ -126,7 +51,7 @@ class LocationController extends GetxController {
         await loadNearbyLocations();
       }
     } catch (e) {
-      print('Error getting location: $e');
+      Loaders.errorSnackBar(title: 'Error', message: 'Error getting location');
     } finally {
       isLoading.value = false;
     }
@@ -173,20 +98,22 @@ class LocationController extends GetxController {
 
         List<LocationModel> locations =
             results
-                .take(20) // Get top 20 closest locations
+                .take(20)
                 .map(
                   (place) =>
                       LocationModel.fromGooglePlace(place, currentPosition),
                 )
                 .toList();
 
-        // Sort by distance
         locations.sort((a, b) => (a.distance ?? 0).compareTo(b.distance ?? 0));
 
         nearbyLocations.value = locations;
       }
     } catch (e) {
-      print('Error loading nearby locations: $e');
+      Loaders.errorSnackBar(
+        title: 'Error',
+        message: 'Error loading nearby locations',
+      );
     }
   }
 
@@ -226,7 +153,6 @@ class LocationController extends GetxController {
                 )
                 .toList();
 
-        // Sort by distance if we have current position
         if (currentPosition != null) {
           locations.sort(
             (a, b) => (a.distance ?? double.infinity).compareTo(
@@ -238,7 +164,10 @@ class LocationController extends GetxController {
         searchResults.value = locations;
       }
     } catch (e) {
-      print('Error searching locations: $e');
+      Loaders.errorSnackBar(
+        title: 'Error',
+        message: 'Error searching locations',
+      );
     }
   }
 
