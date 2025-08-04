@@ -17,14 +17,14 @@ class PostInfoHeader extends StatelessWidget {
           bottom: BorderSide(
             color:
                 isDark
-                    ? ConstantColors.fourthLight.withValues(alpha: 0.03)
-                    : ConstantColors.fourthDark.withValues(alpha: 0.03),
+                    ? ConstantColors.fourthLight.withValues(alpha: 0.05)
+                    : ConstantColors.fourthDark.withValues(alpha: 0.05),
             width: 0.5,
           ),
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.only(top: 0), // TODO: 50
+        padding: const EdgeInsets.only(top: 0),
         child: Row(
           children: [
             GestureDetector(

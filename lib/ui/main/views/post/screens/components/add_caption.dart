@@ -24,7 +24,7 @@ class AddCaptionWidget extends StatelessWidget {
           color:
               isDark
                   ? ConstantColors.darkerGrey
-                  : ConstantColors.grey.withValues(alpha: 0.5),
+                  : ConstantColors.darkerGrey.withValues(alpha: 0.55),
           fontSize: 13,
           fontFamily: 'SFProDisplay',
           fontWeight: FontWeight.w400,

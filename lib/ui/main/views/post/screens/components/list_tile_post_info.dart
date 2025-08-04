@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:zuvo/utils/constants/colors.dart';
+import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
 class ListTilePostInfo extends StatelessWidget {
@@ -9,7 +10,9 @@ class ListTilePostInfo extends StatelessWidget {
     this.subtitle,
     required this.icon,
     required this.trailingIcon,
-    this.isAI = false,
+    this.isTrailingTextIcon = false,
+    this.isSwitch = false,
+    this.trailingText,
     this.onTap,
   });
 
@@ -17,7 +20,9 @@ class ListTilePostInfo extends StatelessWidget {
   final String? subtitle;
   final IconData icon;
   final IconData trailingIcon;
-  final bool isAI;
+  final String? trailingText;
+  final bool isTrailingTextIcon;
+  final bool isSwitch;
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
@@ -45,10 +50,13 @@ class ListTilePostInfo extends StatelessWidget {
           subtitle != null
               ? Text(
                 subtitle!,
+                maxLines: 5,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 10,
                   fontFamily: 'SFProDisplay',
                   fontWeight: FontWeight.w400,
+
                   color:
                       isDark
                           ? ConstantColors.light.withValues(alpha: 0.55)
@@ -56,23 +64,73 @@ class ListTilePostInfo extends StatelessWidget {
                 ),
               )
               : null,
-      trailing:
-          isAI
-              ? Switch(
-                value: false,
-                onChanged: (value) {},
-                activeColor: ConstantColors.light,
-                activeTrackColor: ConstantColors.primary,
-                inactiveThumbColor: ConstantColors.light,
-                inactiveTrackColor: ConstantColors.dark,
-              )
-              : Icon(
-                trailingIcon,
-                color:
-                    isDark
-                        ? ConstantColors.light.withValues(alpha: 0.55)
-                        : ConstantColors.dark.withValues(alpha: 0.55),
-              ),
+      trailing: conditionalListTile(
+        title: title,
+        icon: icon,
+        trailingIcon: trailingIcon,
+        isSwitch: isSwitch,
+        isTrailingTextIcon: isTrailingTextIcon,
+        isDark: isDark,
+        trailingText: trailingText ?? '',
+        onTap: onTap,
+      ),
+    );
+  }
+}
+
+Widget conditionalListTile({
+  required String title,
+  required IconData icon,
+  required IconData trailingIcon,
+  required bool isSwitch,
+  required bool isTrailingTextIcon,
+  required VoidCallback? onTap,
+  required bool isDark,
+  required String trailingText,
+}) {
+  if (isSwitch) {
+    return Switch(
+      value: false,
+      onChanged: (value) {},
+      activeColor: isDark ? ConstantColors.dark : ConstantColors.light,
+      activeTrackColor:
+          isDark ? ConstantColors.primary : ConstantColors.primary,
+      inactiveThumbColor: isDark ? ConstantColors.light : ConstantColors.dark,
+      inactiveTrackColor: isDark ? ConstantColors.dark : ConstantColors.light,
+    );
+  } else if (isTrailingTextIcon) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          trailingText,
+          style: TextStyle(
+            fontSize: 12,
+            fontFamily: 'SFProDisplay',
+            fontWeight: FontWeight.w400,
+            color:
+                isDark
+                    ? ConstantColors.light.withValues(alpha: 0.55)
+                    : ConstantColors.dark.withValues(alpha: 0.55),
+          ),
+        ),
+        SizedBox(width: ConstantSizes.spaceBtwItemsSmall),
+        Icon(
+          trailingIcon,
+          color:
+              isDark
+                  ? ConstantColors.light.withValues(alpha: 0.55)
+                  : ConstantColors.dark.withValues(alpha: 0.55),
+        ),
+      ],
+    );
+  } else {
+    return Icon(
+      trailingIcon,
+      color:
+          isDark
+              ? ConstantColors.light.withValues(alpha: 0.55)
+              : ConstantColors.dark.withValues(alpha: 0.55),
     );
   }
 }
