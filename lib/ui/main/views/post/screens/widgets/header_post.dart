@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:zuvo/routes/routes.dart';
+import 'package:zuvo/ui/main/views/post/controllers/post_controller.dart';
+import 'package:zuvo/ui/main/views/post/controllers/post_info_controller.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
@@ -8,6 +11,7 @@ class PostHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final postController = Get.find<PostController>();
     final isDark = HelperFunctions.isDarkMode(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -45,7 +49,11 @@ class PostHeader extends StatelessWidget {
               ),
             ),
             GestureDetector(
-              onTap: () {},
+              onTap: () {
+                final postInfoController = Get.put(PostInfoController());
+                postInfoController.setSelectedAssets(postController.selectedAssets);
+                Get.toNamed(CustomRoutes.postInfo);
+              },
               child: Text(
                 'Next',
                 style: TextStyle(

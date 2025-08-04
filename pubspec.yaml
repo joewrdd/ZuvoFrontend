@@ -58,6 +58,7 @@ dependencies:
   giphy_get: ^3.6.1
   photo_manager: ^3.0.0
   permission_handler: ^11.0.1
+  geolocator: ^13.0.1
 
 dev_dependencies:
   flutter_launcher_icons: ^0.13.1
@@ -86,6 +87,7 @@ flutter:
     - assets/app/
     - assets/icons/nav-icons/
     - assets/images/mercedes/
+    - .env
 
   fonts:
     - family: SFProDisplay

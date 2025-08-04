@@ -7,6 +7,7 @@ import '../ui/main/views/auth/screens/forget_pass/forget_pass.dart';
 import '../ui/main/views/auth/screens/verify_email/verify_email.dart';
 import '../ui/main/views/auth/screens/create_username/create_username.dart';
 import '../ui/main/views/auth/screens/create_pass/create_password.dart';
+import '../ui/main/views/post/screens/post_info.dart';
 import '../ui/main/views/post/screens/post.dart';
 import '../ui/main/views/chat/screens/chat.dart';
 import '../ui/main/views/notis/screens/inbox.dart';
@@ -36,6 +37,7 @@ class AppRoutes {
       page: () => const CreatePasswordScreen(),
     ),
     GetPage(name: CustomRoutes.post, page: () => const PostScreen()),
+    GetPage(name: CustomRoutes.postInfo, page: () => PostInfoScreen()),
     GetPage(name: CustomRoutes.chat, page: () => const ChatScreen()),
     GetPage(name: CustomRoutes.inbox, page: () => const InboxScreen()),
     GetPage(name: CustomRoutes.search, page: () => const SearchScreen()),

@@ -7,11 +7,13 @@ import '../bin/general_bindings.dart';
 import '../routes/app_routes.dart';
 import '../utils/theme/theme.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 Future<void> main() async {
   final WidgetsBinding widgetsBinding =
       WidgetsFlutterBinding.ensureInitialized();
 
+  await dotenv.load();
   await GetStorage.init();
   GiphyGetUILocalizations.delegate;
 

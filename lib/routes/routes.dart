@@ -7,6 +7,7 @@ class CustomRoutes {
   static const createUsername = '/create-username';
   static const createPassword = '/create-password';
   static const post = '/post';
+  static const postInfo = '/post-info';
   static const chat = '/chat';
   static const inbox = '/inbox';
   static const search = '/search';

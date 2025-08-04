@@ -20,6 +20,7 @@ class CustomSearchContainer extends StatelessWidget {
     this.controller,
     this.focusNode,
     this.padding = const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+    this.isXIcon = false,
   });
 
   final String text;
@@ -30,7 +31,7 @@ class CustomSearchContainer extends StatelessWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final EdgeInsetsGeometry padding;
-
+  final bool isXIcon;
   @override
   Widget build(BuildContext context) {
     final searchController = Get.put(CustomSearchController());
@@ -127,7 +128,10 @@ class CustomSearchContainer extends StatelessWidget {
               return AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 curve: Curves.easeOutCubic,
-                width: searchController.isFocused.value ? 55 : 0,
+                width:
+                    isXIcon
+                        ? (searchController.isFocused.value ? 30 : 0)
+                        : (searchController.isFocused.value ? 55 : 0),
                 child: Transform.translate(
                   offset: Offset(searchController.isFocused.value ? 0 : 20, 0),
                   child: AnimatedOpacity(
@@ -138,22 +142,46 @@ class CustomSearchContainer extends StatelessWidget {
                         const SizedBox(width: 10),
                         GestureDetector(
                           onTap: searchController.handleCancel,
-                          child: Text(
-                            'Cancel',
-                            style: TextStyle(
-                              fontFamily: "SFProDisplay",
-                              color:
-                                  isDark
-                                      ? ConstantColors.white.withValues(
-                                        alpha: 0.4,
-                                      )
-                                      : ConstantColors.black.withValues(
-                                        alpha: 0.4,
-                                      ),
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                          child:
+                              isXIcon
+                                  ? Container(
+                                    height: 20,
+                                    width: 20,
+                                    decoration: BoxDecoration(
+                                      color:
+                                          isDark
+                                              ? ConstantColors.darkerGrey
+                                                  .withValues(alpha: 0.25)
+                                              : ConstantColors.grey.withValues(
+                                                alpha: 0.75,
+                                              ),
+                                      borderRadius: BorderRadius.circular(100),
+                                    ),
+                                    child: Icon(
+                                      LucideIcons.x,
+                                      size: 12,
+                                      color:
+                                          isDark
+                                              ? ConstantColors.light
+                                              : ConstantColors.dark,
+                                    ),
+                                  )
+                                  : Text(
+                                    'Cancel',
+                                    style: TextStyle(
+                                      fontFamily: "SFProDisplay",
+                                      color:
+                                          isDark
+                                              ? ConstantColors.white.withValues(
+                                                alpha: 0.4,
+                                              )
+                                              : ConstantColors.black.withValues(
+                                                alpha: 0.4,
+                                              ),
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
                         ),
                       ],
                     ),

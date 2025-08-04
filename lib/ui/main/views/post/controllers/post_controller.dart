@@ -57,7 +57,6 @@ class PostController extends GetxController {
       }
     } catch (e) {
       errorMessage.value = 'Failed to load gallery: ${e.toString()}';
-      print('Gallery loading error: $e');
     } finally {
       isLoading.value = false;
     }
