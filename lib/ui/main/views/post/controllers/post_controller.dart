@@ -20,27 +20,47 @@ class PostController extends GetxController {
   }
 
   Future<void> loadGallery() async {
-    final PermissionState permission =
-        await PhotoManager.requestPermissionExtend();
-    if (permission.isAuth) {
-      final List<AssetPathEntity> albums = await PhotoManager.getAssetPathList(
-        type: RequestType.image,
-        onlyAll: true,
-      );
+    try {
+      isLoading.value = true;
+      errorMessage.value = '';
 
-      if (albums.isNotEmpty) {
-        final List<AssetEntity> assets = await albums[0].getAssetListPaged(
-          page: 0,
-          size: 100,
-        );
-        galleryAssets.value = assets;
-        if (assets.isNotEmpty) {
-          selectedAsset.value = assets[0];
-          selectedAssets.add(assets[0]);
+      final PermissionState permission =
+          await PhotoManager.requestPermissionExtend();
+
+      if (permission.isAuth) {
+        final List<AssetPathEntity> albums =
+            await PhotoManager.getAssetPathList(
+              type: RequestType.image,
+              onlyAll: true,
+            );
+
+        if (albums.isNotEmpty) {
+          final List<AssetEntity> assets = await albums[0].getAssetListPaged(
+            page: 0,
+            size: 100,
+          );
+          galleryAssets.value = assets;
+          if (assets.isNotEmpty) {
+            selectedAsset.value = assets[0];
+            selectedAssets.add(assets[0]);
+          } else {
+            errorMessage.value = 'No images found in gallery';
+          }
+        } else {
+          errorMessage.value = 'No photo albums found';
         }
+      } else {
+        errorMessage.value =
+            permission.hasAccess
+                ? 'Photo library access is limited'
+                : 'Photo library access denied. Please enable it in Settings.';
       }
+    } catch (e) {
+      errorMessage.value = 'Failed to load gallery: ${e.toString()}';
+      print('Gallery loading error: $e');
+    } finally {
+      isLoading.value = false;
     }
-    isLoading.value = false;
   }
 
   void toggleMultiSelectMode() {
