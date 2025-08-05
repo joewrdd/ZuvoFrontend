@@ -85,7 +85,7 @@ class CustomRoundedImg extends StatelessWidget {
                         loadingBuilder: (context, child, loadingProgress) {
                           if (loadingProgress == null) return child;
                           return Container(
-                            color: Colors.grey[850]!.withOpacity(0.5),
+                            color: Colors.grey[850]!.withValues(alpha: 0.5),
                             child: Center(
                               child: CircularProgressIndicator(
                                 value:

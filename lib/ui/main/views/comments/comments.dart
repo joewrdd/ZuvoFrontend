@@ -59,8 +59,8 @@ class CommentsScreen extends StatelessWidget {
             CustomDivider(
               color:
                   isDark
-                      ? ConstantColors.fourthLight.withOpacity(0.02)
-                      : ConstantColors.fourthDark.withOpacity(0.02),
+                      ? ConstantColors.fourthLight.withValues(alpha: 0.02)
+                      : ConstantColors.fourthDark.withValues(alpha: 0.02),
             ),
             Expanded(
               child: Obx(
@@ -78,8 +78,8 @@ class CommentsScreen extends StatelessWidget {
             CustomDivider(
               color:
                   isDark
-                      ? ConstantColors.fourthLight.withOpacity(0.02)
-                      : ConstantColors.fourthDark.withOpacity(0.02),
+                      ? ConstantColors.fourthLight.withValues(alpha: 0.02)
+                      : ConstantColors.fourthDark.withValues(alpha: 0.02),
             ),
             const SizedBox(height: 5),
             Padding(

@@ -39,8 +39,8 @@ class TappableBackState extends State<TappableBack> {
             widget.icon,
             color:
                 _isPressed
-                    ? widget.iconColor?.withOpacity(0.7) ??
-                        Colors.white.withOpacity(0.7)
+                    ? widget.iconColor?.withValues(alpha: 0.7) ??
+                        Colors.white.withValues(alpha: 0.7)
                     : widget.iconColor ?? Colors.white,
             size: widget.size,
           ),
@@ -48,7 +48,10 @@ class TappableBackState extends State<TappableBack> {
           Text(
             widget.text,
             style: TextStyle(
-              color: _isPressed ? Colors.white.withOpacity(0.7) : Colors.white,
+              color:
+                  _isPressed
+                      ? Colors.white.withValues(alpha: 0.7)
+                      : Colors.white,
               fontSize: widget.fontSize,
               fontWeight: widget.fontWeight,
               fontFamily: 'San Francisco',

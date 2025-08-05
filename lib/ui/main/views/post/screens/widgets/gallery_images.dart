@@ -95,7 +95,7 @@ class GalleryImagesWidget extends StatelessWidget {
                             color:
                                 isSelected
                                     ? ConstantColors.primary
-                                    : Colors.white.withOpacity(0.2),
+                                    : Colors.white.withValues(alpha: 0.2),
                             shape: BoxShape.circle,
                             border: Border.all(
                               color:

@@ -31,8 +31,8 @@ class TappableIconButtonState extends State<TappableIconButton> {
         widget.icon,
         color:
             _isPressed
-                ? widget.iconColor?.withOpacity(0.7) ??
-                    Colors.white.withOpacity(0.7)
+                ? widget.iconColor?.withValues(alpha: 0.7) ??
+                    Colors.white.withValues(alpha: 0.7)
                 : widget.iconColor ?? Colors.white,
         size: widget.size,
       ),

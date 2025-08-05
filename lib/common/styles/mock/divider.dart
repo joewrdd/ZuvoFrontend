@@ -9,7 +9,7 @@ class CustomDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: color ?? ConstantColors.darkerGrey.withOpacity(0.7),
+      color: color ?? ConstantColors.darkerGrey.withValues(alpha: 0.7),
       height: 1.0,
     );
   }
