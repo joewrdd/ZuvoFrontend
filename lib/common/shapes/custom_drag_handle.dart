@@ -31,8 +31,8 @@ class CustomDragHandle extends StatelessWidget {
             color:
                 color ??
                 (isDark
-                    ? ConstantColors.fourthLight.withOpacity(0.3)
-                    : ConstantColors.fourthDark.withOpacity(0.3)),
+                    ? ConstantColors.fourthLight.withValues(alpha: 0.3)
+                    : ConstantColors.fourthDark.withValues(alpha: 0.3)),
             borderRadius: BorderRadius.circular((height ?? 4) / 2),
           ),
         ),
@@ -41,7 +41,6 @@ class CustomDragHandle extends StatelessWidget {
   }
 }
 
-// Alternative animated drag handle
 class AnimatedDragHandle extends StatefulWidget {
   final double? width;
   final double? height;
@@ -77,7 +76,6 @@ class _AnimatedDragHandleState extends State<AnimatedDragHandle>
       end: 0.6,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
-    // Auto-animate on mount
     _controller.forward();
   }
 
@@ -110,7 +108,7 @@ class _AnimatedDragHandleState extends State<AnimatedDragHandle>
                           (isDark
                               ? ConstantColors.fourthLight
                               : ConstantColors.fourthDark))
-                      .withOpacity(_animation.value),
+                      .withValues(alpha: _animation.value),
                   borderRadius: BorderRadius.circular((widget.height ?? 4) / 2),
                 ),
               );

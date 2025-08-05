@@ -55,7 +55,6 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
   @override
   void didUpdateWidget(CustomCircularImage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // Re-extract colors if image or useImageColors property changed
     if (widget.image != oldWidget.image ||
         widget.useImageColors != oldWidget.useImageColors ||
         widget.isNetworkImage != oldWidget.isNetworkImage) {
@@ -79,38 +78,33 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
       Uint8List bytes;
 
       if (widget.isNetworkImage) {
-        // For network images, we'll use a simpler approach
         setState(() {
           _dominantColor = _getColorFromImageName(widget.image);
-          _secondaryColor = _dominantColor?.withOpacity(0.7);
+          _secondaryColor = _dominantColor?.withValues(alpha: 0.7);
           _isLoading = false;
         });
         return;
       }
 
-      // Load asset image
       final ByteData data = await rootBundle.load(widget.image);
       bytes = data.buffer.asUint8List();
 
-      // Decode image
       final img.Image? decodedImage = img.decodeImage(bytes);
       if (decodedImage == null) {
         _setFallbackColors();
         return;
       }
 
-      // Sample colors from different parts of the image
       final colors = <Color>[];
       final width = decodedImage.width;
       final height = decodedImage.height;
 
-      // Sample from center and corners
       final samplePoints = [
-        [width ~/ 2, height ~/ 2], // center
-        [width ~/ 4, height ~/ 4], // top-left area
-        [3 * width ~/ 4, height ~/ 4], // top-right area
-        [width ~/ 4, 3 * height ~/ 4], // bottom-left area
-        [3 * width ~/ 4, 3 * height ~/ 4], // bottom-right area
+        [width ~/ 2, height ~/ 2],
+        [width ~/ 4, height ~/ 4],
+        [3 * width ~/ 4, height ~/ 4],
+        [width ~/ 4, 3 * height ~/ 4],
+        [3 * width ~/ 4, 3 * height ~/ 4],
       ];
 
       for (final point in samplePoints) {
@@ -124,7 +118,6 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
         colors.add(color);
       }
 
-      // Find the most vibrant color
       Color dominantColor = colors.first;
       double maxSaturation = 0;
 
@@ -157,13 +150,12 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
   void _setFallbackColors() {
     setState(() {
       _dominantColor = _getColorFromImageName(widget.image);
-      _secondaryColor = _dominantColor?.withOpacity(0.7);
+      _secondaryColor = _dominantColor?.withValues(alpha: 0.7);
       _isLoading = false;
     });
   }
 
   Color _getColorFromImageName(String imagePath) {
-    // Simple color mapping based on common image names/paths
     final path = imagePath.toLowerCase();
     if (path.contains('red')) return Colors.red;
     if (path.contains('blue')) return Colors.blue;
@@ -172,10 +164,10 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
     if (path.contains('purple')) return Colors.purple;
     if (path.contains('orange')) return Colors.orange;
     if (path.contains('pink')) return Colors.pink;
-    if (path.contains('icon') || path.contains('logo'))
+    if (path.contains('icon') || path.contains('logo')) {
       return ConstantColors.primary;
+    }
 
-    // Default colors based on app theme
     return ConstantColors.primary;
   }
 
@@ -186,7 +178,7 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
         width: widget.width,
         height: widget.height,
         decoration: BoxDecoration(
-          color: Colors.grey.withOpacity(0.3),
+          color: Colors.grey.withValues(alpha: 0.3),
           borderRadius: BorderRadius.circular(widget.circularRadius),
         ),
         child: const Center(
@@ -215,10 +207,10 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
                   center: Alignment.center,
                   radius: 1.5,
                   colors: [
-                    _dominantColor!.withOpacity(0.8),
-                    (_secondaryColor ?? _dominantColor!).withOpacity(0.6),
-                    _dominantColor!.withOpacity(0.4),
-                    _dominantColor!.withOpacity(0.2),
+                    _dominantColor!.withValues(alpha: 0.8),
+                    (_secondaryColor ?? _dominantColor!).withValues(alpha: 0.6),
+                    _dominantColor!.withValues(alpha: 0.4),
+                    _dominantColor!.withValues(alpha: 0.2),
                   ],
                   stops: const [0.0, 0.4, 0.7, 1.0],
                 )
@@ -228,7 +220,7 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
             widget.useImageColors && _dominantColor != null
                 ? [
                   BoxShadow(
-                    color: _dominantColor!.withOpacity(0.3),
+                    color: _dominantColor!.withValues(alpha: 0.3),
                     blurRadius: widget.blurIntensity,
                     spreadRadius: 2,
                     offset: const Offset(0, 2),
