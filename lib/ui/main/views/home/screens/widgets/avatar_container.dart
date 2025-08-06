@@ -43,7 +43,7 @@ class AvatarContainerWidget extends StatelessWidget {
                         height: 55,
                       )
                       : Image.asset(
-                        ConstantImages.zuvDesignMain10,
+                        ConstantImages.zuvDesignMain21,
                         width: 55,
                         height: 55,
                       ),

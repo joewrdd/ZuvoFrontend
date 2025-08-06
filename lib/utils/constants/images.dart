@@ -61,6 +61,16 @@ class ConstantImages {
   static const String zuvDesignMain11 = 'assets/designs/10.png';
   static const String zuvDesignMain12 = 'assets/designs/11.png';
   static const String zuvDesignMain13 = 'assets/designs/12.png';
-
+  static const String zuvDesignMain14 = 'assets/designs/13.png';
+  static const String zuvDesignMain15 = 'assets/designs/14.png';
+  static const String zuvDesignMain16 = 'assets/designs/15.png';
+  static const String zuvDesignMain17 = 'assets/designs/16.png';
+  static const String zuvDesignMain18 = 'assets/designs/17.png';
+  static const String zuvDesignMain19 = 'assets/designs/18.png';
+  static const String zuvDesignMain20 = 'assets/designs/19.png';
+  static const String zuvDesignMain21 = 'assets/designs/20.png';
+  static const String zuvDesignMain22 = 'assets/designs/21.png';
+  static const String zuvDesignMain23 = 'assets/designs/22.png';
+  static const String zuvDesignMain24 = 'assets/designs/23.png';
   // -- Payment Methods
 }
