@@ -34,8 +34,13 @@ class ConstantImages {
   static const String postDemoLogo7 = 'assets/images/mercedes/logoDemo.png';
 
   // -- Social Logos
-
-  // -- Category Icons
+  static const String googleLogo = 'assets/icons/social/googleicon.png';
+  static const String githubLogo = 'assets/icons/social/githubicon.png';
+  static const String facebookLogo = 'assets/icons/social/facebookicon.png';
+  static const String instagramLogo = 'assets/icons/social/insta-2.png';
+  static const String tiktokLogo = 'assets/icons/social/tt.png';
+  static const String xLogo = 'assets/icons/social/x.png';
+  static const String webLogo = 'assets/icons/social/web.png';
 
   // -- Icons
   static const String messageLogoIcon = 'assets/app/messageLogoIcon.png';
@@ -44,6 +49,7 @@ class ConstantImages {
   static const String zuvoPost = 'assets/icons/zuvoPosts.png';
 
   // -- Animations
+  static const String splashScreenGif = 'assets/lotties/splashScreenGif.gif';
 
   // -- OnBoarding
 
@@ -72,5 +78,14 @@ class ConstantImages {
   static const String zuvDesignMain22 = 'assets/designs/21.png';
   static const String zuvDesignMain23 = 'assets/designs/22.png';
   static const String zuvDesignMain24 = 'assets/designs/23.png';
+
   // -- Payment Methods
+  static const String visaLogo = 'assets/icons/payment/visa.png';
+  static const String mastercardLogo = 'assets/icons/payment/master-card.png';
+  static const String paypalLogo = 'assets/icons/payment/paypal.png';
+  static const String stripeLogo = 'assets/icons/payment/stripe.png';
+  static const String applePayLogo = 'assets/icons/payment/apple-pay.png';
+  static const String googlePayLogo = 'assets/icons/payment/google-pay.png';
+  static const String amazonPayLogo = 'assets/icons/payment/credit-card.png';
+  static const String venmoLogo = 'assets/icons/payment/venmo.png';
 }

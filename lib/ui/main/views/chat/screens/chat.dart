@@ -10,7 +10,7 @@ class ChatScreen extends StatelessWidget {
     final isDark = HelperFunctions.isDarkMode(context);
     return Scaffold(
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
-      body: Center(child: Text('Chat')),
+      body: Center(child: Column(children: [Text('Chat')])),
     );
   }
 }

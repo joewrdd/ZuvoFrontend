@@ -13,8 +13,8 @@ class NavigationController extends GetxController {
     const HomeScreen(),
     const SearchScreen(),
     Container(),
-    const InboxScreen(),
     const ChatScreen(),
+    const InboxScreen(),
   ];
 
   void handleTabSelection(BuildContext context, int index) {
