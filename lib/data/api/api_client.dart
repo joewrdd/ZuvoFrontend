@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:zuvo/data/api/exceptions.dart';
 import '../api/models/auth_tokens.dart';
 import '../services/secure_storage_services.dart';
@@ -43,7 +44,9 @@ class ApiClient {
       onError: (DioException err, handler) async {
         if (err.response?.statusCode == 401) {
           try {
-            print("Token Expired, Attempting to Refresh...");
+            if (kDebugMode) {
+              print("Token Expired, Attempting to Refresh...");
+            }
             final refreshToken = await _storageService.getRefreshToken();
             if (refreshToken == null) {
               throw Exception(
@@ -69,7 +72,9 @@ class ApiClient {
             return handler.resolve(retryResponse);
           } catch (e) {
             await _storageService.deleteTokens();
-            print("Failed to Refresh Token: $e");
+            if (kDebugMode) {
+              print("Failed to Refresh Token: $e");
+            }
             return handler.next(err);
           }
         }

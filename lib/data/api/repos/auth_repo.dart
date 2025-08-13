@@ -91,8 +91,9 @@ class AuthRepository {
       if (firstName != null) data['first_name'] = firstName;
       if (lastName != null) data['last_name'] = lastName;
       if (bio != null) data['bio'] = bio;
-      if (profilePictureUrl != null)
+      if (profilePictureUrl != null) {
         data['profile_picture_url'] = profilePictureUrl;
+      }
       if (privateAccount != null) data['private_account'] = privateAccount;
 
       final response = await _apiClient.put('auth/update-profile', data: data);
