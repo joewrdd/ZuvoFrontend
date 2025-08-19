@@ -21,7 +21,7 @@ class PostHeaderWidget extends StatelessWidget {
           child: Row(
             children: [
               CustomCircularImage(
-                image: ConstantImages.postDemoLogo7,
+                image: ConstantImages.mainUser,
                 width: 30,
                 height: 30,
                 backgroundColor: Colors.transparent,
@@ -34,7 +34,7 @@ class PostHeaderWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(left: 2),
                     child: Text(
-                      'mercedesbenz',
+                      'joewrdd',
                       style: TextStyle(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
@@ -61,7 +61,7 @@ class PostHeaderWidget extends StatelessWidget {
                       ),
                       const SizedBox(width: 2),
                       Text(
-                        'Santa Monica, USA',
+                        'Tokyo, Japan',
                         style: TextStyle(
                           fontSize: 9.5,
                           fontWeight: FontWeight.w300,

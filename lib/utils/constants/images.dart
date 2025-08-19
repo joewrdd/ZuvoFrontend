@@ -13,6 +13,7 @@ class ConstantImages {
   static const String testUser5 = 'assets/images/testUser5.png';
   static const String testUser6 = 'assets/images/testUser6.png';
   static const String testUser7 = 'assets/images/testUser7.png';
+  static const String mainUser = 'assets/icons/mainUser.png';
 
   // -- Nav Icons
   static const String homeIcon = 'assets/icons/nav-icons/1.png';
@@ -32,6 +33,13 @@ class ConstantImages {
   static const String postDemo8 = 'assets/images/mercedes/8.jpg';
   static const String postDemo9 = 'assets/images/mercedes/9.jpg';
   static const String postDemoLogo7 = 'assets/images/mercedes/logoDemo.png';
+
+  // -- Japan
+  static const String japan1 = 'assets/images/japan/j1.png';
+  static const String japan2 = 'assets/images/japan/j2.png';
+  static const String japan3 = 'assets/images/japan/j3.png';
+  static const String japan4 = 'assets/images/japan/j4.png';
+  static const String japan5 = 'assets/images/japan/j5.png';
 
   // -- Social Logos
   static const String googleLogo = 'assets/icons/social/googleicon.png';

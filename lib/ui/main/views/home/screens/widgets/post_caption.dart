@@ -13,7 +13,7 @@ class PostCaptionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'mercedesbenz',
+          'joewrdd',
           style: TextStyle(
             fontSize: 10.5,
             fontWeight: FontWeight.w600,
@@ -23,7 +23,7 @@ class PostCaptionWidget extends StatelessWidget {
         ),
         const SizedBox(width: 2.5),
         Text(
-          '2018 Mercedes S63 AMG BRABUS 700🔥',
+          'What a country japan is! 🇯🇵 HAD A BEAUTIFUL TIME!',
           style: TextStyle(
             fontSize: 10.5,
             fontWeight: FontWeight.w500,

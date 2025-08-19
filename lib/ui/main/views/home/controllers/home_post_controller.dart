@@ -7,15 +7,11 @@ class HomePostController extends GetxController {
   static HomePostController get instance => Get.find();
 
   final List<String> postImages = const [
-    ConstantImages.postDemo1,
+    ConstantImages.japan1,
     ConstantImages.postDemo2,
     ConstantImages.postDemo3,
-    ConstantImages.postDemo4,
-    ConstantImages.postDemo5,
-    ConstantImages.postDemo6,
-    ConstantImages.postDemo7,
-    ConstantImages.postDemo8,
-    ConstantImages.postDemo9,
+    ConstantImages.japan4,
+    ConstantImages.japan5,
   ];
 
   var currentCarouselIndex = 0.obs;

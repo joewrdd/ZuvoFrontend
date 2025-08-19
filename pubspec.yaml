@@ -87,6 +87,7 @@ flutter:
     - assets/app/
     - assets/icons/nav-icons/
     - assets/images/mercedes/
+    - assets/images/japan/
     - .env
 
   fonts:
