@@ -14,6 +14,7 @@ import '../ui/main/views/notis/screens/inbox.dart';
 import '../ui/main/views/search/screens/search.dart';
 import '../ui/main/views/profile/screens/profile.dart';
 import '../ui/main/views/settings/screens/settings.dart';
+import '../ui/main/views/avatar/screens/style_avatar.dart';
 
 class AppRoutes {
   static final pages = [
@@ -42,6 +43,10 @@ class AppRoutes {
     GetPage(name: CustomRoutes.inbox, page: () => const InboxScreen()),
     GetPage(name: CustomRoutes.search, page: () => const SearchScreen()),
     GetPage(name: CustomRoutes.profile, page: () => const ProfileScreen()),
+    GetPage(
+      name: CustomRoutes.styleAvatar,
+      page: () => const StyleAvatarScreen(),
+    ),
     GetPage(name: CustomRoutes.settings, page: () => const SettingsScreen()),
   ];
 }

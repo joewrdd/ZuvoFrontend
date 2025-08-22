@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:zuvo/common/styles/mock/divider.dart';
+import 'package:zuvo/routes/routes.dart';
 import 'package:zuvo/ui/main/views/drawer/widgets/style_avatar_button.dart';
 import 'package:zuvo/ui/main/views/drawer/widgets/posts_age_count.dart';
 import 'package:zuvo/utils/constants/colors.dart';
@@ -21,7 +23,11 @@ class CustomDrawer extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            StyleAvatarButton(onTap: () {}),
+            StyleAvatarButton(
+              onTap: () {
+                Get.offNamed(CustomRoutes.styleAvatar);
+              },
+            ),
             const SizedBox(height: ConstantSizes.spaceBtwItems / 2),
             Center(
               child: Column(
