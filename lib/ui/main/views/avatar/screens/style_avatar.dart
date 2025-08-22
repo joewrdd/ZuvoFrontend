@@ -14,155 +14,160 @@ class StyleAvatarScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
     Get.put(AvatarCoreController());
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            GestureDetector(
-              onTap: () => Get.back(),
-              child: Container(
-                width: 35,
-                height: 35,
-                decoration: BoxDecoration(
-                  color: ConstantColors.thirdly.withValues(alpha: 0.17),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  LucideIcons.x300,
-                  size: 24,
-                  color: ConstantColors.textWhite,
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              GestureDetector(
+                onTap: () => Get.back(),
+                child: Container(
+                  width: 35,
+                  height: 35,
+                  decoration: BoxDecoration(
+                    color: ConstantColors.thirdly.withValues(alpha: 0.17),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    LucideIcons.x300,
+                    size: 24,
+                    color: ConstantColors.textWhite,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 20),
-            GetX<AvatarCoreController>(
-              builder:
-                  (controller) => Container(
-                    width: 104,
-                    height: 40,
-                    padding: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      color: ConstantColors.thirdly.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Stack(
-                      children: [
-                        AnimatedPositioned(
-                          duration: const Duration(milliseconds: 250),
-                          curve: Curves.easeInOut,
-                          left: controller.isShopMode ? 0 : 50,
-                          top: 0,
-                          child: Container(
-                            width: 50,
-                            height: 36,
-                            decoration: BoxDecoration(
-                              color: ConstantColors.thirdly.withValues(
-                                alpha: 0.17,
+              const SizedBox(width: 20),
+              GetX<AvatarCoreController>(
+                builder:
+                    (controller) => Container(
+                      width: 104,
+                      height: 40,
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        color: ConstantColors.thirdly.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Stack(
+                        children: [
+                          AnimatedPositioned(
+                            duration: const Duration(milliseconds: 250),
+                            curve: Curves.easeInOut,
+                            left: controller.isShopMode ? 0 : 50,
+                            top: 0,
+                            child: Container(
+                              width: 50,
+                              height: 36,
+                              decoration: BoxDecoration(
+                                color: ConstantColors.thirdly.withValues(
+                                  alpha: 0.17,
+                                ),
+                                borderRadius: BorderRadius.circular(18),
                               ),
-                              borderRadius: BorderRadius.circular(18),
                             ),
                           ),
-                        ),
-                        Row(
-                          children: [
-                            GestureDetector(
-                              onTap: () => controller.switchToShop(),
-                              child: Container(
-                                width: 50,
-                                height: 40,
-                                alignment: Alignment.center,
-                                child: Text(
-                                  'Shop',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w800,
-                                    fontFamily: 'SFProDisplay',
-                                    color:
-                                        controller.isShopMode
-                                            ? ConstantColors.textWhite
-                                            : Color.fromARGB(
-                                              255,
-                                              124,
-                                              143,
-                                              162,
-                                            ),
+                          Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () => controller.switchToShop(),
+                                child: Container(
+                                  width: 50,
+                                  height: 40,
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    'Shop',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800,
+                                      fontFamily: 'SFProDisplay',
+                                      color:
+                                          controller.isShopMode
+                                              ? ConstantColors.textWhite
+                                              : Color.fromARGB(
+                                                255,
+                                                124,
+                                                143,
+                                                162,
+                                              ),
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                            GestureDetector(
-                              onTap: () => controller.switchToEdit(),
-                              child: Container(
-                                width: 50,
-                                height: 40,
-                                alignment: Alignment.center,
-                                child: Text(
-                                  'Edit',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w800,
-                                    fontFamily: 'SFProDisplay',
-                                    color:
-                                        !controller.isShopMode
-                                            ? ConstantColors.textWhite
-                                            : Color.fromARGB(
-                                              255,
-                                              124,
-                                              143,
-                                              162,
-                                            ),
+                              GestureDetector(
+                                onTap: () => controller.switchToEdit(),
+                                child: Container(
+                                  width: 50,
+                                  height: 40,
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    'Edit',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800,
+                                      fontFamily: 'SFProDisplay',
+                                      color:
+                                          !controller.isShopMode
+                                              ? ConstantColors.textWhite
+                                              : Color.fromARGB(
+                                                255,
+                                                124,
+                                                143,
+                                                162,
+                                              ),
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ],
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
+              ),
+            ],
+          ),
+          actions: [
+            GetX<AvatarCoreController>(
+              builder:
+                  (controller) =>
+                      !controller.isShopMode
+                          ? Padding(
+                            padding: const EdgeInsets.only(right: 12),
+                            child: Container(
+                              width: 50,
+                              height: 36,
+                              decoration: BoxDecoration(
+                                color: ConstantColors.primary,
+                                borderRadius: BorderRadius.circular(25),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  'Save',
+                                  style: TextStyle(
+                                    fontSize: 12.9,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily: 'SFProDisplay',
+                                    color: ConstantColors.white,
+                                    height: 0.8,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
+                          : const SizedBox.shrink(),
             ),
           ],
         ),
-        actions: [
-          GetX<AvatarCoreController>(
-            builder:
-                (controller) =>
-                    !controller.isShopMode
-                        ? Padding(
-                          padding: const EdgeInsets.only(right: 12),
-                          child: Container(
-                            width: 50,
-                            height: 36,
-                            decoration: BoxDecoration(
-                              color: ConstantColors.primary,
-                              borderRadius: BorderRadius.circular(25),
-                            ),
-                            child: Center(
-                              child: Text(
-                                'Save',
-                                style: TextStyle(
-                                  fontSize: 12.9,
-                                  fontWeight: FontWeight.bold,
-                                  fontFamily: 'SFProDisplay',
-                                  color: ConstantColors.white,
-                                  height: 0.8,
-                                ),
-                              ),
-                            ),
-                          ),
-                        )
-                        : const SizedBox.shrink(),
-          ),
-        ],
-      ),
-      backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
-      body: GetX<AvatarCoreController>(
-        builder:
-            (controller) =>
-                controller.isShopMode ? const ShopAvatar() : const EditAvatar(),
+        backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
+        body: GetX<AvatarCoreController>(
+          builder:
+              (controller) =>
+                  controller.isShopMode
+                      ? const ShopAvatar()
+                      : const EditAvatar(),
+        ),
       ),
     );
   }

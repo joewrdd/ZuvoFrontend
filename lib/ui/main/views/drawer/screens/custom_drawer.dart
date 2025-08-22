@@ -25,7 +25,7 @@ class CustomDrawer extends StatelessWidget {
           children: [
             StyleAvatarButton(
               onTap: () {
-                Get.offNamed(CustomRoutes.styleAvatar);
+                Get.toNamed(CustomRoutes.styleAvatar);
               },
             ),
             const SizedBox(height: ConstantSizes.spaceBtwItems / 2),
