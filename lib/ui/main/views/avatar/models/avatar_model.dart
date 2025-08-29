@@ -1,75 +1,87 @@
 class AvatarModel {
   final String id;
-  final String userId;
-  final String? imageUrl;
-  final String? designId;
-  final Map<String, dynamic>? customizations;
-  final bool isDefault;
+  final String name;
+  final String imageUrl;
+  final String containerImageUrl;
+  final double price;
+  final String avatarType;
+  final int available;
+  final int total;
   final DateTime createdAt;
   final DateTime updatedAt;
 
   AvatarModel({
     required this.id,
-    required this.userId,
-    this.imageUrl,
-    this.designId,
-    this.customizations,
-    required this.isDefault,
+    required this.name,
+    required this.imageUrl,
+    required this.containerImageUrl,
+    required this.price,
+    required this.avatarType,
+    required this.available,
+    required this.total,
     required this.createdAt,
     required this.updatedAt,
   });
 
-  static AvatarModel empty() => AvatarModel(
-    id: '',
-    userId: '',
-    isDefault: true,
-    createdAt: DateTime.now(),
-    updatedAt: DateTime.now(),
-  );
-
-  bool get hasImage => imageUrl != null && imageUrl!.isNotEmpty;
-
-  bool get hasDesign => designId != null && designId!.isNotEmpty;
-
-  bool get isCustomized => customizations != null && customizations!.isNotEmpty;
-
-  factory AvatarModel.fromJson(Map<String, dynamic> json) => AvatarModel(
-    id: json['id'] as String,
-    userId: json['user_id'] as String,
-    imageUrl: json['image_url'] as String?,
-    designId: json['design_id'] as String?,
-    customizations: json['customizations'] as Map<String, dynamic>?,
-    isDefault: json['is_default'] as bool? ?? true,
-    createdAt: DateTime.parse(json['created_at'] as String),
-    updatedAt: DateTime.parse(json['updated_at'] as String),
-  );
-
-  Map<String, dynamic> toJson() => {
-    'image_url': imageUrl,
-    'design_id': designId,
-    'customizations': customizations,
-    'is_default': isDefault,
-  };
-
-  AvatarModel copyWith({
-    String? id,
-    String? userId,
-    String? imageUrl,
-    String? designId,
-    Map<String, dynamic>? customizations,
-    bool? isDefault,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-  }) {
+  factory AvatarModel.fromJson(Map<String, dynamic> json) {
     return AvatarModel(
-      id: id ?? this.id,
-      userId: userId ?? this.userId,
-      imageUrl: imageUrl ?? this.imageUrl,
-      designId: designId ?? this.designId,
-      customizations: customizations ?? this.customizations,
-      isDefault: isDefault ?? this.isDefault,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
+      id: json['id'] as String,
+      name: json['name'] as String,
+      imageUrl: json['image_url'] as String,
+      containerImageUrl: json['container_image_url'] as String,
+      price: (json['price'] as num).toDouble(),
+      avatarType: json['avatar_type'] as String,
+      available: json['available'] as int,
+      total: json['total'] as int,
+      createdAt: DateTime.parse(json['created_at'] as String),
+      updatedAt: DateTime.parse(json['updated_at'] as String),
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'image_url': imageUrl,
+      'container_image_url': containerImageUrl,
+      'price': price,
+      'avatar_type': avatarType,
+      'available': available,
+      'total': total,
+      'created_at': createdAt.toIso8601String(),
+      'updated_at': updatedAt.toIso8601String(),
+    };
+  }
+}
+
+class UserAvatarModel {
+  final String id;
+  final AvatarModel avatar;
+  final DateTime purchasedAt;
+  final bool isActive;
+
+  UserAvatarModel({
+    required this.id,
+    required this.avatar,
+    required this.purchasedAt,
+    required this.isActive,
+  });
+
+  factory UserAvatarModel.fromJson(Map<String, dynamic> json) {
+    return UserAvatarModel(
+      id: json['id'] as String,
+      avatar: AvatarModel.fromJson(json['avatar'] as Map<String, dynamic>),
+      purchasedAt: DateTime.parse(json['purchased_at'] as String),
+      isActive: json['is_active'] as bool,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'avatar': avatar.toJson(),
+      'purchased_at': purchasedAt.toIso8601String(),
+      'is_active': isActive,
+    };
   }
 }

@@ -1,0 +1,74 @@
+import '../api_client.dart';
+import '../../../ui/main/views/avatar/models/avatar_model.dart';
+
+class AvatarRepository {
+  final ApiClient _apiClient = ApiClient();
+
+  // GET /avatars
+  Future<List<AvatarModel>> getAllAvatars({
+    int skip = 0,
+    int limit = 100,
+    String? avatarType,
+    bool availableOnly = false,
+  }) async {
+    final queryParams = <String, dynamic>{'skip': skip, 'limit': limit};
+
+    if (avatarType != null) {
+      queryParams['avatar_type'] = avatarType;
+    }
+
+    if (availableOnly) {
+      queryParams['available_only'] = true;
+    }
+
+    final response = await _apiClient.get(
+      '/avatars',
+      queryParameters: queryParams,
+    );
+
+    return (response as List)
+        .map((json) => AvatarModel.fromJson(json))
+        .toList();
+  }
+
+  // GET /avatars/{id}
+  Future<AvatarModel> getAvatarById(String id) async {
+    final response = await _apiClient.get('/avatars/$id');
+    return AvatarModel.fromJson(response);
+  }
+
+  // GET /avatars/user/my-avatars
+  Future<List<UserAvatarModel>> getMyAvatars() async {
+    final response = await _apiClient.get('/avatars/user/my-avatars');
+    return (response as List)
+        .map((json) => UserAvatarModel.fromJson(json))
+        .toList();
+  }
+
+  // POST /avatars/purchase/{avatar_id}
+  Future<UserAvatarModel> purchaseAvatar(String avatarId) async {
+    final response = await _apiClient.post('/avatars/purchase/$avatarId');
+    return UserAvatarModel.fromJson(response);
+  }
+
+  // PUT /avatars/activate/{avatar_id}
+  Future<void> activateAvatar(String avatarId) async {
+    await _apiClient.put('/avatars/activate/$avatarId');
+  }
+
+  // GET /avatars/types/
+  Future<List<String>> getAvatarTypes() async {
+    final response = await _apiClient.get('/avatars/types/');
+    return (response as List).cast<String>();
+  }
+
+  // GET /avatars/types/{type}
+  Future<List<AvatarModel>> getAvatarsByType(String type) async {
+    return getAllAvatars(avatarType: type);
+  }
+
+  // GET /avatars/available
+  Future<List<AvatarModel>> getAvailableAvatars() async {
+    return getAllAvatars(availableOnly: true);
+  }
+}

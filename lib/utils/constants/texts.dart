@@ -1,71 +1,32 @@
-/// This class contains all the App Text in String formats.
 class ConstantTexts {
-  // -- GLOBAL Texts
-  static const String and = "and";
-  static const String skip = "Skip";
-  static const String done = "Done";
-  static const String submit = "Submit";
-  static const String appName = "T-Store";
-  static const String tContinue = "Continue";
-
-  // -- OnBoarding Texts
-  static const String onBoardingTitle1 = "Find Your Perfect Product";
-  static const String onBoardingTitle2 = "Pay Your Way, Hassle-Free";
-  static const String onBoardingTitle3 = "Fast Delivery Right to Your Doorstep";
-
-  static const String onBoardingSubTitle1 =
-      "Welcome to a World of Limitless Choices - Your Perfect Product Awaits!";
-  static const String onBoardingSubTitle2 =
-      "For Seamless Transactions, Choose Your Payment Path - Your Convenience, Our Priority!";
-  static const String onBoardingSubTitle3 =
-      "From Our Doorstep to Yours - Swift, Secure, and Contactless Delivery!";
-
-  // -- Authentication Forms
-  static const String firstName = "First Name";
-  static const String lastName = "Last Name";
-  static const String email = "E-Mail";
-  static const String password = "Password";
-  static const String newPassword = "New Password";
-  static const String username = "Username";
-  static const String phoneNo = "Phone Number";
-  static const String rememberMe = "Remember Me";
-  static const String forgetPassword = "Forget Password?";
-  static const String signIn = "Sign In";
-  static const String createAccount = "Create Account";
-  static const String orSignInWith = "or sign in with";
-  static const String orSignUpWith = "or sign up with";
-  static const String iAgreeTo = "I agree to";
-  static const String privacyPolicy = "Privacy Policy";
-  static const String termsOfUse = "Terms of Use";
-  static const String verificationCode = "verificationCode";
-  static const String resendEmail = "Resend Email";
-  static const String resendEmailIn = "Resend email in";
-
-  // -- Authentication Headings
-  static const String loginTitle = "Let’s Get You In,";
-  static const String loginSubTitle =
-      "Explore Endless Options With Ultimate Ease & Experience.";
-  static const String signupTitle = "Create Personal Your Account";
-  static const String forgetPasswordTitle = "Forgot Password?";
-  static const String forgetPasswordSubTitle =
-      "No worries! Enter your email and we'll send you a reset link.";
-  static const String changeYourPasswordTitle = "Password Reset Email Sent";
-  static const String changeYourPasswordSubTitle =
-      "Your Account Security is Our Priority! We've Sent You a Secure Link to Safely Change Your Password and Keep Your Account Protected.";
-  static const String confirmEmail = "Verify your email address!";
-  static const String confirmEmailSubTitle =
-      "Congratulations! Your Account Awaits: Verify Your Email to Start Shopping and Experience a World of Unrivaled Deals and Personalized Offers.";
-  static const String emailNotReceivedMessage =
-      "Didn’t get the email? Check your junk/spam or resend it.";
-  static const String yourAccountCreatedTitle =
-      "Your account was successfully created!";
-  static const String yourAccountCreatedSubTitle =
-      "You've Unlocked the Ultimate Shopping Experience: Your Account Has Been Successfully Created. Dive Into Seamless Online Shopping!";
-
-  // -- Product
-  static const String popularProducts = "Popular Products";
-
-  // -- Home
-  static const String homeAppbarTitle = "Uncover Exclusive Finds At";
-  static const String homeAppbarSubTitle = "Jukyo Mall";
+  static const String zuvTextMain = 'Zuv';
+  static const String zuvTextMain1 = 'Zawaiin'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain2 =
+      'Galactic Dark Zamurai'; // Limited (9.99) (0 / 30)
+  static const String zuvTextMain3 = 'Zlower Flower'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain4 =
+      'Mister Zentleman'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain5 = 'Hello Zitty'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain6 = 'Dojo Zword'; // Normal (4.99) (0 / 50)
+  static const String zuvTextMain7 = 'Zokémon'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain8 = '911 Z-Lover'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain9 = 'Race-Car Zriver'; // Hot (9.99) (0 / 45)
+  static const String zuvTextMain10 = 'T-Zex'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain11 =
+      'Zobot Invader'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain12 = 'Ski Znow'; // Normal (4.99) (0 / 50)
+  static const String zuvTextMain13 = 'Lady Zummy'; // Hot (12.99) (0 / 55)
+  static const String zuvTextMain14 =
+      'Zolice Officer'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain15 = 'Zug Devourer'; // Hot (12.99) (0 / 55)
+  static const String zuvTextMain16 = 'Zaneki Zen'; // Limited (15.99) (0 / 20)
+  static const String zuvTextMain17 = 'Mr.Zym'; // Normal (4.99) (0 / 22)
+  static const String zuvTextMain18 = 'PokéZ-Ash'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain19 =
+      'Pro Zootballer'; // Normal (6.99) (0 / 88)
+  static const String zuvTextMain20 =
+      'Lord Twin-Zagger'; // Limited (19.99) (0 / 15)
+  static const String zuvTextMain21 = 'Coach Zadel'; // Normal (6.99) (0 / 92)
+  static const String zuvTextMain22 = 'Zavocado'; // Normal (4.99) (0 / 100)
+  static const String zuvTextMain23 = 'Black Zasta'; // Limited (19.99) (0 / 13)
 }

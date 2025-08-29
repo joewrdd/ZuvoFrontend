@@ -84,6 +84,7 @@ flutter:
     - assets/lotties/
     - assets/fonts/
     - assets/designs/
+    - assets/designs/container/
     - assets/app/
     - assets/icons/nav-icons/
     - assets/images/mercedes/

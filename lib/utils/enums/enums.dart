@@ -37,6 +37,8 @@ enum AnalyticsEventType {
   errorOccurred,
 }
 
+enum AvatarType { limited, hot, almostGone, normal }
+
 extension BotModeExtension on BotMode {
   String get value {
     switch (this) {

@@ -63,29 +63,54 @@ class ConstantImages {
 
   // -- ZuvDesigns
   static const String zuvDesignMain = 'assets/designs/zuv.png';
-  static const String zuvDesignMain2 = 'assets/designs/1.png';
-  static const String zuvDesignMain3 = 'assets/designs/2.png';
-  static const String zuvDesignMain4 = 'assets/designs/3.png';
-  static const String zuvDesignMain5 = 'assets/designs/4.png';
-  static const String zuvDesignMain6 = 'assets/designs/5.png';
-  static const String zuvDesignMain7 = 'assets/designs/6.png';
-  static const String zuvDesignMain8 = 'assets/designs/7.png';
-  static const String zuvDesignMain9 = 'assets/designs/8.png';
-  static const String zuvDesignMain10 = 'assets/designs/9.png';
-  static const String zuvDesignMain11 = 'assets/designs/10.png';
-  static const String zuvDesignMain12 = 'assets/designs/11.png';
-  static const String zuvDesignMain13 = 'assets/designs/12.png';
-  static const String zuvDesignMain14 = 'assets/designs/13.png';
-  static const String zuvDesignMain15 = 'assets/designs/14.png';
-  static const String zuvDesignMain16 = 'assets/designs/15.png';
-  static const String zuvDesignMain17 = 'assets/designs/16.png';
-  static const String zuvDesignMain18 = 'assets/designs/17.png';
-  static const String zuvDesignMain19 = 'assets/designs/18.png';
-  static const String zuvDesignMain20 = 'assets/designs/19.png';
-  static const String zuvDesignMain21 = 'assets/designs/20.png';
-  static const String zuvDesignMain22 = 'assets/designs/21.png';
-  static const String zuvDesignMain23 = 'assets/designs/22.png';
-  static const String zuvDesignMain24 = 'assets/designs/23.png';
+  static const String zuvDesignMain1 = 'assets/designs/1.png';
+  static const String zuvDesignMain2 = 'assets/designs/2.png';
+  static const String zuvDesignMain3 = 'assets/designs/3.png';
+  static const String zuvDesignMain4 = 'assets/designs/4.png';
+  static const String zuvDesignMain5 = 'assets/designs/5.png';
+  static const String zuvDesignMain6 = 'assets/designs/6.png';
+  static const String zuvDesignMain7 = 'assets/designs/7.png';
+  static const String zuvDesignMain8 = 'assets/designs/8.png';
+  static const String zuvDesignMain9 = 'assets/designs/9.png';
+  static const String zuvDesignMain10 = 'assets/designs/10.png';
+  static const String zuvDesignMain11 = 'assets/designs/11.png';
+  static const String zuvDesignMain12 = 'assets/designs/12.png';
+  static const String zuvDesignMain13 = 'assets/designs/13.png';
+  static const String zuvDesignMain14 = 'assets/designs/14.png';
+  static const String zuvDesignMain15 = 'assets/designs/15.png';
+  static const String zuvDesignMain16 = 'assets/designs/16.png';
+  static const String zuvDesignMain17 = 'assets/designs/17.png';
+  static const String zuvDesignMain18 = 'assets/designs/18.png';
+  static const String zuvDesignMain19 = 'assets/designs/19.png';
+  static const String zuvDesignMain20 = 'assets/designs/20.png';
+  static const String zuvDesignMain21 = 'assets/designs/21.png';
+  static const String zuvDesignMain22 = 'assets/designs/22.png';
+  static const String zuvDesignMain23 = 'assets/designs/23.png';
+
+  // -- ZuvContainers
+  static const String zuvContainer1 = 'assets/designs/container/1.png';
+  static const String zuvContainer2 = 'assets/designs/container/2.png';
+  static const String zuvContainer3 = 'assets/designs/container/3.png';
+  static const String zuvContainer4 = 'assets/designs/container/4.png';
+  static const String zuvContainer5 = 'assets/designs/container/5.png';
+  static const String zuvContainer6 = 'assets/designs/container/6.png';
+  static const String zuvContainer7 = 'assets/designs/container/7.png';
+  static const String zuvContainer8 = 'assets/designs/container/8.png';
+  static const String zuvContainer9 = 'assets/designs/container/9.png';
+  static const String zuvContainer10 = 'assets/designs/container/10.png';
+  static const String zuvContainer11 = 'assets/designs/container/11.png';
+  static const String zuvContainer12 = 'assets/designs/container/12.png';
+  static const String zuvContainer13 = 'assets/designs/container/13.png';
+  static const String zuvContainer14 = 'assets/designs/container/14.png';
+  static const String zuvContainer15 = 'assets/designs/container/15.png';
+  static const String zuvContainer16 = 'assets/designs/container/16.png';
+  static const String zuvContainer17 = 'assets/designs/container/17.png';
+  static const String zuvContainer18 = 'assets/designs/container/18.png';
+  static const String zuvContainer19 = 'assets/designs/container/19.png';
+  static const String zuvContainer20 = 'assets/designs/container/20.png';
+  static const String zuvContainer21 = 'assets/designs/container/21.png';
+  static const String zuvContainer22 = 'assets/designs/container/22.png';
+  static const String zuvContainer23 = 'assets/designs/container/23.png';
 
   // -- Payment Methods
   static const String visaLogo = 'assets/icons/payment/visa.png';
