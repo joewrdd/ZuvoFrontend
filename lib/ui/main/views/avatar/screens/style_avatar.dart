@@ -29,7 +29,10 @@ class StyleAvatarScreen extends StatelessWidget {
                   width: 35,
                   height: 35,
                   decoration: BoxDecoration(
-                    color: ConstantColors.thirdly.withValues(alpha: 0.17),
+                    color:
+                        isDark
+                            ? ConstantColors.thirdly.withValues(alpha: 0.17)
+                            : ConstantColors.fourthDark.withValues(alpha: 0.37),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -47,7 +50,12 @@ class StyleAvatarScreen extends StatelessWidget {
                       height: 40,
                       padding: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
-                        color: ConstantColors.thirdly.withValues(alpha: 0.1),
+                        color:
+                            isDark
+                                ? ConstantColors.thirdly.withValues(alpha: 0.1)
+                                : ConstantColors.fourthDark.withValues(
+                                  alpha: 0.3,
+                                ),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Stack(
@@ -61,9 +69,14 @@ class StyleAvatarScreen extends StatelessWidget {
                               width: 50,
                               height: 36,
                               decoration: BoxDecoration(
-                                color: ConstantColors.thirdly.withValues(
-                                  alpha: 0.17,
-                                ),
+                                color:
+                                    isDark
+                                        ? ConstantColors.thirdly.withValues(
+                                          alpha: 0.17,
+                                        )
+                                        : ConstantColors.fourthDark.withValues(
+                                          alpha: 0.37,
+                                        ),
                                 borderRadius: BorderRadius.circular(18),
                               ),
                             ),
@@ -83,14 +96,19 @@ class StyleAvatarScreen extends StatelessWidget {
                                       fontWeight: FontWeight.w800,
                                       fontFamily: 'SFProDisplay',
                                       color:
-                                          controller.isShopMode
-                                              ? ConstantColors.textWhite
-                                              : Color.fromARGB(
-                                                255,
-                                                124,
-                                                143,
-                                                162,
-                                              ),
+                                          isDark
+                                              ? (controller.isShopMode
+                                                  ? ConstantColors.textWhite
+                                                  : Color.fromARGB(
+                                                    255,
+                                                    124,
+                                                    143,
+                                                    162,
+                                                  ))
+                                              : (controller.isShopMode
+                                                  ? ConstantColors.white
+                                                  : ConstantColors.white
+                                                      .withValues(alpha: 0.55)),
                                     ),
                                   ),
                                 ),
@@ -108,14 +126,19 @@ class StyleAvatarScreen extends StatelessWidget {
                                       fontWeight: FontWeight.w800,
                                       fontFamily: 'SFProDisplay',
                                       color:
-                                          !controller.isShopMode
-                                              ? ConstantColors.textWhite
-                                              : Color.fromARGB(
-                                                255,
-                                                124,
-                                                143,
-                                                162,
-                                              ),
+                                          isDark
+                                              ? (!controller.isShopMode
+                                                  ? ConstantColors.textWhite
+                                                  : Color.fromARGB(
+                                                    255,
+                                                    124,
+                                                    143,
+                                                    162,
+                                                  ))
+                                              : (!controller.isShopMode
+                                                  ? ConstantColors.white
+                                                  : ConstantColors.white
+                                                      .withValues(alpha: 0.55)),
                                     ),
                                   ),
                                 ),
