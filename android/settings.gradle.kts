@@ -1,3 +1,16 @@
+gradle.beforeProject {
+    it.plugins.withId("com.android.application") {
+        it.extensions.configure<com.android.build.gradle.AppExtension>("android") {
+            ndkVersion = "26.1.10909125"
+        }
+    }
+    it.plugins.withId("com.android.library") {
+        it.extensions.configure<com.android.build.gradle.LibraryExtension>("android") {
+            ndkVersion = "26.1.10909125"
+        }
+    }
+}
+
 pluginManagement {
     val flutterSdkPath = run {
         val properties = java.util.Properties()
