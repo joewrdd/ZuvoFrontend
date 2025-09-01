@@ -24,7 +24,11 @@ class UserAvatars extends StatelessWidget {
                 controller.selectedTab == AvatarTab.outfits
                     ? 'My Outfits'
                     : 'Favorites',
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                style: TextStyle(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 16,
+                  color: isDark ? ConstantColors.white : ConstantColors.black,
+                ),
               ),
               const SizedBox(height: ConstantSizes.md),
               if (controller.selectedTab == AvatarTab.outfits) ...[

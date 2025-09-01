@@ -1,3 +1,4 @@
+import 'package:animated_icon/animated_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -54,30 +55,24 @@ class ShopAvatar extends StatelessWidget {
                     fontSize: 16,
                     color: isDark ? ConstantColors.white : ConstantColors.black,
                     fontWeight: FontWeight.w500,
+                    letterSpacing: -0.5,
                   ),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  controller.errorMessage,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: isDark ? ConstantColors.white : ConstantColors.black,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  height: 40,
-                  width: 40,
-                  decoration: BoxDecoration(
-                    color: isDark ? ConstantColors.white : ConstantColors.black,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    LucideIcons.refreshCcw,
-                    size: 20,
-                    color: ConstantColors.primary,
+                const SizedBox(height: 2),
+                InkWell(
+                  onTap: () {},
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  child: IgnorePointer(
+                    child: AnimateIcon(
+                      key: UniqueKey(),
+                      onTap: () {},
+                      iconType: IconType.continueAnimation,
+                      height: 70,
+                      width: 70,
+                      color: ConstantColors.primary,
+                      animateIcon: AnimateIcons.refresh,
+                    ),
                   ),
                 ),
               ],

@@ -20,9 +20,9 @@ tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
 subprojects {
-    afterEvaluate {
+    if (name == "rive_common") {
         extensions.findByType<com.android.build.gradle.BaseExtension>()?.apply {
-            ndkVersion = "26.1.10909125"
+            ndkVersion = "27.0.12077973"
         }
     }
 }
