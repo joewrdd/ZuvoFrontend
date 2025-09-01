@@ -24,20 +24,11 @@ class ShopAvatar extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AvatarDisplayContainerShimmer(
-                  title: 'All',
-                  itemCount: 4,
-                ),
+                AvatarDisplayContainerShimmer(title: 'All', itemCount: 4),
                 const SizedBox(height: ConstantSizes.sm),
-                AvatarDisplayContainerShimmer(
-                  title: 'Limited',
-                  itemCount: 3,
-                ),
+                AvatarDisplayContainerShimmer(title: 'Limited', itemCount: 3),
                 const SizedBox(height: ConstantSizes.sm),
-                AvatarDisplayContainerShimmer(
-                  title: 'Hot',
-                  itemCount: 3,
-                ),
+                AvatarDisplayContainerShimmer(title: 'Hot', itemCount: 3),
                 const SizedBox(height: ConstantSizes.sm),
                 AvatarDisplayContainerShimmer(
                   title: 'Almost Gone',
