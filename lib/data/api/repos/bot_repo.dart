@@ -54,6 +54,25 @@ class BotRepository {
     }
   }
 
+  // POST /bot/chat/enhanced - NEW VECTOR SEARCH ENDPOINT
+  Future<Map<String, dynamic>> chatWithEnhancedBot({
+    required String message,
+    bool useVectorSearch = true,
+  }) async {
+    try {
+      final response = await _apiClient.post(
+        'bot/chat/enhanced',
+        data: {
+          'message': message,
+          'use_vector_search': useVectorSearch,
+        },
+      );
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
   // GET /bot/health
   Future<Map<String, dynamic>> getBotHealthCheck() async {
     try {
@@ -160,6 +179,38 @@ class BotRepository {
       if (settings != null) data['settings'] = settings;
 
       final response = await _apiClient.put('bot/me', data: data);
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // =====================
+  // EMBEDDING MANAGEMENT (ADMIN/DEBUG)
+  // =====================
+
+  // GET /bot/embeddings/stats
+  Future<Map<String, dynamic>> getEmbeddingStatistics() async {
+    try {
+      final response = await _apiClient.get('bot/embeddings/stats');
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // POST /bot/embeddings/process
+  Future<Map<String, dynamic>> triggerEmbeddingProcessing({
+    int? limit,
+  }) async {
+    try {
+      final Map<String, dynamic> queryParams = {};
+      if (limit != null) queryParams['limit'] = limit.toString();
+
+      final response = await _apiClient.post(
+        'bot/embeddings/process',
+        queryParameters: queryParams,
+      );
       return response;
     } catch (e) {
       throw _handleError(e);
