@@ -217,6 +217,20 @@ class BotRepository {
     }
   }
 
+  // POST /bot/embeddings/process/{post_id}
+  Future<Map<String, dynamic>> processPostEmbedding({
+    required String postId,
+  }) async {
+    try {
+      final response = await _apiClient.post(
+        'bot/embeddings/process/$postId',
+      );
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
   Exception _handleError(dynamic error) {
     if (error is AppException) {
       return error;

@@ -26,21 +26,21 @@ class FollowModel {
     id: '',
     followerId: '',
     followingId: '',
-    status: FollowStatus.pending,
+    status: FollowStatus.PENDING,
     createdAt: DateTime.now(),
     updatedAt: DateTime.now(),
   );
 
-  bool get isPending => status == FollowStatus.pending;
+  bool get isPending => status == FollowStatus.PENDING;
 
-  bool get isAccepted => status == FollowStatus.accepted;
+  bool get isAccepted => status == FollowStatus.ACCEPTED;
 
   factory FollowModel.fromJson(Map<String, dynamic> json) => FollowModel(
     id: json['id'] as String,
     followerId: json['follower_id'] as String,
     followingId: json['following_id'] as String,
     status: FollowStatusExtension.fromString(
-      json['status'] as String? ?? 'pending',
+      json['status'] as String? ?? 'PENDING',
     ),
     createdAt: DateTime.parse(json['created_at'] as String),
     updatedAt: DateTime.parse(json['updated_at'] as String),

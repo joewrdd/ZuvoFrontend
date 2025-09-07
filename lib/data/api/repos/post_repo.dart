@@ -1,5 +1,6 @@
 import '../api_client.dart';
 import '../exceptions.dart';
+import '../../../utils/enums/enums.dart';
 
 class PostRepository {
   final ApiClient _apiClient = ApiClient();
@@ -13,7 +14,7 @@ class PostRepository {
     required String content,
     List<String>? mediaUrls,
     List<String>? tags,
-    bool isPublic = true,
+    PostVisibility visibility = PostVisibility.PUBLIC,
   }) async {
     try {
       final response = await _apiClient.post(
@@ -22,7 +23,7 @@ class PostRepository {
           'content': content,
           'media_urls': mediaUrls ?? [],
           'tags': tags ?? [],
-          'is_public': isPublic,
+          'visibility': visibility.value,
         },
       );
       return response;
@@ -70,7 +71,7 @@ class PostRepository {
     String? content,
     List<String>? mediaUrls,
     List<String>? tags,
-    bool? isPublic,
+    PostVisibility? visibility,
   }) async {
     try {
       final Map<String, dynamic> data = {};
@@ -78,7 +79,7 @@ class PostRepository {
       if (content != null) data['content'] = content;
       if (mediaUrls != null) data['media_urls'] = mediaUrls;
       if (tags != null) data['tags'] = tags;
-      if (isPublic != null) data['is_public'] = isPublic;
+      if (visibility != null) data['visibility'] = visibility.value;
 
       final response = await _apiClient.put('posts/$postId', data: data);
       return response;

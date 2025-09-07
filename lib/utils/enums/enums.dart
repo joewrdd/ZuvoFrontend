@@ -10,9 +10,9 @@ enum MessageStatus { sent, delivered, failed, edited }
 
 enum PostType { text, image, video, mixed }
 
-enum PostVisibility { public, private, friendsOnly }
+enum PostVisibility { PUBLIC, FRIENDS_ONLY, PRIVATE }
 
-enum FollowStatus { pending, accepted }
+enum FollowStatus { PENDING, ACCEPTED, REJECTED }
 
 enum LikeableType { post, comment }
 
@@ -172,25 +172,25 @@ extension PostTypeExtension on PostType {
 extension PostVisibilityExtension on PostVisibility {
   String get value {
     switch (this) {
-      case PostVisibility.public:
-        return 'public';
-      case PostVisibility.private:
-        return 'private';
-      case PostVisibility.friendsOnly:
-        return 'friends_only';
+      case PostVisibility.PUBLIC:
+        return 'PUBLIC';
+      case PostVisibility.PRIVATE:
+        return 'PRIVATE';
+      case PostVisibility.FRIENDS_ONLY:
+        return 'FRIENDS_ONLY';
     }
   }
 
   static PostVisibility fromString(String value) {
     switch (value) {
-      case 'public':
-        return PostVisibility.public;
-      case 'private':
-        return PostVisibility.private;
-      case 'friends_only':
-        return PostVisibility.friendsOnly;
+      case 'PUBLIC':
+        return PostVisibility.PUBLIC;
+      case 'PRIVATE':
+        return PostVisibility.PRIVATE;
+      case 'FRIENDS_ONLY':
+        return PostVisibility.FRIENDS_ONLY;
       default:
-        return PostVisibility.public;
+        return PostVisibility.PUBLIC;
     }
   }
 }
@@ -198,21 +198,25 @@ extension PostVisibilityExtension on PostVisibility {
 extension FollowStatusExtension on FollowStatus {
   String get value {
     switch (this) {
-      case FollowStatus.pending:
-        return 'pending';
-      case FollowStatus.accepted:
-        return 'accepted';
+      case FollowStatus.PENDING:
+        return 'PENDING';
+      case FollowStatus.ACCEPTED:
+        return 'ACCEPTED';
+      case FollowStatus.REJECTED:
+        return 'REJECTED';
     }
   }
 
   static FollowStatus fromString(String value) {
     switch (value) {
-      case 'pending':
-        return FollowStatus.pending;
-      case 'accepted':
-        return FollowStatus.accepted;
+      case 'PENDING':
+        return FollowStatus.PENDING;
+      case 'ACCEPTED':
+        return FollowStatus.ACCEPTED;
+      case 'REJECTED':
+        return FollowStatus.REJECTED;
       default:
-        return FollowStatus.pending;
+        return FollowStatus.PENDING;
     }
   }
 }

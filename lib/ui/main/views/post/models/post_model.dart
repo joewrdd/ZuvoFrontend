@@ -40,7 +40,7 @@ class PostModel {
     content: '',
     mediaUrls: [],
     postType: PostType.text,
-    visibility: PostVisibility.public,
+    visibility: PostVisibility.PUBLIC,
     createdAt: DateTime.now(),
     updatedAt: DateTime.now(),
   );
@@ -49,7 +49,7 @@ class PostModel {
 
   bool get isDeleted => deletedAt != null;
 
-  bool get isPublic => visibility == PostVisibility.public;
+  bool get isPublic => visibility == PostVisibility.PUBLIC;
 
   factory PostModel.fromJson(Map<String, dynamic> json) => PostModel(
     id: json['id'] as String,
@@ -63,7 +63,7 @@ class PostModel {
       json['post_type'] as String? ?? 'text',
     ),
     visibility: PostVisibilityExtension.fromString(
-      json['visibility'] as String? ?? 'public',
+      json['visibility'] as String? ?? 'PUBLIC',
     ),
     location: json['location'] as String?,
     createdAt: DateTime.parse(json['created_at'] as String),

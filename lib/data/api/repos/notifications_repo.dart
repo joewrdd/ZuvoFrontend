@@ -79,16 +79,6 @@ class NotificationsRepository {
     }
   }
 
-  // GET /ws/system/stats
-  Future<Map<String, dynamic>> getWebSocketSystemStats() async {
-    try {
-      final response = await _apiClient.get('ws/system/stats');
-      return response;
-    } catch (e) {
-      throw _handleError(e);
-    }
-  }
-
   Exception _handleError(dynamic error) {
     if (error is AppException) {
       return error;
