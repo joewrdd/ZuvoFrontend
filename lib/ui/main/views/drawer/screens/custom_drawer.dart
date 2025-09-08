@@ -33,7 +33,7 @@ class CustomDrawer extends StatelessWidget {
               child: Column(
                 children: [
                   Image.asset(
-                    ConstantImages.zuvDesignMain21,
+                    ConstantImages.zuvDesignMain20,
                     height: 200,
                     width: 200,
                   ),
