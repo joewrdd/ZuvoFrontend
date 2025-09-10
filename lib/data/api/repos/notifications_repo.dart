@@ -1,10 +1,14 @@
-import '../api_client.dart';
 import '../exceptions.dart';
+import '../../services/interfaces/i_notifications_repository.dart';
+import '../../services/interfaces/i_api_client.dart';
 
-class NotificationsRepository {
-  final ApiClient _apiClient = ApiClient();
+class NotificationsRepository implements INotificationsRepository {
+  final IApiClient _apiClient;
+
+  NotificationsRepository(this._apiClient);
 
   // GET /notifications/
+  @override
   Future<Map<String, dynamic>> getNotifications({
     int skip = 0,
     int limit = 20,
@@ -26,6 +30,7 @@ class NotificationsRepository {
   }
 
   // GET /notifications/unread-count
+  @override
   Future<Map<String, dynamic>> getUnreadCount() async {
     try {
       final response = await _apiClient.get('notifications/unread-count');
@@ -36,6 +41,7 @@ class NotificationsRepository {
   }
 
   // PUT /notifications/{notification_id}/read
+  @override
   Future<Map<String, dynamic>> markNotificationAsRead(
     String notificationId,
   ) async {
@@ -50,6 +56,7 @@ class NotificationsRepository {
   }
 
   // PUT /notifications/mark-all-read
+  @override
   Future<Map<String, dynamic>> markAllNotificationsAsRead() async {
     try {
       final response = await _apiClient.put('notifications/mark-all-read');
@@ -60,6 +67,7 @@ class NotificationsRepository {
   }
 
   // DELETE /notifications/{notification_id}
+  @override
   Future<Map<String, dynamic>> deleteNotification(String notificationId) async {
     try {
       final response = await _apiClient.delete('notifications/$notificationId');
@@ -70,6 +78,7 @@ class NotificationsRepository {
   }
 
   // GET /notifications/stats
+  @override
   Future<Map<String, dynamic>> getNotificationStats() async {
     try {
       final response = await _apiClient.get('notifications/stats');

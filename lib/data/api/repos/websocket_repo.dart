@@ -1,14 +1,18 @@
-import '../api_client.dart';
 import '../exceptions.dart';
+import '../../services/interfaces/i_websocket_repository.dart';
+import '../../services/interfaces/i_api_client.dart';
 
-class WebSocketRepository {
-  final ApiClient _apiClient = ApiClient();
+class WebSocketRepository implements IWebSocketRepository {
+  final IApiClient _apiClient;
+
+  WebSocketRepository(this._apiClient);
 
   // =====================
   // WEBSOCKET SYSTEM ENDPOINTS
   // =====================
 
   // GET /ws/system/stats
+  @override
   Future<Map<String, dynamic>> getWebSocketSystemStats() async {
     try {
       final response = await _apiClient.get('ws/system/stats');
@@ -19,6 +23,7 @@ class WebSocketRepository {
   }
 
   // POST /ws/system/broadcast
+  @override
   Future<Map<String, dynamic>> broadcastSystemMessage({
     required String title,
     required String message,
@@ -40,6 +45,7 @@ class WebSocketRepository {
   }
 
   // GET /ws/system/redis-health
+  @override
   Future<Map<String, dynamic>> checkRedisHealth() async {
     try {
       final response = await _apiClient.get('ws/system/redis-health');
@@ -50,6 +56,7 @@ class WebSocketRepository {
   }
 
   // GET /ws/system/rate-limits
+  @override
   Future<Map<String, dynamic>> getRateLimitInfo() async {
     try {
       final response = await _apiClient.get('ws/system/rate-limits');
@@ -60,6 +67,7 @@ class WebSocketRepository {
   }
 
   // POST /ws/system/reset-rate-limits
+  @override
   Future<Map<String, dynamic>> resetUserRateLimits({
     required String targetUserId,
   }) async {

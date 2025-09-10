@@ -1,11 +1,15 @@
 import 'package:dio/dio.dart';
-import '../api_client.dart';
 import '../exceptions.dart';
+import '../../services/interfaces/i_auth_repository.dart';
+import '../../services/interfaces/i_api_client.dart';
 
-class AuthRepository {
-  final ApiClient _apiClient = ApiClient();
+class AuthRepository implements IAuthRepository {
+  final IApiClient _apiClient;
+
+  AuthRepository(this._apiClient);
 
   // POST /auth/signup
+  @override
   Future<Map<String, dynamic>> signup({
     required String email,
     required String username,
@@ -33,6 +37,7 @@ class AuthRepository {
   }
 
   // POST /auth/login
+  @override
   Future<Map<String, dynamic>> login({
     required String email,
     required String password,
@@ -56,6 +61,7 @@ class AuthRepository {
   }
 
   // GET /auth/me
+  @override
   Future<Map<String, dynamic>> getCurrentUser() async {
     try {
       final response = await _apiClient.get('auth/me');
@@ -66,6 +72,7 @@ class AuthRepository {
   }
 
   // POST /auth/logout
+  @override
   Future<Map<String, dynamic>> logout() async {
     try {
       final response = await _apiClient.post('auth/logout');
@@ -76,6 +83,7 @@ class AuthRepository {
   }
 
   // PUT /auth/update-profile
+  @override
   Future<Map<String, dynamic>> updateProfile({
     String? username,
     String? firstName,
@@ -104,6 +112,7 @@ class AuthRepository {
   }
 
   // GET /auth/profile/{username}
+  @override
   Future<Map<String, dynamic>> getPublicProfile(String username) async {
     try {
       final response = await _apiClient.get('auth/profile/$username');
@@ -114,6 +123,7 @@ class AuthRepository {
   }
 
   // DELETE /auth/delete-account
+  @override
   Future<Map<String, dynamic>> deleteAccount() async {
     try {
       final response = await _apiClient.delete('auth/delete-account');

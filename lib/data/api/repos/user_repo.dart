@@ -1,10 +1,14 @@
-import '../api_client.dart';
 import '../exceptions.dart';
+import '../../services/interfaces/i_user_repository.dart';
+import '../../services/interfaces/i_api_client.dart';
 
-class UserRepository {
-  final ApiClient _apiClient = ApiClient();
+class UserRepository implements IUserRepository {
+  final IApiClient _apiClient;
+
+  UserRepository(this._apiClient);
 
   // GET /auth/profile/{username}
+  @override
   Future<Map<String, dynamic>> getUserByUsername(String username) async {
     try {
       final response = await _apiClient.get('auth/profile/$username');
@@ -15,6 +19,7 @@ class UserRepository {
   }
 
   // GET /users/{user_id}
+  @override
   Future<Map<String, dynamic>> getUserById(String userId) async {
     try {
       final response = await _apiClient.get('users/$userId');
@@ -25,6 +30,7 @@ class UserRepository {
   }
 
   // GET /users/search
+  @override
   Future<Map<String, dynamic>> searchUsers(
     String query, {
     int skip = 0,
@@ -42,6 +48,7 @@ class UserRepository {
   }
 
   // GET /users/recommended
+  @override
   Future<Map<String, dynamic>> getRecommendedUsers({
     int skip = 0,
     int limit = 10,
@@ -58,6 +65,7 @@ class UserRepository {
   }
 
   // GET /users/popular
+  @override
   Future<Map<String, dynamic>> getPopularUsers({
     int skip = 0,
     int limit = 10,
@@ -74,6 +82,7 @@ class UserRepository {
   }
 
   // GET /users/by-location
+  @override
   Future<Map<String, dynamic>> getUsersByLocation(
     String location, {
     int skip = 0,
@@ -91,6 +100,7 @@ class UserRepository {
   }
 
   // GET /users/stats/overview
+  @override
   Future<Map<String, dynamic>> getUserStatsOverview() async {
     try {
       final response = await _apiClient.get('users/stats/overview');

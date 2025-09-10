@@ -1,10 +1,14 @@
-import '../api_client.dart';
 import '../exceptions.dart';
+import '../../services/interfaces/i_like_repository.dart';
+import '../../services/interfaces/i_api_client.dart';
 
-class LikeRepository {
-  final ApiClient _apiClient = ApiClient();
+class LikeRepository implements ILikeRepository {
+  final IApiClient _apiClient;
+
+  LikeRepository(this._apiClient);
 
   // POST /posts/{post_id}/like
+  @override
   Future<Map<String, dynamic>> togglePostLike(String postId) async {
     try {
       final response = await _apiClient.post('posts/$postId/like');
@@ -15,6 +19,7 @@ class LikeRepository {
   }
 
   // POST /posts/comments/{comment_id}/like
+  @override
   Future<Map<String, dynamic>> toggleCommentLike(String commentId) async {
     try {
       final response = await _apiClient.post('posts/comments/$commentId/like');

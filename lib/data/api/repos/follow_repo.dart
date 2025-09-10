@@ -1,10 +1,14 @@
-import '../api_client.dart';
 import '../exceptions.dart';
+import '../../services/interfaces/i_follow_repository.dart';
+import '../../services/interfaces/i_api_client.dart';
 
-class FollowRepository {
-  final ApiClient _apiClient = ApiClient();
+class FollowRepository implements IFollowRepository {
+  final IApiClient _apiClient;
+
+  FollowRepository(this._apiClient);
 
   // POST /users/{user_id}/follow
+  @override
   Future<Map<String, dynamic>> followUser(String userId) async {
     try {
       final response = await _apiClient.post('users/$userId/follow');
@@ -15,6 +19,7 @@ class FollowRepository {
   }
 
   // DELETE /users/{user_id}/unfollow
+  @override
   Future<Map<String, dynamic>> unfollowUser(String userId) async {
     try {
       final response = await _apiClient.delete('users/$userId/unfollow');
@@ -25,6 +30,7 @@ class FollowRepository {
   }
 
   // GET /users/{user_id}/followers
+  @override
   Future<Map<String, dynamic>> getUserFollowers(
     String userId, {
     int skip = 0,
@@ -42,6 +48,7 @@ class FollowRepository {
   }
 
   // GET /users/{user_id}/following
+  @override
   Future<Map<String, dynamic>> getUserFollowing(
     String userId, {
     int skip = 0,
@@ -59,6 +66,7 @@ class FollowRepository {
   }
 
   // GET /users/follow-requests
+  @override
   Future<Map<String, dynamic>> getFollowRequests({
     int skip = 0,
     int limit = 20,
@@ -75,6 +83,7 @@ class FollowRepository {
   }
 
   // POST /users/follow-requests/{request_id}/accept
+  @override
   Future<Map<String, dynamic>> acceptFollowRequest(String requestId) async {
     try {
       final response = await _apiClient.post(
@@ -87,6 +96,7 @@ class FollowRepository {
   }
 
   // POST /users/follow-requests/{request_id}/decline
+  @override
   Future<Map<String, dynamic>> declineFollowRequest(String requestId) async {
     try {
       final response = await _apiClient.post(
@@ -99,6 +109,7 @@ class FollowRepository {
   }
 
   // GET /users/{user_id}/follow-status
+  @override
   Future<Map<String, dynamic>> getFollowStatus(String userId) async {
     try {
       final response = await _apiClient.get('users/$userId/follow-status');

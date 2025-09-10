@@ -3,13 +3,13 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:zuvo/ui/main/views/avatar/models/avatar_model.dart';
 import '../../../../../data/api/exceptions.dart';
-import '../../../../../data/api/repos/avatar_repo.dart';
+import '../../../../../data/services/interfaces/i_avatar_repository.dart';
 import '../../../../../utils/enums/enums.dart';
 
 class AvatarShopController extends GetxController {
   static AvatarShopController get instance => Get.find();
 
-  final AvatarRepository _avatarRepository = AvatarRepository();
+  final IAvatarRepository _avatarRepository = Get.find<IAvatarRepository>();
 
   final RxBool _isLoading = false.obs;
   final RxBool _isConnecting = false.obs;

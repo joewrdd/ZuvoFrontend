@@ -1,14 +1,18 @@
-import '../api_client.dart';
 import '../exceptions.dart';
+import '../../services/interfaces/i_bot_repository.dart';
+import '../../services/interfaces/i_api_client.dart';
 
-class BotRepository {
-  final ApiClient _apiClient = ApiClient();
+class BotRepository implements IBotRepository {
+  final IApiClient _apiClient;
+
+  BotRepository(this._apiClient);
 
   // =====================
   // CHAT ENDPOINTS
   // =====================
 
   // POST /bot/chat
+  @override
   Future<Map<String, dynamic>> chatWithRecommendationBot({
     required String message,
   }) async {
@@ -24,6 +28,7 @@ class BotRepository {
   }
 
   // POST /bot/buddy/chat
+  @override
   Future<Map<String, dynamic>> chatWithBuddyBot({
     required String message,
   }) async {
@@ -39,6 +44,7 @@ class BotRepository {
   }
 
   // POST /bot/unified/chat
+  @override
   Future<Map<String, dynamic>> chatWithUnifiedBot({
     required String botType, // "recommendation" or "buddy"
     required String message,
@@ -55,6 +61,7 @@ class BotRepository {
   }
 
   // POST /bot/chat/enhanced - NEW VECTOR SEARCH ENDPOINT
+  @override
   Future<Map<String, dynamic>> chatWithEnhancedBot({
     required String message,
     bool useVectorSearch = true,
@@ -74,6 +81,7 @@ class BotRepository {
   }
 
   // GET /bot/health
+  @override
   Future<Map<String, dynamic>> getBotHealthCheck() async {
     try {
       final response = await _apiClient.get('bot/health');
@@ -88,6 +96,7 @@ class BotRepository {
   // =====================
 
   // POST /bot/buddy/clear
+  @override
   Future<Map<String, dynamic>> clearBuddyConversation() async {
     try {
       final response = await _apiClient.post('bot/buddy/clear');
@@ -98,6 +107,7 @@ class BotRepository {
   }
 
   // GET /bot/buddy/summary
+  @override
   Future<Map<String, dynamic>> getBuddyConversationSummary() async {
     try {
       final response = await _apiClient.get('bot/buddy/summary');
@@ -112,6 +122,7 @@ class BotRepository {
   // =====================
 
   // GET /bot/conversations
+  @override
   Future<Map<String, dynamic>> getUserConversations() async {
     try {
       final response = await _apiClient.get('bot/conversations');
@@ -122,6 +133,7 @@ class BotRepository {
   }
 
   // GET /bot/conversations/{conversation_id}/messages
+  @override
   Future<Map<String, dynamic>> getConversationMessages(
     String conversationId,
   ) async {
@@ -136,6 +148,7 @@ class BotRepository {
   }
 
   // DELETE /bot/conversations/{conversation_id}
+  @override
   Future<Map<String, dynamic>> deleteConversation(String conversationId) async {
     try {
       final response = await _apiClient.delete(
@@ -152,6 +165,7 @@ class BotRepository {
   // =====================
 
   // GET /bot/me
+  @override
   Future<Map<String, dynamic>> getMyBot() async {
     try {
       final response = await _apiClient.get('bot/me');
@@ -162,6 +176,7 @@ class BotRepository {
   }
 
   // PUT /bot/me
+  @override
   Future<Map<String, dynamic>> updateMyBot({
     String? name,
     String? personality,
@@ -190,6 +205,7 @@ class BotRepository {
   // =====================
 
   // GET /bot/embeddings/stats
+  @override
   Future<Map<String, dynamic>> getEmbeddingStatistics() async {
     try {
       final response = await _apiClient.get('bot/embeddings/stats');
@@ -200,6 +216,7 @@ class BotRepository {
   }
 
   // POST /bot/embeddings/process
+  @override
   Future<Map<String, dynamic>> triggerEmbeddingProcessing({
     int? limit,
   }) async {
@@ -218,6 +235,7 @@ class BotRepository {
   }
 
   // POST /bot/embeddings/process/{post_id}
+  @override
   Future<Map<String, dynamic>> processPostEmbedding({
     required String postId,
   }) async {

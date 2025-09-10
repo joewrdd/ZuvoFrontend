@@ -1,15 +1,19 @@
-import '../api_client.dart';
 import '../exceptions.dart';
 import '../../../utils/enums/enums.dart';
+import '../../services/interfaces/i_post_repository.dart';
+import '../../services/interfaces/i_api_client.dart';
 
-class PostRepository {
-  final ApiClient _apiClient = ApiClient();
+class PostRepository implements IPostRepository {
+  final IApiClient _apiClient;
+
+  PostRepository(this._apiClient);
 
   // =====================
   // POST ENDPOINTS
   // =====================
 
   // POST /posts/
+  @override
   Future<Map<String, dynamic>> createPost({
     required String content,
     List<String>? mediaUrls,
@@ -33,6 +37,7 @@ class PostRepository {
   }
 
   // GET /posts/
+  @override
   Future<Map<String, dynamic>> getPosts({
     int skip = 0,
     int limit = 20,
@@ -56,6 +61,7 @@ class PostRepository {
   }
 
   // GET /posts/{post_id}
+  @override
   Future<Map<String, dynamic>> getPost(String postId) async {
     try {
       final response = await _apiClient.get('posts/$postId');
@@ -66,6 +72,7 @@ class PostRepository {
   }
 
   // PUT /posts/{post_id}
+  @override
   Future<Map<String, dynamic>> updatePost(
     String postId, {
     String? content,
@@ -89,6 +96,7 @@ class PostRepository {
   }
 
   // DELETE /posts/{post_id}
+  @override
   Future<Map<String, dynamic>> deletePost(String postId) async {
     try {
       final response = await _apiClient.delete('posts/$postId');
@@ -99,6 +107,7 @@ class PostRepository {
   }
 
   // GET /posts/{post_id}/share
+  @override
   Future<Map<String, dynamic>> getShareLink(String postId) async {
     try {
       final response = await _apiClient.get('posts/$postId/share');
@@ -113,6 +122,7 @@ class PostRepository {
   // =====================
 
   // POST /posts/{post_id}/comments
+  @override
   Future<Map<String, dynamic>> createComment({
     required String postId,
     required String content,
@@ -134,6 +144,7 @@ class PostRepository {
   }
 
   // GET /posts/{post_id}/comments
+  @override
   Future<Map<String, dynamic>> getPostComments(
     String postId, {
     int skip = 0,
@@ -151,6 +162,7 @@ class PostRepository {
   }
 
   // PUT /posts/comments/{comment_id}
+  @override
   Future<Map<String, dynamic>> updateComment(
     String commentId, {
     required String content,
@@ -167,6 +179,7 @@ class PostRepository {
   }
 
   // DELETE /posts/comments/{comment_id}
+  @override
   Future<Map<String, dynamic>> deleteComment(String commentId) async {
     try {
       final response = await _apiClient.delete('posts/comments/$commentId');
