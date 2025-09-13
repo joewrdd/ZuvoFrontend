@@ -4,6 +4,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/common/styles/mock/divider.dart';
 import 'package:zuvo/ui/main/views/comments/controllers/comment_controller.dart';
 import 'package:zuvo/ui/main/views/comments/widgets/single_comment.dart';
+import 'package:zuvo/ui/main/views/comments/widgets/giphy_widget.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
@@ -153,7 +154,19 @@ class CommentsScreen extends StatelessWidget {
                   const SizedBox(width: 8),
                   GestureDetector(
                     onTap: () {
-                      // TODO: ADD GIPHY GET HERE
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        showDragHandle: false,
+                        builder:
+                            (context) => GiphyWidget(
+                              onGifSelected: (gif) {
+                                //TODO: Handle GIF Selection
+                                // TODO: Add Selected GIF To Controller
+                              },
+                            ),
+                      );
                     },
                     child: Container(
                       width: 36,
