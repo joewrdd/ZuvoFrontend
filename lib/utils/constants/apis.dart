@@ -95,10 +95,4 @@ class APIConstants {
   // =====================
   static const String wsNotifications = "ws/notifications";
   static const String wsSystemStats = "ws/system/stats";
-
-  // =====================
-  // FUTURE ENDPOINTS (Not yet implemented in backend)
-  // =====================
-  // Workshop endpoints (when implemented)
-  // Lab endpoints (when implemented)
 }
