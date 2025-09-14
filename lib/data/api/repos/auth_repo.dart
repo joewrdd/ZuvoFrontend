@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import '../exceptions.dart';
 import '../../services/interfaces/i_auth_repository.dart';
 import '../../services/interfaces/i_api_client.dart';
+import '../models/verification_models.dart';
 
 class AuthRepository implements IAuthRepository {
   final IApiClient _apiClient;
@@ -127,6 +128,58 @@ class AuthRepository implements IAuthRepository {
   Future<Map<String, dynamic>> deleteAccount() async {
     try {
       final response = await _apiClient.delete('auth/delete-account');
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // POST /auth/send-verification-code
+  @override
+  Future<Map<String, dynamic>> sendVerificationCode({
+    required String email,
+  }) async {
+    try {
+      final request = SendVerificationCodeRequest(email: email);
+      final response = await _apiClient.post(
+        'auth/send-verification-code',
+        data: request.toJson(),
+      );
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // POST /auth/verify-email-code
+  @override
+  Future<Map<String, dynamic>> verifyEmailCode({
+    required String email,
+    required String code,
+  }) async {
+    try {
+      final request = VerifyEmailCodeRequest(email: email, code: code);
+      final response = await _apiClient.post(
+        'auth/verify-email-code',
+        data: request.toJson(),
+      );
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // POST /auth/check-username
+  @override
+  Future<Map<String, dynamic>> checkUsername({
+    required String username,
+  }) async {
+    try {
+      final request = CheckUsernameRequest(username: username);
+      final response = await _apiClient.post(
+        'auth/check-username',
+        data: request.toJson(),
+      );
       return response;
     } catch (e) {
       throw _handleError(e);

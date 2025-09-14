@@ -14,7 +14,7 @@ class AppTheme {
   AppTheme._();
 
   static ThemeData lightTheme = ThemeData(
-    fontFamily: 'Poppins',
+    fontFamily: 'SFProDisplay',
     brightness: Brightness.light,
     primaryColor: ConstantColors.primary,
     scaffoldBackgroundColor: ConstantColors.white,
@@ -39,7 +39,7 @@ class AppTheme {
     ),
   );
   static ThemeData darkTheme = ThemeData(
-    fontFamily: 'Poppins',
+    fontFamily: 'SFProDisplay',
     brightness: Brightness.dark,
     primaryColor: ConstantColors.primary,
     scaffoldBackgroundColor: ConstantColors.black,
