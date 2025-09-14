@@ -228,7 +228,10 @@ class AvatarShopController extends GetxController {
     _logDebug('All filters cleared');
   }
 
-  Future<PaymentResponse?> createPaymentLink(String avatarId, {String? returnUrl}) async {
+  Future<PaymentResponse?> createPaymentLink(
+    String avatarId, {
+    String? returnUrl,
+  }) async {
     try {
       _setPurchasing(true);
       _clearError();
@@ -262,12 +265,15 @@ class AvatarShopController extends GetxController {
 
   Future<bool> startAvatarPurchase(String avatarId, {String? returnUrl}) async {
     try {
-      final paymentResponse = await createPaymentLink(avatarId, returnUrl: returnUrl);
+      final paymentResponse = await createPaymentLink(
+        avatarId,
+        returnUrl: returnUrl,
+      );
       if (paymentResponse == null) return false;
 
       // Launch payment flow
       await _paymentService.launchPaymentFlow(paymentResponse.paymentLink);
-      
+
       _logDebug('Payment flow launched for avatar: $avatarId');
       return true;
     } catch (e) {
@@ -276,7 +282,9 @@ class AvatarShopController extends GetxController {
     }
   }
 
-  Future<PaymentStatusResponse?> checkPaymentStatus(String transactionId) async {
+  Future<PaymentStatusResponse?> checkPaymentStatus(
+    String transactionId,
+  ) async {
     try {
       return await _paymentService.checkPaymentStatus(transactionId);
     } catch (e) {
@@ -306,12 +314,12 @@ class AvatarShopController extends GetxController {
   void handlePaymentCallback(String callbackUrl) {
     try {
       _paymentService.handlePaymentCallback(callbackUrl);
-      
+
       if (_paymentService.isPaymentSuccessful(callbackUrl)) {
         // Refresh data after successful payment
         loadUserAvatars(silent: true);
         loadAllAvatars(silent: true);
-        
+
         Get.snackbar(
           'Success',
           'Avatar purchased successfully!',
@@ -322,7 +330,7 @@ class AvatarShopController extends GetxController {
       } else {
         final paymentInfo = _paymentService.extractPaymentInfo(callbackUrl);
         final status = paymentInfo['status'] ?? 'failed';
-        
+
         Get.snackbar(
           'Payment Failed',
           'Payment was $status. Please try again.',
