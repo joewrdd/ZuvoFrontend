@@ -2,14 +2,17 @@ import 'dart:developer' as developer;
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:zuvo/ui/main/views/avatar/models/avatar_model.dart';
+import 'package:zuvo/ui/main/views/avatar/models/payment_model.dart';
 import '../../../../../data/api/exceptions.dart';
 import '../../../../../data/services/interfaces/i_avatar_repository.dart';
+import '../../../../../data/services/interfaces/i_payment_service.dart';
 import '../../../../../utils/enums/enums.dart';
 
 class AvatarShopController extends GetxController {
   static AvatarShopController get instance => Get.find();
 
   final IAvatarRepository _avatarRepository = Get.find<IAvatarRepository>();
+  final IPaymentService _paymentService = Get.find<IPaymentService>();
 
   final RxBool _isLoading = false.obs;
   final RxBool _isConnecting = false.obs;
@@ -225,36 +228,111 @@ class AvatarShopController extends GetxController {
     _logDebug('All filters cleared');
   }
 
-  Future<bool> purchaseAvatar(String avatarId) async {
+  Future<PaymentResponse?> createPaymentLink(String avatarId, {String? returnUrl}) async {
     try {
       _setPurchasing(true);
       _clearError();
 
       if (isUserOwnsAvatar(avatarId)) {
         _handleError('You already own this avatar', null);
-        return false;
+        return null;
       }
 
       final avatar = _allAvatars.firstWhereOrNull((a) => a.id == avatarId);
       if (avatar == null || avatar.available <= 0) {
         _handleError('This avatar is no longer available', null);
-        return false;
+        return null;
       }
 
-      final userAvatar = await _avatarRepository.purchaseAvatar(avatarId);
-
-      _userAvatars.add(userAvatar);
-
-      await loadAllAvatars(silent: true);
+      final paymentResponse = await _paymentService.createAvatarPaymentLink(
+        avatarId: avatarId,
+        returnUrl: returnUrl,
+      );
 
       _setPurchasing(false);
-      _logDebug('Successfully purchased avatar: ${avatar.name}');
+      _logDebug('Payment link created for avatar: ${avatar.name}');
 
-      return true;
+      return paymentResponse;
     } catch (e) {
       _setPurchasing(false);
-      _handleError('Purchase failed', e);
+      _handleError('Failed to create payment link', e);
+      return null;
+    }
+  }
+
+  Future<bool> startAvatarPurchase(String avatarId, {String? returnUrl}) async {
+    try {
+      final paymentResponse = await createPaymentLink(avatarId, returnUrl: returnUrl);
+      if (paymentResponse == null) return false;
+
+      // Launch payment flow
+      await _paymentService.launchPaymentFlow(paymentResponse.paymentLink);
+      
+      _logDebug('Payment flow launched for avatar: $avatarId');
+      return true;
+    } catch (e) {
+      _handleError('Failed to start purchase flow', e);
       return false;
+    }
+  }
+
+  Future<PaymentStatusResponse?> checkPaymentStatus(String transactionId) async {
+    try {
+      return await _paymentService.checkPaymentStatus(transactionId);
+    } catch (e) {
+      _logError('Failed to check payment status: $e');
+      return null;
+    }
+  }
+
+  Future<List<PaymentStatusResponse>> getPaymentHistory() async {
+    try {
+      return await _paymentService.getPaymentHistory();
+    } catch (e) {
+      _logError('Failed to get payment history: $e');
+      return [];
+    }
+  }
+
+  Future<bool> checkAvatarOwnership(String avatarId) async {
+    try {
+      return await _paymentService.doesUserOwnAvatar(avatarId);
+    } catch (e) {
+      _logError('Failed to check avatar ownership: $e');
+      return false;
+    }
+  }
+
+  void handlePaymentCallback(String callbackUrl) {
+    try {
+      _paymentService.handlePaymentCallback(callbackUrl);
+      
+      if (_paymentService.isPaymentSuccessful(callbackUrl)) {
+        // Refresh data after successful payment
+        loadUserAvatars(silent: true);
+        loadAllAvatars(silent: true);
+        
+        Get.snackbar(
+          'Success',
+          'Avatar purchased successfully!',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.primary.withValues(alpha: 0.1),
+          colorText: Get.theme.colorScheme.primary,
+        );
+      } else {
+        final paymentInfo = _paymentService.extractPaymentInfo(callbackUrl);
+        final status = paymentInfo['status'] ?? 'failed';
+        
+        Get.snackbar(
+          'Payment Failed',
+          'Payment was $status. Please try again.',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.error.withValues(alpha: 0.1),
+          colorText: Get.theme.colorScheme.error,
+        );
+      }
+    } catch (e) {
+      _logError('Failed to handle payment callback: $e');
     }
   }
 

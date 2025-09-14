@@ -1,4 +1,5 @@
 import '../../../ui/main/views/avatar/models/avatar_model.dart';
+import '../../../ui/main/views/avatar/models/payment_model.dart';
 
 abstract class IAvatarRepository {
   Future<List<AvatarModel>> getAllAvatars({
@@ -12,8 +13,6 @@ abstract class IAvatarRepository {
 
   Future<List<UserAvatarModel>> getMyAvatars();
 
-  Future<UserAvatarModel> purchaseAvatar(String avatarId);
-
   Future<void> activateAvatar(String avatarId);
 
   Future<List<String>> getAvatarTypes();
@@ -21,4 +20,13 @@ abstract class IAvatarRepository {
   Future<List<AvatarModel>> getAvatarsByType(String type);
 
   Future<List<AvatarModel>> getAvailableAvatars();
+
+  //======== Payment Methods =========
+  Future<PaymentResponse> createPaymentLink(PaymentRequest request);
+
+  Future<PaymentStatusResponse> getPaymentStatus(String transactionId);
+
+  Future<List<PaymentStatusResponse>> getMyPayments();
+
+  Future<AvatarOwnershipResponse> checkAvatarOwnership(String avatarId);
 }

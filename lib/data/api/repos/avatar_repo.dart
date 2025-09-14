@@ -1,6 +1,8 @@
 import '../../../ui/main/views/avatar/models/avatar_model.dart';
+import '../../../ui/main/views/avatar/models/payment_model.dart';
 import '../../services/interfaces/i_avatar_repository.dart';
 import '../../services/interfaces/i_api_client.dart';
+import '../exceptions.dart';
 
 class AvatarRepository implements IAvatarRepository {
   final IApiClient _apiClient;
@@ -51,11 +53,15 @@ class AvatarRepository implements IAvatarRepository {
         .toList();
   }
 
-  // POST /avatars/purchase/{avatar_id}
+  // GET /avatars/check-ownership/{avatar_id}
   @override
-  Future<UserAvatarModel> purchaseAvatar(String avatarId) async {
-    final response = await _apiClient.post('/avatars/purchase/$avatarId');
-    return UserAvatarModel.fromJson(response);
+  Future<AvatarOwnershipResponse> checkAvatarOwnership(String avatarId) async {
+    try {
+      final response = await _apiClient.get('/avatars/check-ownership/$avatarId');
+      return AvatarOwnershipResponse.fromJson(response);
+    } catch (e) {
+      throw _handleError(e);
+    }
   }
 
   // PUT /avatars/activate/{avatar_id}
@@ -81,5 +87,50 @@ class AvatarRepository implements IAvatarRepository {
   @override
   Future<List<AvatarModel>> getAvailableAvatars() async {
     return getAllAvatars(availableOnly: true);
+  }
+
+  // POST /payments/create-payment-link
+  @override
+  Future<PaymentResponse> createPaymentLink(PaymentRequest request) async {
+    try {
+      final response = await _apiClient.post(
+        '/payments/create-payment-link',
+        data: request.toJson(),
+      );
+      return PaymentResponse.fromJson(response);
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // GET /payments/status/{transaction_id}
+  @override
+  Future<PaymentStatusResponse> getPaymentStatus(String transactionId) async {
+    try {
+      final response = await _apiClient.get('/payments/status/$transactionId');
+      return PaymentStatusResponse.fromJson(response);
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // GET /payments/my-payments
+  @override
+  Future<List<PaymentStatusResponse>> getMyPayments() async {
+    try {
+      final response = await _apiClient.get('/payments/my-payments');
+      return (response as List)
+          .map((json) => PaymentStatusResponse.fromJson(json))
+          .toList();
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  Exception _handleError(dynamic error) {
+    if (error is AppException) {
+      return error;
+    }
+    return FetchDataException('An unexpected error occurred: $error');
   }
 }
