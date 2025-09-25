@@ -1,7 +1,10 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:photo_manager/photo_manager.dart';
+import 'package:path/path.dart' as path;
 
 class HelperFunctions {
   // ignore: body_might_complete_normally_nullable
@@ -88,5 +91,82 @@ class HelperFunctions {
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.CENTER,
     );
+  }
+
+  //----- Post Creation Helper Methods -----
+  static String generatePostId() {
+    return 'post_${DateTime.now().millisecondsSinceEpoch}_${generateRandomString(6)}';
+  }
+
+  static String generateRandomString(int length) {
+    const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    return String.fromCharCodes(
+      Iterable.generate(
+        length,
+        (_) => chars.codeUnitAt(
+          (chars.length * (DateTime.now().microsecond / 1000000)).floor(),
+        ),
+      ),
+    );
+  }
+
+  static String generateFileName(AssetType assetType, int index, String extension) {
+    final type = assetType == AssetType.video ? 'video' : 'image';
+    final timestamp = DateTime.now().millisecondsSinceEpoch;
+    return '${type}_${index}_$timestamp$extension';
+  }
+
+  static String getContentType(AssetType assetType, String extension) {
+    if (assetType == AssetType.video) {
+      switch (extension) {
+        case '.mp4':
+          return 'video/mp4';
+        case '.mov':
+          return 'video/quicktime';
+        case '.avi':
+          return 'video/x-msvideo';
+        default:
+          return 'video/mp4';
+      }
+    } else {
+      switch (extension) {
+        case '.jpg':
+        case '.jpeg':
+          return 'image/jpeg';
+        case '.png':
+          return 'image/png';
+        case '.gif':
+          return 'image/gif';
+        case '.webp':
+          return 'image/webp';
+        default:
+          return 'image/jpeg';
+      }
+    }
+  }
+
+  static bool validateFileSize(File file, AssetType assetType, {
+    int maxImageSize = 100 * 1024 * 1024, // 100MB for images
+    int maxVideoSize = 4 * 1024 * 1024 * 1024, // 4GB for videos
+  }) {
+    final fileSize = file.lengthSync();
+
+    if (assetType == AssetType.video) {
+      return fileSize <= maxVideoSize;
+    } else {
+      return fileSize <= maxImageSize;
+    }
+  }
+
+  static String getFileSizeErrorMessage(AssetType assetType) {
+    if (assetType == AssetType.video) {
+      return 'Video file too large. Maximum size is 4GB.';
+    } else {
+      return 'Image file too large. Maximum size is 100MB.';
+    }
+  }
+
+  static String getFileExtension(String filePath) {
+    return path.extension(filePath).toLowerCase();
   }
 }

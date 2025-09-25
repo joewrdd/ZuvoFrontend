@@ -177,4 +177,41 @@ class Validator {
 
     return null;
   }
+
+  static String? validatePostCaption(String? value) {
+    if (value != null && value.length > 2200) {
+      return 'Caption Cannot Be More Than 2200 Characters Long.';
+    }
+    return null;
+  }
+
+  static String? validatePostTags(List<String>? tags) {
+    if (tags == null || tags.isEmpty) return null;
+    
+    if (tags.length > 30) {
+      return 'Cannot Add More Than 30 Tags.';
+    }
+    
+    for (String tag in tags) {
+      if (tag.length > 100) {
+        return 'Tag "$tag" Is Too Long (Max 100 Characters).';
+      }
+      
+      if (!RegExp(r'^[a-zA-Z0-9_#]+$').hasMatch(tag)) {
+        return 'Tag "$tag" Contains Invalid Characters.';
+      }
+    }
+    
+    return null;
+  }
+
+  static String? validateMediaUrls(List<String>? urls) {
+    if (urls == null || urls.isEmpty) return null;
+    
+    if (urls.length > 10) {
+      return 'Cannot Add More Than 10 Media Files.';
+    }
+    
+    return null;
+  }
 }

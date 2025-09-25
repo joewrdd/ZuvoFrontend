@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "974601778620",
+    "project_id": "zuvo-368be",
+    "storage_bucket": "zuvo-368be.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:974601778620:android:640b4b554f3ca51868e7b9",
+        "android_client_info": {
+          "package_name": "com.example.zuvo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqoCRF05QzDDDIwzw-V-9ojkc2489CSl4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
