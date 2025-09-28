@@ -16,7 +16,7 @@ class UserAvatars extends StatelessWidget {
     return Obx(
       () => SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -36,8 +36,8 @@ class UserAvatars extends StatelessWidget {
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
                     childAspectRatio: 0.605,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 15,
+                    crossAxisSpacing: 8,
                   ),
                   itemCount: 10,
                   shrinkWrap: true,
@@ -47,14 +47,14 @@ class UserAvatars extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            width: 140,
+                            width: 150,
                             height: 200,
                             decoration: BoxDecoration(
                               image: DecorationImage(
                                 image: AssetImage(
                                   ConstantImages.zuvContainer12,
                                 ),
-                                fit: BoxFit.contain,
+                                fit: BoxFit.fill,
                               ),
                               borderRadius: BorderRadius.circular(20),
                             ),
@@ -74,18 +74,21 @@ class UserAvatars extends StatelessWidget {
                               ],
                             ),
                           ),
-                          SizedBox(height: ConstantSizes.sm / 2),
-                          Text(
-                            'Zokyo Ghoul',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: -0.5,
-                              height: 0.9,
-                              color:
-                                  isDark
-                                      ? ConstantColors.white
-                                      : ConstantColors.black,
+                          SizedBox(height: 8),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 5),
+                            child: Text(
+                              'Zokyo Ghoul',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: -0.5,
+                                height: 0.9,
+                                color:
+                                    isDark
+                                        ? ConstantColors.white
+                                        : ConstantColors.black,
+                              ),
                             ),
                           ),
                         ],

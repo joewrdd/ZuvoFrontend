@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:zuvo/common/buttons/tappable_button.dart';
 import 'package:zuvo/common/shapes/circular_image.dart';
 import 'package:zuvo/ui/main/views/notis/screens/widgets/likes_noti.dart';
 import 'package:zuvo/ui/main/views/notis/screens/widgets/follows_noti.dart';
@@ -45,11 +46,12 @@ class InboxScreen extends StatelessWidget {
           ),
         ),
         actions: [
-          IconButton(
-            onPressed: () {},
-            icon: Icon(
-              HugeIcons.strokeRoundedSettings02,
-              color: isDark ? ConstantColors.white : ConstantColors.black,
+          Padding(
+            padding: const EdgeInsets.only(right: 12.5),
+            child: TappableIconButton(
+              onTap: () {},
+              icon: HugeIcons.strokeRoundedSettings02,
+              iconColor: isDark ? ConstantColors.white : ConstantColors.black,
               size: 23,
             ),
           ),

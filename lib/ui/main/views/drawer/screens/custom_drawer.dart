@@ -19,7 +19,7 @@ class CustomDrawer extends StatelessWidget {
     return Scaffold(
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
       body: Padding(
-        padding: const EdgeInsets.only(top: 80.0, left: 20.0, right: 20.0),
+        padding: const EdgeInsets.only(top: 75.0, left: 20.0, right: 20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
