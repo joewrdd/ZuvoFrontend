@@ -19,7 +19,7 @@ class SwitchLoginWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            "Don't have an account?",
+            "Already have an account?",
             style: TextStyle(
               fontFamily: 'SFProDisplay',
               color:

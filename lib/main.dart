@@ -8,6 +8,7 @@ import 'package:zuvo/ui/main/splash/wrapper.dart';
 import '../bin/general_bindings.dart';
 import '../routes/app_routes.dart';
 import '../utils/theme/theme.dart';
+import '../utils/local_storage/storage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 Future<void> main() async {
@@ -16,6 +17,7 @@ Future<void> main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await dotenv.load();
   await GetStorage.init();
+  await LocalStorage.init('zuvo_storage');
   GiphyGetUILocalizations.delegate;
 
   runApp(const RootApp());

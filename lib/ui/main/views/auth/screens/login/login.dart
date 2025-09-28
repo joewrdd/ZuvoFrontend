@@ -5,6 +5,7 @@ import 'package:zuvo/common/buttons/tappable_container.dart';
 import 'package:zuvo/common/buttons/tappable_text.dart';
 import 'package:zuvo/common/texts/custom_authform.dart';
 import 'package:zuvo/routes/routes.dart';
+import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
 import 'package:zuvo/ui/main/views/auth/screens/login/widgets/or_divider.dart';
 import 'package:zuvo/ui/main/views/auth/screens/login/widgets/remember_forget.dart';
 import 'package:zuvo/ui/main/views/auth/screens/login/widgets/user_policy.dart';
@@ -20,6 +21,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
+    final authController = Get.put(AuthController());
     return Scaffold(
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
       appBar: AppBar(
@@ -64,38 +66,82 @@ class LoginScreen extends StatelessWidget {
             const SizedBox(height: 20),
             UserPolicyWidget(),
             const SizedBox(height: 20),
-            Padding(
-              padding: const EdgeInsets.only(
-                left: ConstantSizes.defaultSpace / 2,
-                right: ConstantSizes.defaultSpace / 2,
-              ),
-              child: CustomAuthFormField(
-                title: 'Email or Username',
-                example: 'e.g. "zuvo@gmail.com" or "zuvouser!"',
-                icon: HugeIcons.strokeRoundedUser03,
-                iconColor:
-                    isDark
-                        ? ConstantColors.textWhite
-                        : ConstantColors.darkBlack,
-                iconSize: 16,
-              ),
-            ),
-            const SizedBox(height: ConstantSizes.spaceBtwInputFields),
-            Padding(
-              padding: const EdgeInsets.only(
-                left: ConstantSizes.defaultSpace / 2,
-                right: ConstantSizes.defaultSpace / 2,
-              ),
-              child: CustomAuthFormField(
-                title: 'Password',
-                example: '',
-                isPassword: true,
-                icon: HugeIcons.strokeRoundedLockPassword,
-                iconColor:
-                    isDark
-                        ? ConstantColors.textWhite
-                        : ConstantColors.darkBlack,
-                iconSize: 16,
+            Form(
+              key: authController.loginFormKey,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      left: ConstantSizes.defaultSpace / 2,
+                      right: ConstantSizes.defaultSpace / 2,
+                    ),
+                    child: CustomAuthFormField(
+                      title: 'Email or Username',
+                      example: 'e.g. "zuvo@gmail.com" or "zuvouser!"',
+                      icon: HugeIcons.strokeRoundedUser03,
+                      iconColor:
+                          isDark
+                              ? ConstantColors.textWhite
+                              : ConstantColors.darkBlack,
+                      iconSize: 16,
+                      controller: authController.emailController,
+                      validator: authController.validateEmail,
+                      textInputAction: TextInputAction.next,
+                    ),
+                  ),
+                  const SizedBox(height: ConstantSizes.spaceBtwInputFields),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      left: ConstantSizes.defaultSpace / 2,
+                      right: ConstantSizes.defaultSpace / 2,
+                    ),
+                    child: CustomAuthFormField(
+                      title: 'Password',
+                      example: '',
+                      isPassword: true,
+                      icon: HugeIcons.strokeRoundedLockPassword,
+                      iconColor:
+                          isDark
+                              ? ConstantColors.textWhite
+                              : ConstantColors.darkBlack,
+                      iconSize: 16,
+                      controller: authController.passwordController,
+                      validator: authController.validatePassword,
+                      textInputAction: TextInputAction.done,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Obx(
+                    () => authController.emailError != null || authController.passwordError != null
+                        ? Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: ConstantSizes.defaultSpace / 2),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (authController.emailError != null)
+                                  Text(
+                                    authController.emailError!,
+                                    style: TextStyle(
+                                      color: Colors.red,
+                                      fontSize: 12,
+                                      fontFamily: 'SFProDisplay',
+                                    ),
+                                  ),
+                                if (authController.passwordError != null)
+                                  Text(
+                                    authController.passwordError!,
+                                    style: TextStyle(
+                                      color: Colors.red,
+                                      fontSize: 12,
+                                      fontFamily: 'SFProDisplay',
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: ConstantSizes.spaceBtwItems / 1.8),
@@ -105,10 +151,13 @@ class LoginScreen extends StatelessWidget {
             const SizedBox(height: ConstantSizes.defaultSpace * 1.5),
             SocialAuthButtonsWidget(),
             const SizedBox(height: ConstantSizes.spaceBtwSections * 8.5),
-            TappableContainerAnimated(
-              title: 'Continue',
-              onTap: () {},
-              icon: Icons.abc,
+            Obx(
+              () => TappableContainerAnimated(
+                title: authController.isLoggingIn ? '' : 'Continue',
+                onTap: authController.login,
+                icon: Icons.abc,
+                isLoading: authController.isLoggingIn,
+              ),
             ),
           ],
         ),

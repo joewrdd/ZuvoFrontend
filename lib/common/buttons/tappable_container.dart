@@ -8,21 +8,25 @@ class TappableContainerAnimated extends StatelessWidget {
     super.key,
     required this.title,
     required this.icon,
-    required this.onTap,
+    this.onTap,
+    this.isLoading = false,
+    this.loadingColor,
   });
 
   final String title;
   final IconData icon;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final bool isLoading;
+  final Color? loadingColor;
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(TappableController(), tag: title);
     return GestureDetector(
-      onTap: onTap,
-      onTapDown: (_) => controller.onTapDown(),
-      onTapUp: (_) => controller.onTapUp(),
-      onTapCancel: () => controller.onTapCancel(),
+      onTap: isLoading ? null : onTap,
+      onTapDown: isLoading ? null : (_) => controller.onTapDown(),
+      onTapUp: isLoading ? null : (_) => controller.onTapUp(),
+      onTapCancel: isLoading ? null : () => controller.onTapCancel(),
       child: Obx(
         () => AnimatedScale(
           scale: controller.isPressed.value ? 0.98 : 1.0,
@@ -38,22 +42,35 @@ class TappableContainerAnimated extends StatelessWidget {
                   horizontal: ConstantSizes.defaultSpace,
                 ),
                 decoration: BoxDecoration(
-                  color: ConstantColors.primary.withValues(alpha: 0.9),
+                  color: isLoading 
+                      ? ConstantColors.primary.withValues(alpha: 0.6)
+                      : ConstantColors.primary.withValues(alpha: 0.9),
                   borderRadius: BorderRadius.circular(
                     ConstantSizes.borderRadiusLg + 10,
                   ),
                 ),
                 child: Center(
-                  child: Text(
-                    title,
-                    style: TextStyle(
-                      color: ConstantColors.textWhite,
-                      fontFamily: 'SFProDisplay',
-                      letterSpacing: -0.25,
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  child: isLoading
+                      ? SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              loadingColor ?? ConstantColors.textWhite,
+                            ),
+                          ),
+                        )
+                      : Text(
+                          title,
+                          style: TextStyle(
+                            color: ConstantColors.textWhite,
+                            fontFamily: 'SFProDisplay',
+                            letterSpacing: -0.25,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                 ),
               ),
             ],

@@ -260,10 +260,10 @@ class ChatScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 itemCount:
                     chatController.messages.length +
-                    (chatController.isLoading.value ? 1 : 0),
+                    (chatController.isSendingMessage.value ? 1 : 0),
                 itemBuilder: (context, index) {
                   if (index == chatController.messages.length &&
-                      chatController.isLoading.value) {
+                      chatController.isSendingMessage.value) {
                     return Container(
                       margin: const EdgeInsets.symmetric(
                         vertical: 4,
@@ -414,26 +414,41 @@ class ChatScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: ConstantColors.primary,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: IconButton(
-                      onPressed: () {
-                        final messageText =
-                            chatController.messageController.text.trim();
-                        if (messageText.isNotEmpty) {
-                          chatController.sendMessage(messageText);
-                        }
-                      },
-                      icon: const Icon(
-                        Icons.send,
-                        color: ConstantColors.white,
-                        size: 20,
+                  Obx(
+                    () => Container(
+                      decoration: BoxDecoration(
+                        color:
+                            chatController.canSendMessage
+                                ? ConstantColors.primary
+                                : (isDark
+                                    ? ConstantColors.darkerGrey.withValues(
+                                      alpha: 0.5,
+                                    )
+                                    : ConstantColors.grey.withValues(
+                                      alpha: 0.5,
+                                    )),
+                        borderRadius: BorderRadius.circular(20),
                       ),
-                      padding: const EdgeInsets.all(8),
-                      constraints: const BoxConstraints(),
+                      child: IconButton(
+                        onPressed:
+                            chatController.canSendMessage
+                                ? () {
+                                  final messageText =
+                                      chatController.messageController.text
+                                          .trim();
+                                  if (messageText.isNotEmpty) {
+                                    chatController.sendMessage(messageText);
+                                  }
+                                }
+                                : null,
+                        icon: const Icon(
+                          Icons.send,
+                          color: ConstantColors.white,
+                          size: 20,
+                        ),
+                        padding: const EdgeInsets.all(8),
+                        constraints: const BoxConstraints(),
+                      ),
                     ),
                   ),
                 ],

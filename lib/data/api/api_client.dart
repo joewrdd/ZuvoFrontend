@@ -48,7 +48,7 @@ class ApiClient implements IApiClient {
       final tokens = AuthTokens.fromJson(response.data);
       await _tokenManager.saveTokens(
         accessToken: tokens.accessToken,
-        refreshToken: tokens.refreshToken,
+        refreshToken: tokens.refreshToken ?? '',
       );
 
       return true;

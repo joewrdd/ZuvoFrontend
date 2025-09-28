@@ -13,6 +13,12 @@ class CustomAuthFormField extends StatelessWidget {
     required this.iconColor,
     required this.iconSize,
     this.isPassword = false,
+    this.controller,
+    this.validator,
+    this.errorText,
+    this.onChanged,
+    this.textInputAction,
+    this.onFieldSubmitted,
   });
 
   final String title;
@@ -22,15 +28,29 @@ class CustomAuthFormField extends StatelessWidget {
   final Color iconColor;
   final double iconSize;
   final bool isPassword;
+  final TextEditingController? controller;
+  final String? Function(String?)? validator;
+  final String? errorText;
+  final void Function(String)? onChanged;
+  final TextInputAction? textInputAction;
+  final void Function(String)? onFieldSubmitted;
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
-    return TextFormField(
-      cursorColor:
-          isDark ? ConstantColors.fourthLight : ConstantColors.fourthDark,
-      keyboardType:
-          isPassword ? TextInputType.visiblePassword : TextInputType.text,
-      obscureText: isPassword,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextFormField(
+          controller: controller,
+          validator: validator,
+          onChanged: onChanged,
+          textInputAction: textInputAction,
+          onFieldSubmitted: onFieldSubmitted,
+          cursorColor:
+              isDark ? ConstantColors.fourthLight : ConstantColors.fourthDark,
+          keyboardType:
+              isPassword ? TextInputType.visiblePassword : TextInputType.text,
+          obscureText: isPassword,
       decoration: InputDecoration(
         contentPadding: EdgeInsets.only(
           left: ConstantSizes.defaultSpace - 10,
@@ -102,13 +122,27 @@ class CustomAuthFormField extends StatelessWidget {
           gapPadding: 10,
         ),
       ),
-      style: TextStyle(
-        fontFamily: 'SFProDisplay',
-        fontSize: 12,
-        fontWeight: FontWeight.w300,
-        letterSpacing: -0.15,
-        color: isDark ? ConstantColors.textWhite : ConstantColors.darkBlack,
-      ),
+          style: TextStyle(
+            fontFamily: 'SFProDisplay',
+            fontSize: 12,
+            fontWeight: FontWeight.w300,
+            letterSpacing: -0.15,
+            color: isDark ? ConstantColors.textWhite : ConstantColors.darkBlack,
+          ),
+        ),
+        if (errorText != null) ...[
+          const SizedBox(height: 4),
+          Text(
+            errorText!,
+            style: TextStyle(
+              fontFamily: 'SFProDisplay',
+              fontSize: 10,
+              fontWeight: FontWeight.w400,
+              color: Colors.red,
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

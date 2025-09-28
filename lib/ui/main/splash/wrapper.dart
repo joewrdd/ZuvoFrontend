@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:zuvo/ui/main/views/auth/screens/login/login.dart';
+import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
+import 'package:zuvo/ui/navigation/nav.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:animated_splash_screen/animated_splash_screen.dart';
@@ -27,11 +30,22 @@ class SplashWrapper extends StatelessWidget {
           ),
         ),
       ),
-      nextScreen: const LoginScreen(),
+      nextScreen: _getNextScreen(),
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.white,
       splashIconSize: double.infinity,
       duration: 2000,
       splashTransition: SplashTransition.fadeTransition,
     );
+  }
+
+  Widget _getNextScreen() {
+    try {
+      final authController = Get.find<AuthController>();
+      return authController.isAuthenticated
+          ? const NavigationMenu()
+          : const LoginScreen();
+    } catch (e) {
+      return const LoginScreen();
+    }
   }
 }

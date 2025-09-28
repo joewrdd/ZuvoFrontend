@@ -1,19 +1,19 @@
 class AuthTokens {
   final String accessToken;
-  final String refreshToken;
+  final String? refreshToken;
   final String tokenType;
 
   AuthTokens({
     required this.accessToken,
-    required this.refreshToken,
+    this.refreshToken,
     required this.tokenType,
   });
 
   factory AuthTokens.fromJson(Map<String, dynamic> json) {
     return AuthTokens(
-      accessToken: json['access_token'],
+      accessToken: json['access_token'] ?? '',
       refreshToken: json['refresh_token'],
-      tokenType: json['token_type'],
+      tokenType: json['token_type'] ?? 'bearer',
     );
   }
 }

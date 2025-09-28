@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:zuvo/data/api/repos/auth_repo.dart';
+import 'package:zuvo/data/services/interfaces/i_auth_repository.dart';
 import 'package:zuvo/data/api/models/auth_tokens.dart';
 import 'package:zuvo/ui/main/views/auth/models/user_model.dart';
-import 'package:zuvo/utils/local_storage/storage.dart';
+import 'package:zuvo/data/services/token_manager.dart';
 import 'package:zuvo/utils/validators/validation.dart';
 import 'package:zuvo/utils/logging/logger.dart';
 import 'package:zuvo/routes/routes.dart';
@@ -12,8 +12,8 @@ import 'package:zuvo/ui/navigation/nav.dart';
 class AuthController extends GetxController {
   static AuthController get instance => Get.find();
 
-  final AuthRepository _authRepository = Get.find<AuthRepository>();
-  final _localStorage = LocalStorage.instance();
+  final IAuthRepository _authRepository = Get.find<IAuthRepository>();
+  final TokenManager _tokenManager = Get.find<TokenManager>();
 
   //----- Loading States -----
   final _isLoading = false.obs;
@@ -90,18 +90,11 @@ class AuthController extends GetxController {
   }
 
   //----- Check Authentication Status -----
-  void _checkAuthenticationStatus() {
+  void _checkAuthenticationStatus() async {
     try {
-      final accessToken = _localStorage.readData<String>('access_token');
-      final refreshToken = _localStorage.readData<String>('refresh_token');
-      final tokenType = _localStorage.readData<String>('token_type');
-
-      if (accessToken != null && refreshToken != null && tokenType != null) {
-        _authTokens.value = AuthTokens(
-          accessToken: accessToken,
-          refreshToken: refreshToken,
-          tokenType: tokenType,
-        );
+      final tokens = await _tokenManager.getTokens();
+      if (tokens != null) {
+        _authTokens.value = tokens;
         _isAuthenticated.value = true;
         _getCurrentUser();
       }
@@ -219,7 +212,8 @@ class AuthController extends GetxController {
     _isRegistering.value = true;
 
     try {
-      final response = await _authRepository.signup(
+      // First, create the user account
+      final signupResponse = await _authRepository.signup(
         email: _signupEmail.value!,
         username: usernameController.text.trim(),
         password: passwordController.text,
@@ -228,13 +222,28 @@ class AuthController extends GetxController {
         lastName: lastNameController.text.trim(),
       );
 
-      final tokens = AuthTokens.fromJson(response);
+      LoggerHelper.info('Signup response: $signupResponse');
+
+      final loginResponse = await _authRepository.login(
+        email: _signupEmail.value!,
+        password: passwordController.text,
+      );
+
+      LoggerHelper.info('Login response: $loginResponse');
+
+      final tokens = AuthTokens.fromJson(loginResponse);
+      LoggerHelper.info('Tokens parsed successfully');
+
       await _saveAuthTokens(tokens);
+      LoggerHelper.info('Tokens saved successfully');
 
       await _getCurrentUser();
+      LoggerHelper.info('Current user fetched successfully');
 
       Get.offAll(() => const NavigationMenu());
+      LoggerHelper.info('Navigation completed successfully');
     } catch (e) {
+      LoggerHelper.error('Registration error', e);
       _passwordError.value = 'Registration failed. Please try again.';
     } finally {
       _isRegistering.value = false;
@@ -295,16 +304,15 @@ class AuthController extends GetxController {
     _authTokens.value = tokens;
     _isAuthenticated.value = true;
 
-    await _localStorage.saveData('access_token', tokens.accessToken);
-    await _localStorage.saveData('refresh_token', tokens.refreshToken);
-    await _localStorage.saveData('token_type', tokens.tokenType);
+    await _tokenManager.saveTokens(
+      accessToken: tokens.accessToken,
+      refreshToken: tokens.refreshToken ?? '',
+    );
   }
 
   //----- Clear Auth Tokens -----
   Future<void> _clearAuthTokens() async {
-    await _localStorage.removeData('access_token');
-    await _localStorage.removeData('refresh_token');
-    await _localStorage.removeData('token_type');
+    await _tokenManager.deleteTokens();
   }
 
   //----- Clear Form Controllers -----

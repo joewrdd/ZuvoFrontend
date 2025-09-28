@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:zuvo/common/buttons/tappable_container.dart';
 import 'package:zuvo/common/texts/custom_authform.dart';
-import 'package:zuvo/routes/routes.dart';
+import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
 import 'package:zuvo/ui/main/views/auth/screens/register/widgets/or_divider.dart';
 import 'package:zuvo/ui/main/views/auth/screens/register/widgets/social_auth_buttons.dart';
 import 'package:zuvo/ui/main/views/auth/screens/register/widgets/switch_login.dart';
@@ -19,12 +19,14 @@ class RegisterScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
+    final authController = Get.find<AuthController>();
     return Scaffold(
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
+      resizeToAvoidBottomInset: false,
       body: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          const SizedBox(height: 130),
+          SizedBox(height: MediaQuery.of(context).size.height * 0.15),
           Image.asset(
             ConstantImages.msgIcon,
             width: 90,
@@ -75,20 +77,31 @@ class RegisterScreen extends StatelessWidget {
               left: ConstantSizes.defaultSpace / 2,
               right: ConstantSizes.defaultSpace / 2,
             ),
-            child: CustomAuthFormField(
-              title: 'Email',
-              example: 'example@gmail.com',
-              icon: HugeIcons.strokeRoundedUser03,
-              iconColor:
-                  isDark ? ConstantColors.textWhite : ConstantColors.darkBlack,
-              iconSize: 16,
+            child: Form(
+              key: authController.registerFormKey,
+              child: CustomAuthFormField(
+                title: 'Email',
+                example: 'example@gmail.com',
+                icon: HugeIcons.strokeRoundedUser03,
+                iconColor:
+                    isDark
+                        ? ConstantColors.textWhite
+                        : ConstantColors.darkBlack,
+                iconSize: 16,
+                controller: authController.emailController,
+                validator: authController.validateEmail,
+                errorText: authController.emailError,
+              ),
             ),
           ),
           const SizedBox(height: ConstantSizes.spaceBtwInputFields + 5),
-          TappableContainerAnimated(
-            title: 'Continue',
-            onTap: () => Get.toNamed(CustomRoutes.verifyEmail),
-            icon: Icons.abc,
+          Obx(
+            () => TappableContainerAnimated(
+              title: authController.isRegistering ? '' : 'Continue',
+              onTap: authController.startEmailRegistration,
+              icon: Icons.abc,
+              isLoading: authController.isRegistering,
+            ),
           ),
           const SizedBox(height: ConstantSizes.spaceBtwInputFields + 5),
           const UserPolicyWidget(),
@@ -96,9 +109,10 @@ class RegisterScreen extends StatelessWidget {
           const OrDividerWidget(),
           const SizedBox(height: ConstantSizes.spaceBtwSections * 1.5),
           const SocialAuthButtonsWidget(),
-          const SizedBox(height: ConstantSizes.spaceBtwSections * 5.5),
+          SizedBox(height: MediaQuery.of(context).size.height * 0.12),
 
           const SwitchLoginWidget(),
+          const SizedBox(height: 20),
         ],
       ),
     );
