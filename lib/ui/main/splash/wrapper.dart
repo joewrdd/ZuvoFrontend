@@ -39,13 +39,25 @@ class SplashWrapper extends StatelessWidget {
   }
 
   Widget _getNextScreen() {
-    try {
-      final authController = Get.find<AuthController>();
-      return authController.isAuthenticated
-          ? const NavigationMenu()
-          : const LoginScreen();
-    } catch (e) {
-      return const LoginScreen();
-    }
+    return GetBuilder<AuthController>(
+      init: Get.put(AuthController()),
+      builder: (authController) {
+        return FutureBuilder<void>(
+          future: _waitForAuthCheck(authController),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const LoginScreen();
+            }
+            return authController.isAuthenticated
+                ? const NavigationMenu()
+                : const LoginScreen();
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> _waitForAuthCheck(AuthController authController) async {
+    await Future.delayed(const Duration(milliseconds: 100));
   }
 }
