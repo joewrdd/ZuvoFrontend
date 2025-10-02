@@ -39,7 +39,7 @@ class PaymentResponse {
     return PaymentResponse(
       transactionId: json['transaction_id'] as String,
       paymentLink: json['payment_link'] as String,
-      amount: (json['amount'] as num).toDouble(),
+      amount: double.parse(json['amount'].toString()), // Handle Decimal from backend
       currency: json['currency'] as String,
       status: json['status'] as String,
     );
@@ -81,12 +81,12 @@ class PaymentStatusResponse {
     return PaymentStatusResponse(
       transactionId: json['transaction_id'] as String,
       status: json['status'] as String,
-      amount: (json['amount'] as num).toDouble(),
+      amount: double.parse(json['amount'].toString()), // Handle Decimal from backend
       currency: json['currency'] as String,
       avatarId: json['avatar_id'] as String,
-      createdAt: DateTime.parse(json['created_at'] as String),
+      createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
       completedAt: json['completed_at'] != null
-          ? DateTime.parse(json['completed_at'] as String)
+          ? DateTime.parse(json['completed_at'] as String).toUtc()
           : null,
       failureReason: json['failure_reason'] as String?,
     );

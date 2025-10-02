@@ -29,12 +29,12 @@ class AvatarModel {
       name: json['name'] as String,
       imageUrl: json['image_url'] as String,
       containerImageUrl: json['container_image_url'] as String,
-      price: (json['price'] as num).toDouble(),
+      price: double.parse(json['price'].toString()), // Handle Decimal from backend
       avatarType: json['avatar_type'] as String,
       available: json['available'] as int,
       total: json['total'] as int,
-      createdAt: DateTime.parse(json['created_at'] as String),
-      updatedAt: DateTime.parse(json['updated_at'] as String),
+      createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
+      updatedAt: DateTime.parse(json['updated_at'] as String).toUtc(),
     );
   }
 
@@ -71,7 +71,7 @@ class UserAvatarModel {
     return UserAvatarModel(
       id: json['id'] as String,
       avatar: AvatarModel.fromJson(json['avatar'] as Map<String, dynamic>),
-      purchasedAt: DateTime.parse(json['purchased_at'] as String),
+      purchasedAt: DateTime.parse(json['purchased_at'] as String).toUtc(),
       isActive: json['is_active'] as bool,
     );
   }

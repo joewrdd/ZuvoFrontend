@@ -70,17 +70,17 @@ class ConversationModel {
         messageCount: json['message_count'] as int? ?? 0,
         lastMessageAt:
             json['last_message_at'] != null
-                ? DateTime.parse(json['last_message_at'] as String)
+                ? DateTime.parse(json['last_message_at'] as String).toUtc()
                 : null,
         expiresAt:
             json['expires_at'] != null
-                ? DateTime.parse(json['expires_at'] as String)
+                ? DateTime.parse(json['expires_at'] as String).toUtc()
                 : null,
-        createdAt: DateTime.parse(json['created_at'] as String),
-        updatedAt: DateTime.parse(json['updated_at'] as String),
+        createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
+        updatedAt: DateTime.parse(json['updated_at'] as String).toUtc(),
         deletedAt:
             json['deleted_at'] != null
-                ? DateTime.parse(json['deleted_at'] as String)
+                ? DateTime.parse(json['deleted_at'] as String).toUtc()
                 : null,
         user:
             json['user'] != null

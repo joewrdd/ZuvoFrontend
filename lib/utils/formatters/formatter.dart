@@ -9,7 +9,11 @@ class Formatter {
   }
 
   static String formatCurrency(double amount) {
-    return NumberFormat.currency(locale: 'en_US', symbol: '\$').format(amount);
+    return NumberFormat.currency(
+      locale: 'en_US', 
+      symbol: '\$',
+      decimalDigits: 2,
+    ).format(amount);
   }
 
   static String formatPhoneNumber(String phoneNumber) {

@@ -76,10 +76,10 @@ class NotificationModel {
         relatedEntityId: json['related_entity_id'] as String?,
         relatedEntityType: json['related_entity_type'] as String?,
         metadata: json['metadata'] as Map<String, dynamic>?,
-        createdAt: DateTime.parse(json['created_at'] as String),
+        createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
         expiresAt:
             json['expires_at'] != null
-                ? DateTime.parse(json['expires_at'] as String)
+                ? DateTime.parse(json['expires_at'] as String).toUtc()
                 : null,
         relatedUser:
             json['related_user'] != null

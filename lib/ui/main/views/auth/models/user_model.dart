@@ -62,7 +62,7 @@ class UserModel {
     bio: json['bio'] as String?,
     dateOfBirth:
         json['date_of_birth'] != null
-            ? DateTime.parse(json['date_of_birth'] as String)
+            ? DateTime.parse(json['date_of_birth'] as String).toUtc()
             : null,
     location: json['location'] as String?,
     website: json['website'] as String?,
@@ -70,15 +70,15 @@ class UserModel {
     coverPhotoUrl: json['cover_photo_url'] as String?,
     verified: json['verified'] as bool? ?? false,
     privateAccount: json['private_account'] as bool? ?? false,
-    createdAt: DateTime.parse(json['created_at'] as String),
-    updatedAt: DateTime.parse(json['updated_at'] as String),
+    createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
+    updatedAt: DateTime.parse(json['updated_at'] as String).toUtc(),
     lastActiveAt:
         json['last_active_at'] != null
-            ? DateTime.parse(json['last_active_at'] as String)
+            ? DateTime.parse(json['last_active_at'] as String).toUtc()
             : null,
     deletedAt:
         json['deleted_at'] != null
-            ? DateTime.parse(json['deleted_at'] as String)
+            ? DateTime.parse(json['deleted_at'] as String).toUtc()
             : null,
   );
 

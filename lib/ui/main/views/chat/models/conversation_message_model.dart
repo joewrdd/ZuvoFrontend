@@ -79,11 +79,11 @@ class ConversationMessageModel {
         tokensUsed: json['tokens_used'] as int?,
         responseTimeMs: json['response_time_ms'] as int?,
         messageMetadata: json['message_metadata'] as Map<String, dynamic>?,
-        createdAt: DateTime.parse(json['created_at'] as String),
-        updatedAt: DateTime.parse(json['updated_at'] as String),
+        createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
+        updatedAt: DateTime.parse(json['updated_at'] as String).toUtc(),
         deletedAt:
             json['deleted_at'] != null
-                ? DateTime.parse(json['deleted_at'] as String)
+                ? DateTime.parse(json['deleted_at'] as String).toUtc()
                 : null,
       );
 

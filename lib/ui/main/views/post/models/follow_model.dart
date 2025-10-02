@@ -42,8 +42,8 @@ class FollowModel {
     status: FollowStatusExtension.fromString(
       json['status'] as String? ?? 'PENDING',
     ),
-    createdAt: DateTime.parse(json['created_at'] as String),
-    updatedAt: DateTime.parse(json['updated_at'] as String),
+    createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
+    updatedAt: DateTime.parse(json['updated_at'] as String).toUtc(),
     follower:
         json['follower'] != null
             ? UserModel.fromJson(json['follower'] as Map<String, dynamic>)

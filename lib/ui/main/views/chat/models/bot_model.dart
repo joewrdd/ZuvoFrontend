@@ -92,15 +92,15 @@ class BotModel {
     totalMessages: json['total_messages'] as int? ?? 0,
     lastInteractionAt:
         json['last_interaction_at'] != null
-            ? DateTime.parse(json['last_interaction_at'] as String)
+            ? DateTime.parse(json['last_interaction_at'] as String).toUtc()
             : null,
     aiModel: json['ai_model'] as String? ?? 'deepseek/deepseek-chat-v3-0324',
     maxContextLength: json['max_context_length'] as int? ?? 10,
-    createdAt: DateTime.parse(json['created_at'] as String),
-    updatedAt: DateTime.parse(json['updated_at'] as String),
+    createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
+    updatedAt: DateTime.parse(json['updated_at'] as String).toUtc(),
     deletedAt:
         json['deleted_at'] != null
-            ? DateTime.parse(json['deleted_at'] as String)
+            ? DateTime.parse(json['deleted_at'] as String).toUtc()
             : null,
     user:
         json['user'] != null

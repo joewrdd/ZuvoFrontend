@@ -90,7 +90,7 @@ class PricingCalculator {
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         final rate = data['rates'][0];
-        return double.parse(rate['amount']);
+        return double.parse(rate['amount'].toString());
       }
 
       return 5.00;

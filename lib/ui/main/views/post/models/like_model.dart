@@ -37,7 +37,7 @@ class LikeModel {
     likeableType: LikeableTypeExtension.fromString(
       json['likeable_type'] as String,
     ),
-    createdAt: DateTime.parse(json['created_at'] as String),
+    createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
     user:
         json['user'] != null
             ? UserModel.fromJson(json['user'] as Map<String, dynamic>)
