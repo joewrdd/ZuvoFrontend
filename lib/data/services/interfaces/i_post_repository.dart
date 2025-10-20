@@ -6,6 +6,7 @@ abstract class IPostRepository {
     List<String>? mediaUrls,
     List<String>? tags,
     PostVisibility visibility = PostVisibility.PUBLIC,
+    String? location,
   });
 
   Future<Map<String, dynamic>> getPosts({

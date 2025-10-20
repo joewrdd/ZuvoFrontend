@@ -19,15 +19,17 @@ class PostRepository implements IPostRepository {
     List<String>? mediaUrls,
     List<String>? tags,
     PostVisibility visibility = PostVisibility.PUBLIC,
+    String? location,
   }) async {
     try {
       final response = await _apiClient.post(
-        'posts',
+        'posts/',
         data: {
           'content': content,
           'media_urls': mediaUrls ?? [],
-          'tags': tags ?? [],
-          'visibility': visibility.value,
+          'post_type': mediaUrls != null && mediaUrls.isNotEmpty ? 'image' : 'text',
+          'visibility': visibility.value.toLowerCase(),
+          'location': location,
         },
       );
       return response;
@@ -51,7 +53,7 @@ class PostRepository implements IPostRepository {
       }
 
       final response = await _apiClient.get(
-        'posts',
+        'posts/',
         queryParameters: queryParameters,
       );
       return response;
@@ -64,7 +66,7 @@ class PostRepository implements IPostRepository {
   @override
   Future<Map<String, dynamic>> getPost(String postId) async {
     try {
-      final response = await _apiClient.get('posts/$postId');
+      final response = await _apiClient.get('posts/$postId/');
       return response;
     } catch (e) {
       throw _handleError(e);
@@ -88,7 +90,7 @@ class PostRepository implements IPostRepository {
       if (tags != null) data['tags'] = tags;
       if (visibility != null) data['visibility'] = visibility.value;
 
-      final response = await _apiClient.put('posts/$postId', data: data);
+      final response = await _apiClient.put('posts/$postId/', data: data);
       return response;
     } catch (e) {
       throw _handleError(e);
@@ -99,7 +101,7 @@ class PostRepository implements IPostRepository {
   @override
   Future<Map<String, dynamic>> deletePost(String postId) async {
     try {
-      final response = await _apiClient.delete('posts/$postId');
+      final response = await _apiClient.delete('posts/$postId/');
       return response;
     } catch (e) {
       throw _handleError(e);
@@ -110,7 +112,7 @@ class PostRepository implements IPostRepository {
   @override
   Future<Map<String, dynamic>> getShareLink(String postId) async {
     try {
-      final response = await _apiClient.get('posts/$postId/share');
+      final response = await _apiClient.get('posts/$postId/share/');
       return response;
     } catch (e) {
       throw _handleError(e);
@@ -130,7 +132,7 @@ class PostRepository implements IPostRepository {
   }) async {
     try {
       final response = await _apiClient.post(
-        'posts/$postId/comments',
+        'posts/$postId/comments/',
         data: {
           'post_id': postId,
           'content': content,
@@ -152,7 +154,7 @@ class PostRepository implements IPostRepository {
   }) async {
     try {
       final response = await _apiClient.get(
-        'posts/$postId/comments',
+        'posts/$postId/comments/',
         queryParameters: {'skip': skip, 'limit': limit},
       );
       return response;
@@ -169,7 +171,7 @@ class PostRepository implements IPostRepository {
   }) async {
     try {
       final response = await _apiClient.put(
-        'posts/comments/$commentId',
+        'posts/comments/$commentId/',
         data: {'content': content},
       );
       return response;
@@ -182,7 +184,7 @@ class PostRepository implements IPostRepository {
   @override
   Future<Map<String, dynamic>> deleteComment(String commentId) async {
     try {
-      final response = await _apiClient.delete('posts/comments/$commentId');
+      final response = await _apiClient.delete('posts/comments/$commentId/');
       return response;
     } catch (e) {
       throw _handleError(e);

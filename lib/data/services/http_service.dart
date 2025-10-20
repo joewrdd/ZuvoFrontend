@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import '../api/exceptions.dart';
 
 class HttpService {
@@ -46,16 +47,49 @@ class HttpService {
     Options? options,
   }) async {
     try {
+      if (kDebugMode) {
+        print('=== HTTP POST REQUEST DEBUG ===');
+        print('URL: $_baseUrl$path');
+        print('Headers: ${options?.headers}');
+        print('Query Parameters: $queryParameters');
+        print('Request Data: $data');
+        print('Data Type: ${data.runtimeType}');
+        if (data is Map) {
+          print('Data Keys: ${data.keys.toList()}');
+          data.forEach((key, value) {
+            debugPrint('  $key: $value (${value.runtimeType})');
+          });
+        }
+        print('==============================');
+      }
+      
       final response = await _dio.post(
         path,
         data: data,
         queryParameters: queryParameters,
         options: options,
       );
+      
+      if (kDebugMode) {
+        print('=== HTTP POST RESPONSE DEBUG ===');
+        print('Status Code: ${response.statusCode}');
+        print('Response Headers: ${response.headers}');
+        print('Response Data: ${response.data}');
+        print('===============================');
+      }
+      
       return _processResponse(response);
     } on SocketException {
       throw FetchDataException('No Internet connection');
     } on DioException catch (e) {
+      if (kDebugMode) {
+        print('=== HTTP POST ERROR DEBUG ===');
+        print('Error Type: ${e.type}');
+        print('Error Message: ${e.message}');
+        print('Response Status: ${e.response?.statusCode}');
+        print('Response Data: ${e.response?.data}');
+        print('============================');
+      }
       throw _handleDioError(e);
     }
   }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:zuvo/ui/main/views/post/controllers/post_creation_controller.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
@@ -14,6 +16,7 @@ class ListTilePostInfo extends StatelessWidget {
     this.isSwitch = false,
     this.trailingText,
     this.onTap,
+    this.switchValue,
   });
 
   final String title;
@@ -24,6 +27,7 @@ class ListTilePostInfo extends StatelessWidget {
   final bool isTrailingTextIcon;
   final bool isSwitch;
   final VoidCallback? onTap;
+  final bool? switchValue;
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
@@ -73,8 +77,29 @@ class ListTilePostInfo extends StatelessWidget {
         isDark: isDark,
         trailingText: trailingText ?? '',
         onTap: onTap,
+        switchValue: switchValue,
       ),
     );
+  }
+}
+
+bool getSwitchValue(String title) {
+  try {
+    final controller = Get.find<PostCreationController>();
+    switch (title) {
+      case 'Add AI Label':
+        return controller.aiLabelEnabled;
+      case 'Turn off commenting':
+        return !controller.commentsEnabled;
+      case 'Hide like count on this post':
+        return controller.hideLikeCount;
+      case 'Hide share count on this post':
+        return controller.hideShareCount;
+      default:
+        return false;
+    }
+  } catch (e) {
+    return false;
   }
 }
 
@@ -87,16 +112,20 @@ Widget conditionalListTile({
   required VoidCallback? onTap,
   required bool isDark,
   required String trailingText,
+  bool? switchValue,
 }) {
   if (isSwitch) {
-    return Switch(
-      value: false,
-      onChanged: (value) {},
-      activeColor: isDark ? ConstantColors.dark : ConstantColors.light,
-      activeTrackColor:
-          isDark ? ConstantColors.primary : ConstantColors.primary,
-      inactiveThumbColor: isDark ? ConstantColors.light : ConstantColors.dark,
-      inactiveTrackColor: isDark ? ConstantColors.dark : ConstantColors.light,
+    return GestureDetector(
+      onTap: onTap,
+      child: Switch(
+        value: switchValue ?? getSwitchValue(title),
+        onChanged: onTap != null ? (value) => onTap() : null,
+        activeThumbColor: isDark ? ConstantColors.light : ConstantColors.dark,
+        activeTrackColor:
+            isDark ? ConstantColors.primary : ConstantColors.primary,
+        inactiveThumbColor: isDark ? ConstantColors.light : ConstantColors.dark,
+        inactiveTrackColor: isDark ? ConstantColors.dark : ConstantColors.light,
+      ),
     );
   } else if (isTrailingTextIcon) {
     return Row(

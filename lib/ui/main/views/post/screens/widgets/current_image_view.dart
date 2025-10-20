@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:micro_loaders/micro_loaders.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
-import 'package:zuvo/ui/main/views/post/controllers/post_controller.dart';
+import 'package:zuvo/ui/main/views/post/controllers/post_creation_controller.dart';
 import 'package:zuvo/ui/main/views/post/screens/widgets/future_widgets.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
@@ -10,7 +10,7 @@ import 'package:zuvo/utils/helpers/helper.dart';
 class CurrentImageViewWidget extends StatelessWidget {
   const CurrentImageViewWidget({super.key, required this.controller});
 
-  final PostController controller;
+  final PostCreationController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class CurrentImageViewWidget extends StatelessWidget {
         width: double.infinity,
         color: isDark ? Colors.black : Colors.white,
         child: Obx(() {
-          if (controller.isLoading.value) {
+          if (controller.isLoadingGallery) {
             return const Center(
               child: CircleDotsLoader(
                 size: 20,
@@ -31,7 +31,7 @@ class CurrentImageViewWidget extends StatelessWidget {
             );
           }
 
-          if (controller.errorMessage.value.isNotEmpty) {
+          if (controller.mediaError != null) {
             return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -43,7 +43,7 @@ class CurrentImageViewWidget extends StatelessWidget {
                   ),
                   SizedBox(height: 16),
                   Text(
-                    controller.errorMessage.value,
+                    controller.mediaError!,
                     style: TextStyle(
                       color: isDark ? Colors.white70 : Colors.black54,
                       fontSize: 16,
@@ -60,7 +60,7 @@ class CurrentImageViewWidget extends StatelessWidget {
             );
           }
 
-          if (controller.selectedAsset.value == null) {
+          if (controller.selectedAsset == null) {
             return Center(
               child: Text(
                 'No image selected',
@@ -76,7 +76,7 @@ class CurrentImageViewWidget extends StatelessWidget {
           }
 
           return FutureBuilder<Widget>(
-            future: buildImageWidget(controller.selectedAsset.value!, context),
+            future: buildImageWidget(controller.selectedAsset!, context),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(

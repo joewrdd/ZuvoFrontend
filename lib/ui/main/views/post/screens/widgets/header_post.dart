@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zuvo/routes/routes.dart';
-import 'package:zuvo/ui/main/views/post/controllers/post_controller.dart';
-import 'package:zuvo/ui/main/views/post/controllers/post_info_controller.dart';
+import 'package:zuvo/ui/main/views/post/controllers/post_creation_controller.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
@@ -11,7 +10,7 @@ class PostHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final postController = Get.find<PostController>();
+    final postController = Get.find<PostCreationController>();
     final isDark = HelperFunctions.isDarkMode(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -48,22 +47,24 @@ class PostHeader extends StatelessWidget {
                 fontFamily: 'SFProDisplay',
               ),
             ),
-            GestureDetector(
-              onTap: () {
-                final postInfoController = Get.put(PostInfoController());
-                postInfoController.setSelectedAssets(postController.selectedAssets);
-                Get.toNamed(CustomRoutes.postInfo);
-              },
+            Obx(() => GestureDetector(
+              onTap: postController.selectedAssets.isNotEmpty
+                  ? () {
+                      Get.toNamed(CustomRoutes.postInfo);
+                    }
+                  : null,
               child: Text(
                 'Next',
                 style: TextStyle(
-                  color: ConstantColors.primary,
+                  color: postController.selectedAssets.isNotEmpty
+                      ? ConstantColors.primary
+                      : ConstantColors.primary.withValues(alpha: 0.5),
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   fontFamily: 'SFProDisplay',
                 ),
               ),
-            ),
+            )),
           ],
         ),
       ),

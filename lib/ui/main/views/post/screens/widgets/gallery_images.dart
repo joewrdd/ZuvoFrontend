@@ -4,12 +4,12 @@ import 'package:micro_loaders/micro_loaders.dart';
 import 'package:zuvo/ui/main/views/post/screens/widgets/future_widgets.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
-import 'package:zuvo/ui/main/views/post/controllers/post_controller.dart';
+import 'package:zuvo/ui/main/views/post/controllers/post_creation_controller.dart';
 
 class GalleryImagesWidget extends StatelessWidget {
   const GalleryImagesWidget({super.key, required this.controller});
 
-  final PostController controller;
+  final PostCreationController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +17,7 @@ class GalleryImagesWidget extends StatelessWidget {
     return Expanded(
       flex: 2,
       child: Obx(() {
-        if (controller.isLoading.value) {
+        if (controller.isLoadingGallery) {
           return const Center(
             child: CircleDotsLoader(
               size: 20,
@@ -52,7 +52,7 @@ class GalleryImagesWidget extends StatelessWidget {
                                 ? Border.all(
                                   color: ConstantColors.primary,
                                   width:
-                                      controller.isMultiSelectMode.value
+                                      controller.isMultiSelectMode
                                           ? 3
                                           : 2,
                                 )
@@ -84,7 +84,7 @@ class GalleryImagesWidget extends StatelessWidget {
                         },
                       ),
                     ),
-                    if (controller.isMultiSelectMode.value)
+                    if (controller.isMultiSelectMode)
                       Positioned(
                         top: 8,
                         right: 6,

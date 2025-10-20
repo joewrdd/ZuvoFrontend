@@ -56,7 +56,7 @@ class UserModel {
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
     id: json['id'] as String,
     username: json['username'] as String,
-    email: json['email'] as String,
+    email: json['email'] as String? ?? '',
     firstName: json['first_name'] as String,
     lastName: json['last_name'] as String,
     bio: json['bio'] as String?,
@@ -70,8 +70,12 @@ class UserModel {
     coverPhotoUrl: json['cover_photo_url'] as String?,
     verified: json['verified'] as bool? ?? false,
     privateAccount: json['private_account'] as bool? ?? false,
-    createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
-    updatedAt: DateTime.parse(json['updated_at'] as String).toUtc(),
+    createdAt: json['created_at'] != null 
+        ? DateTime.parse(json['created_at'] as String).toUtc()
+        : DateTime.now(),
+    updatedAt: json['updated_at'] != null
+        ? DateTime.parse(json['updated_at'] as String).toUtc()
+        : DateTime.now(),
     lastActiveAt:
         json['last_active_at'] != null
             ? DateTime.parse(json['last_active_at'] as String).toUtc()

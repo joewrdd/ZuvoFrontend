@@ -106,20 +106,46 @@ class AddLocationMbs extends StatelessWidget {
               final locations = controller.displayedLocations;
 
               if (locations.isEmpty) {
+                String message;
+                if (controller.isSearching.value) {
+                  message =
+                      'No locations found. Try searching for a specific place or address.';
+                } else if (controller.currentPosition == null) {
+                  message = 'Location access needed to show nearby places';
+                } else if (!controller.hasApiKey) {
+                  message = 'Location service unavailable';
+                } else {
+                  message = 'No nearby places found';
+                }
+
                 return Center(
-                  child: Text(
-                    controller.isSearching.value
-                        ? 'No locations found'
-                        : 'Enable location to see nearby places',
-                    style: TextStyle(
-                      fontSize: 14.5,
-                      fontFamily: 'SFProDisplay',
-                      fontWeight: FontWeight.w400,
-                      color:
-                          isDark
-                              ? ConstantColors.light.withValues(alpha: 0.55)
-                              : ConstantColors.dark.withValues(alpha: 0.55),
-                    ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        message,
+                        style: TextStyle(
+                          fontSize: 14.5,
+                          fontFamily: 'SFProDisplay',
+                          fontWeight: FontWeight.w400,
+                          color:
+                              isDark
+                                  ? ConstantColors.light.withValues(alpha: 0.55)
+                                  : ConstantColors.dark.withValues(alpha: 0.55),
+                        ),
+                      ),
+                      if (controller.currentPosition == null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: ElevatedButton(
+                            onPressed:
+                                () =>
+                                    controller
+                                        .getCurrentLocationAndNearbyPlaces(),
+                            child: Text('Enable Location'),
+                          ),
+                        ),
+                    ],
                   ),
                 );
               }

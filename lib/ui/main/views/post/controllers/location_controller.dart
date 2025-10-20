@@ -18,6 +18,9 @@ class LocationController extends GetxController {
   Position? currentPosition;
   String? _apiKey;
 
+  // Getters
+  bool get hasApiKey => _apiKey != null;
+
   @override
   void onInit() {
     super.onInit();
@@ -130,11 +133,14 @@ class LocationController extends GetxController {
     try {
       if (_apiKey == null) return;
 
+      String locationParam = '';
+      if (currentPosition != null) {
+        locationParam = '&location=${currentPosition!.latitude},${currentPosition!.longitude}&radius=50000';
+      }
+      
       final url = Uri.parse(
         'https://maps.googleapis.com/maps/api/place/textsearch/json?'
-        'query=$query&'
-        'location=${currentPosition?.latitude ?? 0},${currentPosition?.longitude ?? 0}&'
-        'radius=50000&'
+        'query=$query$locationParam&'
         'key=$_apiKey',
       );
 
@@ -142,6 +148,16 @@ class LocationController extends GetxController {
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
+        
+        // Check for API errors
+        if (data['status'] == 'REQUEST_DENIED') {
+          Loaders.errorSnackBar(
+            title: 'Location Service Error',
+            message: 'Google Places API billing not enabled',
+          );
+          return;
+        }
+        
         final results = data['results'] as List;
 
         List<LocationModel> locations =

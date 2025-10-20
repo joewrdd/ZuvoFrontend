@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:zuvo/data/api/repos/post_repo.dart';
+import 'package:zuvo/data/services/interfaces/i_post_repository.dart';
 import 'package:zuvo/ui/main/views/post/models/post_model.dart';
 import 'package:zuvo/ui/main/views/post/models/location_model.dart';
 import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
@@ -17,11 +17,11 @@ import 'package:zuvo/utils/helpers/helper.dart';
 class PostCreationController extends GetxController {
   static PostCreationController get instance => Get.find();
 
-  final PostRepository _postRepository = Get.find<PostRepository>();
+  final IPostRepository _postRepository = Get.find<IPostRepository>();
   final _localStorage = LocalStorage.instance();
 
   //----- Firebase Storage -----
-  late final FirebaseStorage _storage;
+  FirebaseStorage? _storage;
   final String _storageBucket = dotenv.env['FIREBASE_STORAGE_BUCKET'] ?? '';
 
   //----- File Size Limits (Instagram/Facebook standards) -----
@@ -104,11 +104,16 @@ class PostCreationController extends GetxController {
 
   void _initializeFirebaseStorage() {
     try {
-      _storage = FirebaseStorage.instance;
-      if (_storageBucket.isNotEmpty) {
-        _storage = FirebaseStorage.instanceFor(bucket: _storageBucket);
+      if (_storage == null) {
+        if (_storageBucket.isNotEmpty) {
+          LoggerHelper.info('Using custom storage bucket: $_storageBucket');
+          _storage = FirebaseStorage.instanceFor(bucket: _storageBucket);
+        } else {
+          LoggerHelper.info('Using default Firebase Storage bucket');
+          _storage = FirebaseStorage.instance;
+        }
+        LoggerHelper.info('Firebase Storage initialized successfully');
       }
-      LoggerHelper.info('Firebase Storage initialized successfully');
     } catch (e) {
       LoggerHelper.error('Failed to initialize Firebase Storage', e);
       _mediaError.value = 'Failed to initialize storage service';
@@ -377,7 +382,13 @@ class PostCreationController extends GetxController {
       final storagePath = 'posts/$userId/$postId/$fileName';
 
       // Create Reference
-      final ref = _storage.ref().child(storagePath);
+      final ref = _storage!.ref().child(storagePath);
+
+      LoggerHelper.info('Storage bucket: ${_storage!.bucket}');
+      LoggerHelper.info('Storage path: $storagePath');
+      LoggerHelper.info(
+        'Full storage URL: gs://${_storage!.bucket}/$storagePath',
+      );
 
       // Set Metadata
       final metadata = SettableMetadata(
@@ -392,6 +403,15 @@ class PostCreationController extends GetxController {
 
       LoggerHelper.info('Starting upload: $storagePath');
 
+      // Verify file exists
+      if (!file.existsSync()) {
+        LoggerHelper.error('File does not exist: ${file.path}');
+        _mediaError.value = 'File not found';
+        return null;
+      }
+
+      LoggerHelper.info('File size: ${file.lengthSync()} bytes');
+
       // Upload File
       final uploadTask = ref.putFile(file, metadata);
 
@@ -404,7 +424,23 @@ class PostCreationController extends GetxController {
       });
 
       // Wait For Upload Completion
-      final TaskSnapshot snapshot = await uploadTask;
+      TaskSnapshot snapshot;
+      try {
+        snapshot = await uploadTask;
+        LoggerHelper.info(
+          'Upload task completed with state: ${snapshot.state}',
+        );
+      } catch (e) {
+        LoggerHelper.error('Upload task failed: $e');
+        rethrow; // This will be caught by the outer FirebaseException handler
+      }
+
+      // Check if upload was successful
+      if (snapshot.state != TaskState.success) {
+        LoggerHelper.error('Upload failed with state: ${snapshot.state}');
+        _mediaError.value = 'Upload failed: ${snapshot.state}';
+        return null;
+      }
 
       // Get Download URL
       final downloadUrl = await snapshot.ref.getDownloadURL();
@@ -413,7 +449,26 @@ class PostCreationController extends GetxController {
       return downloadUrl;
     } on FirebaseException catch (e) {
       LoggerHelper.error('Firebase Storage error: ${e.code} - ${e.message}', e);
-      _mediaError.value = 'Upload failed: ${e.message}';
+
+      String userFriendlyMessage;
+      switch (e.code) {
+        case 'object-not-found':
+          userFriendlyMessage = 'Storage bucket not configured properly';
+          break;
+        case 'unauthorized':
+          userFriendlyMessage = 'Not authorized to upload files';
+          break;
+        case 'canceled':
+          userFriendlyMessage = 'Upload was canceled';
+          break;
+        case 'unknown':
+          userFriendlyMessage = 'Unknown storage error';
+          break;
+        default:
+          userFriendlyMessage = e.message ?? 'Upload failed';
+      }
+
+      _mediaError.value = userFriendlyMessage;
       return null;
     } catch (e) {
       LoggerHelper.error('Error uploading single file', e);
@@ -454,6 +509,7 @@ class PostCreationController extends GetxController {
         mediaUrls: mediaUrls,
         tags: _selectedTags.isEmpty ? null : _selectedTags,
         visibility: _postVisibility.value,
+        location: _selectedLocation.value?.toLocationString(),
       );
 
       // Handle Successful Post Creation

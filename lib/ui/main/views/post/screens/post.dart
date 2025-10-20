@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:zuvo/ui/main/views/post/controllers/post_controller.dart';
+import 'package:zuvo/ui/main/views/post/controllers/post_creation_controller.dart';
 import 'package:zuvo/ui/main/views/post/screens/widgets/current_image_view.dart';
 import 'package:zuvo/ui/main/views/post/screens/widgets/gallery_images.dart';
 import 'package:zuvo/ui/main/views/post/screens/widgets/header_post.dart';
@@ -13,7 +13,7 @@ class PostScreen extends StatelessWidget {
   const PostScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(PostController());
+    final controller = Get.put(PostCreationController());
     final isDark = HelperFunctions.isDarkMode(context);
     return Scaffold(
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,

@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:micro_loaders/widgets/circle_dots_loader.dart';
-import 'package:zuvo/ui/main/views/post/controllers/post_info_controller.dart';
+import 'package:zuvo/ui/main/views/post/controllers/post_creation_controller.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
@@ -12,7 +12,7 @@ class ImageListBuilderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(PostInfoController());
+    final controller = Get.find<PostCreationController>();
     final isDark = HelperFunctions.isDarkMode(context);
     return Obx(() {
       return SizedBox(

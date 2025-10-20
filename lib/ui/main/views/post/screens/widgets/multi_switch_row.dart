@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
-import 'package:zuvo/ui/main/views/post/controllers/post_controller.dart';
+import 'package:zuvo/ui/main/views/post/controllers/post_creation_controller.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
 class MultiSwitchRowWidget extends StatelessWidget {
   const MultiSwitchRowWidget({super.key, required this.controller});
 
-  final PostController controller;
+  final PostCreationController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +43,7 @@ class MultiSwitchRowWidget extends StatelessWidget {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color:
-                      controller.isMultiSelectMode.value
+                      controller.isMultiSelectMode
                           ? ConstantColors.primary
                           : (isDark ? Colors.white12 : Colors.black12),
                   shape: BoxShape.circle,
@@ -51,7 +51,7 @@ class MultiSwitchRowWidget extends StatelessWidget {
                 child: Icon(
                   Icons.library_add_check,
                   color:
-                      controller.isMultiSelectMode.value
+                      controller.isMultiSelectMode
                           ? Colors.white
                           : (isDark ? Colors.white : Colors.black),
                   size: 18,
