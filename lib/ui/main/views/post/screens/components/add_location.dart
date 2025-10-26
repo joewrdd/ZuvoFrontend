@@ -11,21 +11,22 @@ import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
 class AddLocationComponent extends StatelessWidget {
-  AddLocationComponent({super.key});
+  const AddLocationComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
     final postCreationController = Get.find<PostCreationController>();
     final locationController = Get.put(LocationController());
     final isDark = HelperFunctions.isDarkMode(context);
-    
+
     return Obx(() {
       return Column(
         children: [
           ListTilePostInfo(
-            title: postCreationController.selectedLocation != null 
-                ? postCreationController.selectedLocation!.name 
-                : 'Add location',
+            title:
+                postCreationController.selectedLocation != null
+                    ? postCreationController.selectedLocation!.name
+                    : 'Add location',
             subtitle: postCreationController.selectedLocation?.address,
             icon: HugeIcons.strokeRoundedLocation04,
             trailingIcon: LucideIcons.chevronRight,
@@ -42,14 +43,13 @@ class AddLocationComponent extends StatelessWidget {
                 context: context,
                 builder: (context) => AddLocationMbs(),
               );
-              
+
               if (result != null) {
                 postCreationController.setLocation(result);
               }
             },
           ),
-          
-          // Show nearby locations from LocationController
+
           if (locationController.nearbyLocations.isNotEmpty)
             SizedBox(
               height: 30,
@@ -74,8 +74,12 @@ class AddLocationComponent extends StatelessWidget {
                         decoration: BoxDecoration(
                           color:
                               isDark
-                                  ? ConstantColors.thirdly.withValues(alpha: 0.17)
-                                  : ConstantColors.thirdly.withValues(alpha: 0.17),
+                                  ? ConstantColors.thirdly.withValues(
+                                    alpha: 0.17,
+                                  )
+                                  : ConstantColors.thirdly.withValues(
+                                    alpha: 0.17,
+                                  ),
                           borderRadius: BorderRadius.circular(
                             ConstantSizes.iconXs - 8,
                           ),
