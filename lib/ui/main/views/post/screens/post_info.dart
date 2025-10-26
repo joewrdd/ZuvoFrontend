@@ -143,14 +143,18 @@ class PostInfoScreen extends StatelessWidget {
                         // Error Display Section
                         Obx(() {
                           final errors = <String>[];
-                          if (controller.generalError != null)
+                          if (controller.generalError != null) {
                             errors.add(controller.generalError!);
-                          if (controller.captionError != null)
+                          }
+                          if (controller.captionError != null) {
                             errors.add('Caption: ${controller.captionError!}');
-                          if (controller.mediaError != null)
+                          }
+                          if (controller.mediaError != null) {
                             errors.add('Media: ${controller.mediaError!}');
-                          if (controller.tagsError != null)
+                          }
+                          if (controller.tagsError != null) {
                             errors.add('Tags: ${controller.tagsError!}');
+                          }
 
                           if (errors.isNotEmpty) {
                             return Padding(
