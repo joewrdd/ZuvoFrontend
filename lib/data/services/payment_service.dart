@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../../ui/main/views/avatar/models/payment_model.dart';
 import '../../utils/device/device_utility.dart';
 import 'interfaces/i_payment_service.dart';
@@ -62,7 +64,9 @@ class PaymentService implements IPaymentService {
     if (paymentId != null) {
       // TODO: Update Local State,
       // Showing Success/Failure Messages, Refreshing Avatar List, etc.
-      print('Payment Callback Received - ID: $paymentId, Status: $status');
+      if (kDebugMode) {
+        print('Payment Callback Received - ID: $paymentId, Status: $status');
+      }
     }
   }
 

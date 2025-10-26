@@ -242,7 +242,7 @@ class ChatController extends GetxController {
       // Clear current conversation when switching modes
       _clearCurrentConversation();
 
-      LoggerHelper.info('Bot mode toggled to: ${currentModeName}');
+      LoggerHelper.info('Bot mode toggled to: $currentModeName');
     } catch (e) {
       // Revert mode change if update fails
       isBuddyMode.value = !isBuddyMode.value;

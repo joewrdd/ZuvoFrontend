@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:giphy_get/giphy_get.dart';
 import 'package:zuvo/utils/http/giphy_http.dart';
@@ -37,7 +38,9 @@ class GiphyController extends GetxController {
       currentQuery.value = '';
       offset.value = limit;
     } catch (e) {
-      print('Error Loading Trending GIFs: $e');
+      if (kDebugMode) {
+        print('Error Loading Trending GIFs: $e');
+      }
     } finally {
       isLoading.value = false;
     }
@@ -61,7 +64,9 @@ class GiphyController extends GetxController {
       currentQuery.value = query;
       offset.value = limit;
     } catch (e) {
-      print('Error Searching GIFs: $e');
+      if (kDebugMode) {
+        print('Error Searching GIFs: $e');
+      }
     } finally {
       isLoading.value = false;
     }
@@ -90,7 +95,9 @@ class GiphyController extends GetxController {
       gifs.addAll(newGifs);
       offset.value += limit;
     } catch (e) {
-      print('Error Loading More GIFs: $e');
+      if (kDebugMode) {
+        print('Error Loading More GIFs: $e');
+      }
     } finally {
       isLoading.value = false;
     }
