@@ -75,10 +75,8 @@ class ChatController extends GetxController {
       isLoading.value = true;
       _clearErrors();
 
-      // Initialize bot and load conversations concurrently
       await Future.wait([_loadMyBot(), _loadConversations()]);
 
-      // Load cached messages if available
       _loadCachedMessages();
 
       LoggerHelper.info('Chat controller initialized successfully');
@@ -100,7 +98,6 @@ class ChatController extends GetxController {
     try {
       final trimmedContent = content.trim();
 
-      // Create user message
       final userMessage = ConversationMessageModel(
         id: _generateMessageId(),
         conversationId: currentConversation.value?.id ?? 'temp_conversation',
@@ -112,14 +109,11 @@ class ChatController extends GetxController {
         updatedAt: DateTime.now(),
       );
 
-      // Add user message immediately
       messages.add(userMessage);
       messageController.clear();
 
-      // Save message to cache
       _cacheMessage(userMessage);
 
-      // Send to appropriate bot endpoint
       await _sendToBot(trimmedContent);
     } catch (e) {
       messageError.value = 'Failed to send message';
@@ -133,7 +127,6 @@ class ChatController extends GetxController {
     try {
       Map<String, dynamic> response;
 
-      // Choose the appropriate bot endpoint based on current mode
       if (isBuddyMode.value) {
         response = await _botRepository.chatWithBuddyBot(message: message);
       } else {
@@ -143,13 +136,11 @@ class ChatController extends GetxController {
         );
       }
 
-      // Process bot response
       _processBotResponse(response);
     } catch (e) {
       messageError.value = 'Bot is currently unavailable';
       LoggerHelper.error('Error getting bot response', e);
 
-      // Add fallback message
       _addFallbackBotMessage();
     }
   }
@@ -177,7 +168,6 @@ class ChatController extends GetxController {
       messages.add(botMessage);
       _cacheMessage(botMessage);
 
-      // Update conversation if needed
       if (response['conversation_id'] != null) {
         _updateCurrentConversation(response['conversation_id']);
       }
@@ -215,7 +205,6 @@ class ChatController extends GetxController {
       final response = await _botRepository.getMyBot();
       currentBot.value = BotModel.fromJson(response);
 
-      // Update mode based on bot's current mode
       isBuddyMode.value = currentBot.value?.isBuddyMode ?? true;
 
       LoggerHelper.info('Bot loaded successfully: ${currentBot.value?.name}');
@@ -223,7 +212,6 @@ class ChatController extends GetxController {
       botError.value = 'Failed to load bot configuration';
       LoggerHelper.error('Error loading bot', e);
 
-      // Set fallback bot
       currentBot.value = BotModel.empty();
     } finally {
       isLoadingBot.value = false;
@@ -234,17 +222,14 @@ class ChatController extends GetxController {
     try {
       isBuddyMode.value = !isBuddyMode.value;
 
-      // Update bot mode on server
       if (currentBot.value != null) {
         await updateBotMode(currentBotMode);
       }
 
-      // Clear current conversation when switching modes
       _clearCurrentConversation();
 
       LoggerHelper.info('Bot mode toggled to: $currentModeName');
     } catch (e) {
-      // Revert mode change if update fails
       isBuddyMode.value = !isBuddyMode.value;
       botError.value = 'Failed to update bot mode';
       LoggerHelper.error('Error toggling bot mode', e);
@@ -258,7 +243,6 @@ class ChatController extends GetxController {
 
       await _botRepository.updateMyBot(currentMode: mode.value);
 
-      // Update local bot state
       if (currentBot.value != null) {
         currentBot.value = currentBot.value!.copyWith(currentMode: mode);
       }
@@ -290,7 +274,6 @@ class ChatController extends GetxController {
         settings: settings,
       );
 
-      // Reload bot to get updated data
       await _loadMyBot();
 
       LoggerHelper.info('Bot settings updated successfully');
@@ -318,7 +301,6 @@ class ChatController extends GetxController {
 
         conversations.value = conversationList;
 
-        // Set the most recent active conversation as current
         if (conversationList.isNotEmpty) {
           final activeConversations =
               conversationList.where((c) => c.isActive).toList();
@@ -368,7 +350,6 @@ class ChatController extends GetxController {
       isCreatingConversation.value = true;
       conversationError.value = null;
 
-      // Clear current conversation and messages
       _clearCurrentConversation();
 
       LoggerHelper.info('New conversation started');
@@ -384,10 +365,8 @@ class ChatController extends GetxController {
     try {
       await _botRepository.deleteConversation(conversationId);
 
-      // Remove from local list
       conversations.removeWhere((c) => c.id == conversationId);
 
-      // If this was the current conversation, clear it
       if (currentConversation.value?.id == conversationId) {
         _clearCurrentConversation();
       }
@@ -440,7 +419,6 @@ class ChatController extends GetxController {
 
       cachedMessages.add(message.toJson());
 
-      // Limit cache size
       if (cachedMessages.length > messageCacheLimit) {
         cachedMessages =
             cachedMessages

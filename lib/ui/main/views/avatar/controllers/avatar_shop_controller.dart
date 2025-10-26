@@ -271,7 +271,6 @@ class AvatarShopController extends GetxController {
       );
       if (paymentResponse == null) return false;
 
-      // Launch payment flow
       await _paymentService.launchPaymentFlow(paymentResponse.paymentLink);
 
       _logDebug('Payment flow launched for avatar: $avatarId');
@@ -316,7 +315,6 @@ class AvatarShopController extends GetxController {
       _paymentService.handlePaymentCallback(callbackUrl);
 
       if (_paymentService.isPaymentSuccessful(callbackUrl)) {
-        // Refresh data after successful payment
         loadUserAvatars(silent: true);
         loadAllAvatars(silent: true);
 

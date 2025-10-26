@@ -246,7 +246,6 @@ class CreateUsernameScreen extends StatelessWidget {
                                   letterSpacing: -0.25,
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w600,
-                                  // fontFamily: 'SFProDisplay',
                                   color:
                                       isDark
                                           ? ConstantColors.textWhite
@@ -297,7 +296,6 @@ class CreateUsernameScreen extends StatelessWidget {
                                 letterSpacing: -0.25,
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
-                                // fontFamily: 'SFProDisplay',
                                 color:
                                     isDark
                                         ? ConstantColors.textWhite

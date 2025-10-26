@@ -137,7 +137,6 @@ class PostImageCarouselWithDots extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         child: Stack(
           children: [
-            // Main Carousel
             CarouselSlider.builder(
               carouselController: controller.carouselController,
               itemCount: controller.postImages.length,

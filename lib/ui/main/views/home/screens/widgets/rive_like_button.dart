@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
-// Custom animated like button using Flutter animations (as fallback)
 class RiveLikeButton extends StatefulWidget {
   final bool initialLiked;
   final VoidCallback? onLikeChanged;
@@ -110,7 +109,6 @@ class _RiveLikeButtonState extends State<RiveLikeButton>
   }
 }
 
-// Advanced version with like count and better animations
 class AdvancedRiveLikeButton extends StatefulWidget {
   final bool initialLiked;
   final VoidCallback? onLikeChanged;
@@ -208,7 +206,6 @@ class _AdvancedRiveLikeButtonState extends State<AdvancedRiveLikeButton>
           Stack(
             alignment: Alignment.center,
             children: [
-              // Burst effect
               AnimatedBuilder(
                 animation: _burstAnimation,
                 builder: (context, child) {
@@ -229,7 +226,6 @@ class _AdvancedRiveLikeButtonState extends State<AdvancedRiveLikeButton>
                   );
                 },
               ),
-              // Heart icon
               AnimatedBuilder(
                 animation: _scaleAnimation,
                 builder: (context, child) {

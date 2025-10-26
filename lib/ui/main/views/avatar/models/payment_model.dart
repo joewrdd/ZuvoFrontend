@@ -2,20 +2,15 @@ class PaymentRequest {
   final String avatarId;
   final String? returnUrl;
 
-  PaymentRequest({
-    required this.avatarId,
-    this.returnUrl,
-  });
+  PaymentRequest({required this.avatarId, this.returnUrl});
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = {
-      'avatar_id': avatarId,
-    };
-    
+    final Map<String, dynamic> data = {'avatar_id': avatarId};
+
     if (returnUrl != null) {
       data['return_url'] = returnUrl;
     }
-    
+
     return data;
   }
 }
@@ -39,7 +34,7 @@ class PaymentResponse {
     return PaymentResponse(
       transactionId: json['transaction_id'] as String,
       paymentLink: json['payment_link'] as String,
-      amount: double.parse(json['amount'].toString()), // Handle Decimal from backend
+      amount: double.parse(json['amount'].toString()),
       currency: json['currency'] as String,
       status: json['status'] as String,
     );
@@ -81,13 +76,14 @@ class PaymentStatusResponse {
     return PaymentStatusResponse(
       transactionId: json['transaction_id'] as String,
       status: json['status'] as String,
-      amount: double.parse(json['amount'].toString()), // Handle Decimal from backend
+      amount: double.parse(json['amount'].toString()),
       currency: json['currency'] as String,
       avatarId: json['avatar_id'] as String,
       createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
-      completedAt: json['completed_at'] != null
-          ? DateTime.parse(json['completed_at'] as String).toUtc()
-          : null,
+      completedAt:
+          json['completed_at'] != null
+              ? DateTime.parse(json['completed_at'] as String).toUtc()
+              : null,
       failureReason: json['failure_reason'] as String?,
     );
   }
@@ -125,10 +121,7 @@ class AvatarOwnershipResponse {
   final bool ownsAvatar;
   final String avatarId;
 
-  AvatarOwnershipResponse({
-    required this.ownsAvatar,
-    required this.avatarId,
-  });
+  AvatarOwnershipResponse({required this.ownsAvatar, required this.avatarId});
 
   factory AvatarOwnershipResponse.fromJson(Map<String, dynamic> json) {
     return AvatarOwnershipResponse(
@@ -138,9 +131,6 @@ class AvatarOwnershipResponse {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'owns_avatar': ownsAvatar,
-      'avatar_id': avatarId,
-    };
+    return {'owns_avatar': ownsAvatar, 'avatar_id': avatarId};
   }
 }

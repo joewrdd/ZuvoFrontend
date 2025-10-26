@@ -56,7 +56,7 @@ class ReplyModel {
   final String message;
   final int likes;
   final bool isLiked;
-  final String? replyingTo; // Username being replied to
+  final String? replyingTo;
 
   ReplyModel({
     required this.id,

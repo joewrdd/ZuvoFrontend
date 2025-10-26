@@ -30,17 +30,13 @@ abstract class IAuthRepository {
 
   Future<Map<String, dynamic>> deleteAccount();
 
-  // OTP Verification endpoints
-  Future<Map<String, dynamic>> sendVerificationCode({
-    required String email,
-  });
+  // OTP Verification Methods
+  Future<Map<String, dynamic>> sendVerificationCode({required String email});
 
   Future<Map<String, dynamic>> verifyEmailCode({
     required String email,
     required String code,
   });
 
-  Future<Map<String, dynamic>> checkUsername({
-    required String username,
-  });
+  Future<Map<String, dynamic>> checkUsername({required String username});
 }

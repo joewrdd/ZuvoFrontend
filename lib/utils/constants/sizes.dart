@@ -1,70 +1,70 @@
 class ConstantSizes {
-  // Padding and margin sizes
+  // Padding & Margin Sizes
   static const double xs = 4.0;
   static const double sm = 8.0;
   static const double md = 16.0;
   static const double lg = 24.0;
   static const double xl = 32.0;
 
-  // Icon sizes
+  // Icon Sizes
   static const double iconXs = 12.0;
   static const double iconSm = 16.0;
   static const double iconMd = 24.0;
   static const double iconLg = 32.0;
 
-  // Font sizes
+  // Font Sizes
   static const double fonConstantSizesm = 14.0;
   static const double fontSizeMd = 16.0;
   static const double fontSizeLg = 18.0;
 
-  // Button sizes
+  // Button Sizes
   static const double buttonHeight = 18.0;
   static const double buttonRadius = 12.0;
   static const double buttonWidth = 120.0;
   static const double buttonElevation = 4.0;
 
-  // AppBar height
+  // AppBar Height
   static const double appBarHeight = 56.0;
 
-  // Image sizes
+  // Image Sizes
   static const double imageThumbSize = 80.0;
 
-  // Default spacing between sections
+  // Default Spacing Between Sections
   static const double defaultSpace = 24.0;
   static const double spaceBtwItems = 16.0;
   static const double spaceBtwItemsSmall = 10.0;
   static const double spaceBtwSections = 32.0;
 
-  // Border radius
+  // Border Radius
   static const double borderRadiusSm = 4.0;
   static const double borderRadiusMd = 8.0;
   static const double borderRadiusLg = 12.0;
 
-  // Divider height
+  // Divider Height
   static const double dividerHeight = 1.0;
 
-  // Product item dimensions
+  // Product Item Dimensions
   static const double productImageSize = 120.0;
   static const double productImageRadius = 16.0;
   static const double productItemHeight = 160.0;
 
-  // Input field
+  // Input Field
   static const double inputFieldRadius = 12.0;
   static const double spaceBtwInputFields = 16.0;
 
-  // Card sizes
+  // Card Sizes
   static const double cardRadiusLg = 16.0;
   static const double cardRadiusMd = 12.0;
   static const double cardRadiusSm = 10.0;
   static const double cardRadiusXs = 6.0;
   static const double cardElevation = 2.0;
 
-  // Image carousel height
+  // Image Carousel Height
   static const double imageCarouselHeight = 200.0;
 
-  // Loading indicator size
+  // Loading Indicator Size
   static const double loadingIndicatorSize = 36.0;
 
-  // Grid view spacing
+  // Grid View Spacing
   static const double gridViewSpacing = 16.0;
 }

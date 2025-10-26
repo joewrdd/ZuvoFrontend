@@ -307,7 +307,6 @@ class PostCreationController extends GetxController {
     List<String> uploadedUrls = [];
 
     try {
-      // Generate unique post ID for this upload batch
       final postId = HelperFunctions.generatePostId();
 
       for (int i = 0; i < _selectedAssets.length; i++) {
@@ -315,7 +314,6 @@ class PostCreationController extends GetxController {
         final File? file = await asset.file;
 
         if (file != null) {
-          // Validate file size before upload
           if (!HelperFunctions.validateFileSize(
             file,
             asset.type,
@@ -325,7 +323,7 @@ class PostCreationController extends GetxController {
             _mediaError.value = HelperFunctions.getFileSizeErrorMessage(
               asset.type,
             );
-            continue; // Skip this file but continue with others
+            continue;
           }
 
           final uploadedUrl = await _uploadSingleFile(
@@ -403,7 +401,6 @@ class PostCreationController extends GetxController {
 
       LoggerHelper.info('Starting upload: $storagePath');
 
-      // Verify file exists
       if (!file.existsSync()) {
         LoggerHelper.error('File does not exist: ${file.path}');
         _mediaError.value = 'File not found';

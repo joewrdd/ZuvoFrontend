@@ -29,7 +29,7 @@ class AvatarModel {
       name: json['name'] as String,
       imageUrl: json['image_url'] as String,
       containerImageUrl: json['container_image_url'] as String,
-      price: double.parse(json['price'].toString()), // Handle Decimal from backend
+      price: double.parse(json['price'].toString()),
       avatarType: json['avatar_type'] as String,
       available: json['available'] as int,
       total: json['total'] as int,

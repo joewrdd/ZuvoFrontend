@@ -135,9 +135,10 @@ class LocationController extends GetxController {
 
       String locationParam = '';
       if (currentPosition != null) {
-        locationParam = '&location=${currentPosition!.latitude},${currentPosition!.longitude}&radius=50000';
+        locationParam =
+            '&location=${currentPosition!.latitude},${currentPosition!.longitude}&radius=50000';
       }
-      
+
       final url = Uri.parse(
         'https://maps.googleapis.com/maps/api/place/textsearch/json?'
         'query=$query$locationParam&'
@@ -148,8 +149,7 @@ class LocationController extends GetxController {
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        
-        // Check for API errors
+
         if (data['status'] == 'REQUEST_DENIED') {
           Loaders.errorSnackBar(
             title: 'Location Service Error',
@@ -157,7 +157,7 @@ class LocationController extends GetxController {
           );
           return;
         }
-        
+
         final results = data['results'] as List;
 
         List<LocationModel> locations =
