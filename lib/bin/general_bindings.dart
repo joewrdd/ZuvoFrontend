@@ -26,6 +26,7 @@ import '../data/api/repos/bot_repo.dart';
 import '../data/api/repos/notifications_repo.dart';
 import '../data/api/repos/websocket_repo.dart';
 import '../data/services/payment_service.dart';
+import '../ui/main/views/auth/controllers/auth_controller.dart';
 
 class GeneralBindings extends Bindings {
   @override
@@ -78,5 +79,8 @@ class GeneralBindings extends Bindings {
     Get.lazyPut<IPaymentService>(
       () => PaymentService(Get.find<IAvatarRepository>()),
     );
+
+    // Controllers
+    Get.lazyPut<AuthController>(() => AuthController(), fenix: true);
   }
 }

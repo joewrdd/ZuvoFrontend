@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:zuvo/common/shapes/circular_image.dart';
+import 'package:zuvo/ui/main/views/post/models/post_model.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
 class PostHeaderWidget extends StatelessWidget {
-  const PostHeaderWidget({super.key});
+  final PostModel post;
+  
+  const PostHeaderWidget({super.key, required this.post});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +24,7 @@ class PostHeaderWidget extends StatelessWidget {
           child: Row(
             children: [
               CustomCircularImage(
-                image: ConstantImages.mainUser,
+                image: post.user?.profilePictureUrl ?? ConstantImages.mainUser,
                 width: 30,
                 height: 30,
                 backgroundColor: Colors.transparent,
@@ -34,7 +37,7 @@ class PostHeaderWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(left: 2),
                     child: Text(
-                      'joewrdd',
+                      post.user?.username ?? 'Unknown User',
                       style: TextStyle(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
@@ -44,35 +47,36 @@ class PostHeaderWidget extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Icon(
-                          Icons.location_on_outlined,
-                          size: 9.5,
-                          color:
-                              isDark
-                                  ? ConstantColors.fourthLight
-                                  : ConstantColors.fourthDark,
+                  if (post.location != null) 
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Icon(
+                            Icons.location_on_outlined,
+                            size: 9.5,
+                            color:
+                                isDark
+                                    ? ConstantColors.fourthLight
+                                    : ConstantColors.fourthDark,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 2),
-                      Text(
-                        'Tokyo, Japan',
-                        style: TextStyle(
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w300,
-                          color:
-                              isDark
-                                  ? ConstantColors.fourthLight
-                                  : ConstantColors.fourthDark,
+                        const SizedBox(width: 2),
+                        Text(
+                          post.location!,
+                          style: TextStyle(
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w300,
+                            color:
+                                isDark
+                                    ? ConstantColors.fourthLight
+                                    : ConstantColors.fourthDark,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
                 ],
               ),
             ],

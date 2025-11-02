@@ -40,7 +40,7 @@ class PostRepository implements IPostRepository {
 
   // GET /posts/
   @override
-  Future<Map<String, dynamic>> getPosts({
+  Future<dynamic> getPosts({
     int skip = 0,
     int limit = 20,
     String? userId,
@@ -147,7 +147,7 @@ class PostRepository implements IPostRepository {
 
   // GET /posts/{post_id}/comments
   @override
-  Future<Map<String, dynamic>> getPostComments(
+  Future<dynamic> getPostComments(
     String postId, {
     int skip = 0,
     int limit = 50,

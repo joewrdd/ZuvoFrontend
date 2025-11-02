@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:zuvo/ui/main/views/post/models/post_model.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
 class PostCaptionWidget extends StatelessWidget {
-  const PostCaptionWidget({super.key});
+  final PostModel post;
+  
+  const PostCaptionWidget({super.key, required this.post});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +16,7 @@ class PostCaptionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'joewrdd',
+          post.user?.username ?? 'Unknown User',
           style: TextStyle(
             fontSize: 10.5,
             fontWeight: FontWeight.w600,
@@ -22,13 +25,15 @@ class PostCaptionWidget extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 2.5),
-        Text(
-          'What a country japan is! 🇯🇵 HAD A BEAUTIFUL TIME!',
-          style: TextStyle(
-            fontSize: 10.5,
-            fontWeight: FontWeight.w500,
-            fontFamily: 'SFProDisplay',
-            color: isDark ? ConstantColors.light : ConstantColors.dark,
+        Expanded(
+          child: Text(
+            post.content,
+            style: TextStyle(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w500,
+              fontFamily: 'SFProDisplay',
+              color: isDark ? ConstantColors.light : ConstantColors.dark,
+            ),
           ),
         ),
       ],

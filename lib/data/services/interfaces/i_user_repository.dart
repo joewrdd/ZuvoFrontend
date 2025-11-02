@@ -9,7 +9,7 @@ abstract class IUserRepository {
     int limit = 20,
   });
 
-  Future<Map<String, dynamic>> getRecommendedUsers({
+  Future<dynamic> getRecommendedUsers({
     int skip = 0,
     int limit = 10,
   });

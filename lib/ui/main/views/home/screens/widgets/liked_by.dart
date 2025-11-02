@@ -1,12 +1,15 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:zuvo/common/shapes/circular_image.dart';
+import 'package:zuvo/ui/main/views/post/models/post_model.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 
 class LikedByWidget extends StatelessWidget {
-  const LikedByWidget({super.key});
+  final PostModel post;
+  
+  const LikedByWidget({super.key, required this.post});
 
   @override
   Widget build(BuildContext context) {
@@ -50,41 +53,33 @@ class LikedByWidget extends StatelessWidget {
                               : ConstantColors.darkBlack,
                     ),
                   ),
-                  TextSpan(
-                    text: 'kenkankei',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontFamily: 'SFProDisplay',
-                      color:
-                          isDark
-                              ? ConstantColors.textWhite
-                              : ConstantColors.darkBlack,
+                  if (post.likeCount != null && post.likeCount! > 0) ...[
+                    TextSpan(
+                      text: post.likeCount == 1 ? '1 person' : '${post.likeCount} people',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontFamily: 'SFProDisplay',
+                        color:
+                            isDark
+                                ? ConstantColors.textWhite
+                                : ConstantColors.darkBlack,
+                      ),
+                      recognizer: TapGestureRecognizer()..onTap = () {
+                        // Navigate to likes list
+                      },
                     ),
-                    recognizer: TapGestureRecognizer()..onTap = () {},
-                  ),
-                  TextSpan(
-                    text: ' and ',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w300,
-                      fontSize: 9,
-                      color:
-                          isDark
-                              ? ConstantColors.white
-                              : ConstantColors.darkBlack,
+                  ] else
+                    TextSpan(
+                      text: 'Be the first to like this',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w300,
+                        fontSize: 9,
+                        color:
+                            isDark
+                                ? ConstantColors.white
+                                : ConstantColors.darkBlack,
+                      ),
                     ),
-                  ),
-                  TextSpan(
-                    text: 'others',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontFamily: 'SFProDisplay',
-                      color:
-                          isDark
-                              ? ConstantColors.textWhite
-                              : ConstantColors.darkBlack,
-                    ),
-                    recognizer: TapGestureRecognizer()..onTap = () {},
-                  ),
                 ],
               ),
             ),

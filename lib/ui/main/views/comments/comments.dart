@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/common/styles/mock/divider.dart';
-import 'package:zuvo/ui/main/views/comments/controllers/comment_controller.dart';
+import 'package:zuvo/ui/main/views/comments/controllers/enhanced_comment_controller.dart';
 import 'package:zuvo/ui/main/views/comments/widgets/single_comment.dart';
 import 'package:zuvo/ui/main/views/comments/widgets/giphy_widget.dart';
 import 'package:zuvo/utils/constants/colors.dart';
@@ -11,14 +11,20 @@ import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
 class CommentsScreen extends StatelessWidget {
-  const CommentsScreen({super.key});
+  final String postId;
+  
+  const CommentsScreen({super.key, required this.postId});
 
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
 
-    Get.put(CommentController());
-    final controller = CommentController.instance;
+    final controller = Get.put(EnhancedCommentController());
+    
+    // Initialize comments for this post
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.initializeCommentsForPost(postId);
+    });
 
     return Container(
       height: MediaQuery.of(context).size.height * 0.8,
@@ -65,15 +71,17 @@ class CommentsScreen extends StatelessWidget {
             ),
             Expanded(
               child: Obx(
-                () => ListView.builder(
-                  shrinkWrap: true,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: controller.comments.length,
-                  itemBuilder: (context, index) {
-                    final comment = controller.comments[index];
-                    return SingleCommentWidget(comment: comment);
-                  },
-                ),
+                () => controller.comments.isEmpty
+                    ? _buildEmptyState(isDark)
+                    : ListView.builder(
+                        shrinkWrap: true,
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        itemCount: controller.comments.length,
+                        itemBuilder: (context, index) {
+                          final comment = controller.comments[index];
+                          return SingleCommentWidget(comment: comment);
+                        },
+                      ),
               ),
             ),
             CustomDivider(
@@ -110,10 +118,16 @@ class CommentsScreen extends StatelessWidget {
                         ),
                       ),
                       child: TextField(
+                        controller: controller.commentController,
+                        focusNode: controller.commentFocusNode,
                         cursorColor: ConstantColors.primary,
                         cursorHeight: 15,
+                        textInputAction: TextInputAction.send,
+                        onSubmitted: (_) => controller.addComment(),
                         decoration: InputDecoration(
-                          hintText: 'What do you think of this?',
+                          hintText: controller.isReplying 
+                              ? 'Reply to ${controller.replyingToUsername}'
+                              : 'What do you think of this?',
                           hintStyle: TextStyle(
                             color:
                                 isDark
@@ -139,6 +153,26 @@ class CommentsScreen extends StatelessWidget {
                             horizontal: 16,
                             vertical: 12,
                           ),
+                          suffixIcon: Obx(() => controller.canAddComment || controller.canAddReply
+                              ? GestureDetector(
+                                  onTap: controller.isReplying 
+                                      ? controller.addReply 
+                                      : controller.addComment,
+                                  child: Container(
+                                    margin: const EdgeInsets.all(8),
+                                    padding: const EdgeInsets.all(4),
+                                    decoration: BoxDecoration(
+                                      color: ConstantColors.primary,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: const Icon(
+                                      Icons.send,
+                                      color: Colors.white,
+                                      size: 16,
+                                    ),
+                                  ),
+                                )
+                              : const SizedBox.shrink()),
                         ),
                         style: TextStyle(
                           color:
@@ -189,6 +223,50 @@ class CommentsScreen extends StatelessWidget {
               ),
             ),
             SizedBox(height: 20),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmptyState(bool isDark) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.chat_bubble_outline,
+              size: 64,
+              color: isDark 
+                  ? ConstantColors.darkGrey.withValues(alpha: 0.6)
+                  : ConstantColors.lightGrey.withValues(alpha: 0.8),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'No comments yet',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                color: isDark 
+                    ? ConstantColors.darkGrey
+                    : ConstantColors.lightGrey,
+                fontFamily: 'SFProDisplay',
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Be the first to comment',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: isDark 
+                    ? ConstantColors.darkGrey.withValues(alpha: 0.8)
+                    : ConstantColors.lightGrey.withValues(alpha: 0.9),
+                fontFamily: 'SFProDisplay',
+              ),
+            ),
           ],
         ),
       ),

@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:zuvo/ui/main/views/home/controllers/home_feed_controller.dart';
 import 'package:zuvo/ui/main/views/home/controllers/home_post_controller.dart';
+import 'package:zuvo/ui/main/views/post/models/post_model.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
 class PostImageCarousel extends StatelessWidget {
-  const PostImageCarousel({super.key});
+  final PostModel post;
+
+  const PostImageCarousel({super.key, required this.post});
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(HomePostController());
+    final feedController = Get.find<HomeFeedController>();
     final isDark = HelperFunctions.isDarkMode(context);
+
+    if (!post.hasMedia) {
+      return const SizedBox.shrink();
+    }
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -21,16 +30,41 @@ class PostImageCarousel extends StatelessWidget {
         child: Stack(
           children: [
             CarouselSlider.builder(
-              carouselController: controller.carouselController,
-              itemCount: controller.postImages.length,
+              carouselController: feedController.getCarouselController(post.id),
+              itemCount: post.mediaUrls.length,
               itemBuilder: (context, index, realIndex) {
                 return SizedBox(
                   width: double.infinity,
-                  child: Image.asset(
-                    controller.postImages[index],
+                  child: Image.network(
+                    post.mediaUrls[index],
                     width: double.infinity,
                     height: double.infinity,
                     fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        color:
+                            isDark
+                                ? ConstantColors.darkGrey
+                                : ConstantColors.lightGrey,
+                        child: const Icon(Icons.broken_image, size: 50),
+                      );
+                    },
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return Container(
+                        color:
+                            isDark
+                                ? ConstantColors.darkGrey
+                                : ConstantColors.lightGrey,
+                        child: const Center(
+                          child: CircularProgressIndicator(
+                            color: ConstantColors.primary,
+                            strokeWidth: 2,
+                            strokeCap: StrokeCap.round,
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 );
               },
@@ -40,28 +74,28 @@ class PostImageCarousel extends StatelessWidget {
                 enableInfiniteScroll: false,
                 autoPlay: false,
                 onPageChanged: (index, reason) {
-                  controller.updateCarouselIndex(index);
+                  feedController.updateCarouselIndex(post.id, index);
                 },
               ),
             ),
 
-            if (controller.postImages.length > 1)
+            if (post.mediaUrls.length > 1)
               Positioned(
                 top: 12,
                 right: 12,
-                child: Obx(() => _buildPageIndicator(controller)),
+                child: Obx(() => _buildPageIndicator(feedController)),
               ),
 
-            if (controller.postImages.length > 1) ...[
+            if (post.mediaUrls.length > 1) ...[
               _buildNavigationButton(
-                controller: controller,
+                feedController: feedController,
                 isNext: false,
-                onTap: () => controller.previousImage(),
+                onTap: () => feedController.previousImage(post.id),
               ),
               _buildNavigationButton(
-                controller: controller,
+                feedController: feedController,
                 isNext: true,
-                onTap: () => controller.nextImage(),
+                onTap: () => feedController.nextImage(post.id),
               ),
             ],
           ],
@@ -70,7 +104,7 @@ class PostImageCarousel extends StatelessWidget {
     );
   }
 
-  Widget _buildPageIndicator(HomePostController controller) {
+  Widget _buildPageIndicator(HomeFeedController feedController) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
@@ -78,7 +112,7 @@ class PostImageCarousel extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
-        '${controller.currentCarouselIndex.value + 1}/${controller.postImages.length}',
+        '${feedController.getCurrentImageIndex(post.id) + 1}/${post.mediaUrls.length}',
         style: const TextStyle(
           color: Colors.white,
           fontSize: 12,
@@ -89,7 +123,7 @@ class PostImageCarousel extends StatelessWidget {
   }
 
   Widget _buildNavigationButton({
-    required HomePostController controller,
+    required HomeFeedController feedController,
     required bool isNext,
     required VoidCallback onTap,
   }) {

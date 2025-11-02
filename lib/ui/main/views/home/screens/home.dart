@@ -12,6 +12,8 @@ import 'package:zuvo/ui/main/views/home/screens/widgets/liked_by.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/post_caption.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/user_interactions.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/post_image_carsoul.dart';
+import 'package:zuvo/ui/main/views/home/controllers/home_feed_controller.dart';
+import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/utils/constants/colors.dart';
@@ -24,6 +26,7 @@ class HomeScreen extends StatelessWidget {
     final isDark = HelperFunctions.isDarkMode(context);
     final refreshController = Get.put(LiquidPullRefreshController());
     final drawerController = Get.put(CustomDrawerController());
+    final feedController = Get.put(HomeFeedController());
 
     return AdvancedDrawer(
       backdrop: Container(
@@ -47,7 +50,7 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
         appBar: const HomeAppBar(),
         body: CustomMaterialIndicator(
-          onRefresh: () async {},
+          onRefresh: feedController.onRefresh,
           backgroundColor: Colors.transparent,
           indicatorBuilder: (context, controller) {
             return Padding(
@@ -60,71 +63,134 @@ class HomeScreen extends StatelessWidget {
               ),
             );
           },
-          child: SingleChildScrollView(
-            controller: refreshController.scrollController,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 2,
-                  child: ListView.builder(
-                    itemCount: 10,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: ConstantSizes.spaceBtwItemsSmall,
+          child: Obx(() {
+            if (feedController.isLoading && feedController.feedPosts.isEmpty) {
+              return Center(
+                child: CircleDualDotsLoader(
+                  dotColor: ConstantColors.primary,
+                  size: 60,
+                  color: ConstantColors.primary,
+                  duration: 2000,
+                ),
+              );
+            }
+
+            if (feedController.isEmpty) {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      ConstantImages.splashScreenGif,
+                      width: 100,
+                      height: 100,
                     ),
-                    scrollDirection: Axis.vertical,
-                    itemBuilder: (context, index) {
-                      return Column(
+                    const SizedBox(height: 16),
+                    Text(
+                      'No posts to show',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontStyle: FontStyle.italic,
+                        color:
+                            isDark
+                                ? ConstantColors.darkGrey
+                                : ConstantColors.lightGrey,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Follow some users to see their posts here',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontStyle: FontStyle.italic,
+                        color:
+                            isDark
+                                ? ConstantColors.darkGrey
+                                : ConstantColors.lightGrey,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }
+
+            return ListView.builder(
+              controller: refreshController.scrollController,
+              padding: const EdgeInsets.symmetric(
+                vertical: ConstantSizes.spaceBtwItemsSmall,
+              ),
+              itemCount:
+                  feedController.feedPosts.length +
+                  (feedController.hasMorePosts ? 1 : 0),
+              itemBuilder: (context, index) {
+                if (index == feedController.feedPosts.length) {
+                  if (feedController.isLoadingMore) {
+                    return Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Center(
+                        child: CircleDualDotsLoader(
+                          dotColor: ConstantColors.primary,
+                          size: 40,
+                          color: ConstantColors.primary,
+                          duration: 2000,
+                        ),
+                      ),
+                    );
+                  } else {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      feedController.loadMorePosts();
+                    });
+                    return const SizedBox.shrink();
+                  }
+                }
+
+                final post = feedController.feedPosts[index];
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    PostHeaderWidget(post: post),
+                    const SizedBox(height: ConstantSizes.spaceBtwItemsSmall),
+                    if (post.hasMedia) ...[
+                      PostImageCarousel(post: post),
+                      const SizedBox(height: ConstantSizes.spaceBtwItemsSmall),
+                    ],
+                    Padding(
+                      padding: const EdgeInsets.only(left: 4, right: 4),
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const PostHeaderWidget(),
+                          UserInteractionsWidget(post: post),
                           const SizedBox(
-                            height: ConstantSizes.spaceBtwItemsSmall,
+                            height: ConstantSizes.spaceBtwItems / 2,
                           ),
-                          const PostImageCarousel(),
-                          const SizedBox(
-                            height: ConstantSizes.spaceBtwItemsSmall,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 4, right: 4),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const UserInteractionsWidget(),
-                                const SizedBox(
-                                  height: ConstantSizes.spaceBtwItems / 2,
-                                ),
-                                const LikedByWidget(),
-                                const PostCaptionWidget(),
-                                Text(
-                                  '21  hours  ago',
-                                  style: TextStyle(
-                                    fontSize: 7.5,
-                                    fontWeight: FontWeight.w500,
-                                    fontFamily: 'SFProDisplay',
-                                    letterSpacing: -0.4,
-                                    color:
-                                        isDark
-                                            ? ConstantColors.darkerGrey
-                                            : ConstantColors.primaryGrey,
-                                  ),
-                                ),
-                              ],
+                          if (post.likeCount != null && post.likeCount! > 0)
+                            LikedByWidget(post: post),
+                          PostCaptionWidget(post: post),
+                          Text(
+                            feedController.getTimeAgo(post.createdAt),
+                            style: TextStyle(
+                              fontSize: 7.5,
+                              fontWeight: FontWeight.w500,
+                              fontFamily: 'SFProDisplay',
+                              letterSpacing: -0.4,
+                              color:
+                                  isDark
+                                      ? ConstantColors.darkerGrey
+                                      : ConstantColors.primaryGrey,
                             ),
                           ),
-                          const SizedBox(
-                            height: ConstantSizes.spaceBtwItemsSmall * 2,
-                          ),
                         ],
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: ConstantSizes.spaceBtwItemsSmall * 2,
+                    ),
+                  ],
+                );
+              },
+            );
+          }),
         ),
       ),
     );

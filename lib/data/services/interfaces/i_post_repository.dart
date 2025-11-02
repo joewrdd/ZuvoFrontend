@@ -9,7 +9,7 @@ abstract class IPostRepository {
     String? location,
   });
 
-  Future<Map<String, dynamic>> getPosts({
+  Future<dynamic> getPosts({
     int skip = 0,
     int limit = 20,
     String? userId,
@@ -35,7 +35,7 @@ abstract class IPostRepository {
     String? parentCommentId,
   });
 
-  Future<Map<String, dynamic>> getPostComments(
+  Future<dynamic> getPostComments(
     String postId, {
     int skip = 0,
     int limit = 50,

@@ -96,10 +96,19 @@ class AuthController extends GetxController {
       if (tokens != null) {
         _authTokens.value = tokens;
         _isAuthenticated.value = true;
-        _getCurrentUser();
+        await _getCurrentUser();
+        LoggerHelper.info('Authentication status: User is authenticated');
+      } else {
+        _isAuthenticated.value = false;
+        _authTokens.value = null;
+        _currentUser.value = null;
+        LoggerHelper.info('Authentication status: No valid tokens found');
       }
     } catch (e) {
       LoggerHelper.error('Error checking auth status', e);
+      _isAuthenticated.value = false;
+      _authTokens.value = null;
+      _currentUser.value = null;
     }
   }
 

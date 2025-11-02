@@ -49,7 +49,7 @@ class UserRepository implements IUserRepository {
 
   // GET /users/recommended
   @override
-  Future<Map<String, dynamic>> getRecommendedUsers({
+  Future<dynamic> getRecommendedUsers({
     int skip = 0,
     int limit = 10,
   }) async {

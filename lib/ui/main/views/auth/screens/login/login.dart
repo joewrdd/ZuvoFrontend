@@ -21,7 +21,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
-    final authController = Get.put(AuthController());
+    final authController = Get.find<AuthController>();
     return Scaffold(
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
       appBar: AppBar(

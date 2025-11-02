@@ -40,7 +40,7 @@ class SplashWrapper extends StatelessWidget {
 
   Widget _getNextScreen() {
     return GetBuilder<AuthController>(
-      init: Get.put(AuthController()),
+      init: Get.find<AuthController>(),
       builder: (authController) {
         return FutureBuilder<void>(
           future: _waitForAuthCheck(authController),

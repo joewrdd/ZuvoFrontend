@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:path/path.dart' as path;
+import 'package:share_plus/share_plus.dart';
 
 class HelperFunctions {
   // ignore: body_might_complete_normally_nullable
@@ -168,5 +169,30 @@ class HelperFunctions {
 
   static String getFileExtension(String filePath) {
     return path.extension(filePath).toLowerCase();
+  }
+
+  static String getTimeAgo(DateTime dateTime) {
+    final now = DateTime.now();
+    final difference = now.difference(dateTime);
+
+    if (difference.inDays > 7) {
+      return getFormattedDate(dateTime, format: 'MMM dd');
+    } else if (difference.inDays > 0) {
+      return '${difference.inDays}d';
+    } else if (difference.inHours > 0) {
+      return '${difference.inHours}h';
+    } else if (difference.inMinutes > 0) {
+      return '${difference.inMinutes}m';
+    } else {
+      return 'now';
+    }
+  }
+
+  static Future<void> shareContent(String content) async {
+    try {
+      await Share.share(content);
+    } catch (e) {
+      showToast('Failed to share content');
+    }
   }
 }

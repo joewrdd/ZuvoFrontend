@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zuvo/common/shapes/circular_image.dart';
-import 'package:zuvo/ui/main/views/comments/controllers/comment_controller.dart';
-import 'package:zuvo/ui/main/views/comments/dummy/dummy_comments.dart';
+import 'package:zuvo/ui/main/views/comments/controllers/enhanced_comment_controller.dart';
+import 'package:zuvo/ui/main/views/post/models/comment_model.dart';
 import 'package:zuvo/ui/main/views/comments/widgets/reply_comments.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/rive_like_button.dart';
 import 'package:zuvo/utils/constants/colors.dart';
@@ -17,7 +17,7 @@ class SingleCommentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
-    final controller = CommentController.instance;
+    final controller = EnhancedCommentController.instance;
 
     return Column(
       children: [
@@ -32,10 +32,10 @@ class SingleCommentWidget extends StatelessWidget {
                   children: [
                     Padding(
                       padding: EdgeInsets.only(
-                        bottom: comment.replies.isNotEmpty ? 20 : 41,
+                        bottom: comment.hasReplies ? 20 : 41,
                       ),
                       child: CustomCircularImage(
-                        image: comment.userAvatar,
+                        image: comment.user?.profilePictureUrl ?? '',
                         width: 30,
                         height: 30,
                         backgroundColor: Colors.transparent,
@@ -53,7 +53,7 @@ class SingleCommentWidget extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 Text(
-                                  comment.username,
+                                  comment.user?.username ?? 'Unknown User',
                                   style: TextStyle(
                                     fontSize: 9.5,
                                     fontWeight: FontWeight.w600,
@@ -68,7 +68,7 @@ class SingleCommentWidget extends StatelessWidget {
                                 Padding(
                                   padding: const EdgeInsets.only(top: 2),
                                   child: Text(
-                                    comment.timeAgo,
+                                    HelperFunctions.getTimeAgo(comment.createdAt),
                                     style: TextStyle(
                                       fontSize: 8.5,
                                       fontWeight: FontWeight.w300,
@@ -87,7 +87,7 @@ class SingleCommentWidget extends StatelessWidget {
                             SizedBox(
                               width: MediaQuery.of(context).size.width * 0.8,
                               child: Text(
-                                comment.message,
+                                comment.content,
                                 style: TextStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w400,
@@ -116,7 +116,7 @@ class SingleCommentWidget extends StatelessWidget {
                                         : ConstantColors.darkGrey,
                               ),
                             ),
-                            if (comment.replies.isNotEmpty) ...[
+                            if (comment.hasReplies) ...[
                               const SizedBox(
                                 height: ConstantSizes.spaceBtwItems,
                               ),
@@ -138,7 +138,7 @@ class SingleCommentWidget extends StatelessWidget {
                                       () => Text(
                                         controller.areRepliesShown(comment.id)
                                             ? 'Hide replies'
-                                            : 'View ${comment.replies.length} more replies',
+                                            : 'View ${comment.replies?.length ?? 0} more replies',
                                         style: TextStyle(
                                           fontSize: 9.5,
                                           fontWeight: FontWeight.w600,
@@ -166,8 +166,8 @@ class SingleCommentWidget extends StatelessWidget {
                 children: [
                   RiveLikeButton(
                     size: 18,
-                    onLikeChanged: () {},
-                    initialLiked: comment.isLiked,
+                    onLikeChanged: () => controller.toggleCommentLike(comment.id),
+                    initialLiked: comment.isLikedByUser ?? false,
                     unlikedColor:
                         isDark
                             ? ConstantColors.darkGrey
@@ -175,7 +175,7 @@ class SingleCommentWidget extends StatelessWidget {
                   ),
                   const SizedBox(height: ConstantSizes.spaceBtwItems / 1.5),
                   Text(
-                    comment.likes.toString(),
+                    (comment.likeCount ?? 0).toString(),
                     style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w500,
@@ -194,10 +194,10 @@ class SingleCommentWidget extends StatelessWidget {
           ),
         ),
         Obx(() {
-          if (controller.areRepliesShown(comment.id)) {
+          if (controller.areRepliesShown(comment.id) && comment.hasReplies) {
             return Column(
               children:
-                  comment.replies
+                  comment.replies!
                       .map((reply) => ReplyCommentWidget(reply: reply))
                       .toList(),
             );

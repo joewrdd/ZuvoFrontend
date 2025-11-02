@@ -1,0 +1,652 @@
+import 'package:get/get.dart';
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:zuvo/data/services/interfaces/i_post_repository.dart';
+import 'package:zuvo/data/services/interfaces/i_like_repository.dart';
+import 'package:zuvo/data/services/interfaces/i_follow_repository.dart';
+import 'package:zuvo/data/services/interfaces/i_user_repository.dart';
+import 'package:zuvo/ui/main/views/post/models/post_model.dart';
+import 'package:zuvo/ui/main/views/auth/models/user_model.dart';
+import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
+import 'package:zuvo/utils/logging/logger.dart';
+import 'package:zuvo/utils/local_storage/storage.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
+
+class HomeFeedController extends GetxController {
+  static HomeFeedController get instance => Get.find();
+
+  final IPostRepository _postRepository = Get.find<IPostRepository>();
+  final ILikeRepository _likeRepository = Get.find<ILikeRepository>();
+  final IFollowRepository _followRepository = Get.find<IFollowRepository>();
+  final IUserRepository _userRepository = Get.find<IUserRepository>();
+
+  AuthController get _authController => Get.find<AuthController>();
+  final _localStorage = LocalStorage.instance();
+
+  //----- Core State Management -----
+  final RxList<PostModel> _feedPosts = <PostModel>[].obs;
+  final RxList<UserModel> _suggestedUsers = <UserModel>[].obs;
+  final RxMap<String, CarouselSliderController> _carouselControllers =
+      <String, CarouselSliderController>{}.obs;
+  final RxMap<String, int> _currentImageIndexes = <String, int>{}.obs;
+
+  //----- Loading States -----
+  final RxBool _isLoading = false.obs;
+  final RxBool _isRefreshing = false.obs;
+  final RxBool _isLoadingMore = false.obs;
+  final RxBool _isLikingPost = false.obs;
+  final RxBool _isBookmarkingPost = false.obs;
+  final RxBool _isFollowingUser = false.obs;
+
+  //----- Pagination -----
+  final RxInt _currentPage = 0.obs;
+  final RxBool _hasMorePosts = true.obs;
+  final int _postsPerPage = 10;
+
+  //----- Error States -----
+  final RxnString _errorMessage = RxnString();
+  final RxBool _hasError = false.obs;
+
+  //----- UI State -----
+  final RxSet<String> _likedPosts = <String>{}.obs;
+  final RxSet<String> _bookmarkedPosts = <String>{}.obs;
+  final RxSet<String> _followedUsers = <String>{}.obs;
+  final RxMap<String, int> _postLikeCounts = <String, int>{}.obs;
+  final RxMap<String, int> _postCommentCounts = <String, int>{}.obs;
+
+  //----- Getters -----
+  bool get isLoading => _isLoading.value;
+  bool get isRefreshing => _isRefreshing.value;
+  bool get isLoadingMore => _isLoadingMore.value;
+  bool get isLikingPost => _isLikingPost.value;
+  bool get isBookmarkingPost => _isBookmarkingPost.value;
+  bool get isFollowingUser => _isFollowingUser.value;
+
+  List<PostModel> get feedPosts => _feedPosts.toList();
+  List<UserModel> get suggestedUsers => _suggestedUsers.toList();
+
+  bool get hasMorePosts => _hasMorePosts.value;
+  bool get hasError => _hasError.value;
+  String? get errorMessage => _errorMessage.value;
+
+  bool get hasData => _feedPosts.isNotEmpty;
+  bool get isEmpty => _feedPosts.isEmpty && !isLoading;
+
+  UserModel? get currentUser => _authController.currentUser;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _initializeController();
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    loadInitialFeed();
+  }
+
+  void _initializeController() {
+    _clearErrors();
+    _initializeCarouselControllers();
+    _loadCachedData();
+    LoggerHelper.info('HomeFeedController initialized');
+  }
+
+  void _initializeCarouselControllers() {
+    for (var post in _feedPosts) {
+      if (!_carouselControllers.containsKey(post.id)) {
+        _carouselControllers[post.id] = CarouselSliderController();
+        _currentImageIndexes[post.id] = 0;
+      }
+    }
+  }
+
+  //----- Feed Loading -----
+  Future<void> loadInitialFeed() async {
+    try {
+      _setLoading(true);
+      _clearErrors();
+      _currentPage.value = 0;
+
+      await Future.wait([
+        _loadFeedPosts(),
+        _loadSuggestedUsers(),
+        _loadUserPreferences(),
+      ]);
+
+      _setLoading(false);
+      LoggerHelper.info('Initial feed loaded successfully');
+    } catch (e) {
+      _setLoading(false);
+      _handleError('Failed to load feed', e);
+    }
+  }
+
+  Future<void> _loadFeedPosts() async {
+    try {
+      final response = await _postRepository.getPosts(
+        skip: _currentPage.value * _postsPerPage,
+        limit: _postsPerPage,
+      );
+
+      List<PostModel> allPosts = [];
+
+      if (response is List) {
+        allPosts =
+            (response)
+                .map((json) => PostModel.fromJson(json as Map<String, dynamic>))
+                .toList();
+      } else if (response['posts'] != null) {
+        allPosts =
+            (response['posts'] as List)
+                .map((json) => PostModel.fromJson(json as Map<String, dynamic>))
+                .toList();
+      }
+
+      // Filter out current user's own posts
+      final currentUserId = _authController.currentUser?.id;
+      final posts =
+          allPosts.where((post) => post.userId != currentUserId).toList();
+
+      LoggerHelper.info(
+        'Feed filtering: Total posts: ${allPosts.length}, Current user ID: $currentUserId, Filtered posts: ${posts.length}',
+      );
+
+      if (posts.isNotEmpty) {
+        if (_currentPage.value == 0) {
+          _feedPosts.assignAll(posts);
+        } else {
+          _feedPosts.addAll(posts);
+        }
+
+        _hasMorePosts.value = posts.length >= _postsPerPage;
+        _initializeCarouselControllers();
+        _cacheFeedPosts();
+
+        LoggerHelper.info('Loaded ${posts.length} feed posts');
+      }
+    } catch (e) {
+      LoggerHelper.error('Error loading feed posts', e);
+      rethrow;
+    }
+  }
+
+  Future<void> _loadSuggestedUsers() async {
+    try {
+      final response = await _userRepository.getRecommendedUsers(limit: 5);
+
+      List<UserModel> users = [];
+
+      if (response is List) {
+        users =
+            (response)
+                .map((json) => UserModel.fromJson(json as Map<String, dynamic>))
+                .toList();
+      } else if (response is Map<String, dynamic> &&
+          response['users'] != null) {
+        users =
+            (response['users'] as List)
+                .map((json) => UserModel.fromJson(json as Map<String, dynamic>))
+                .toList();
+      }
+
+      if (users.isNotEmpty) {
+        // Filter out current user from suggested users
+        final currentUserId = _authController.currentUser?.id;
+        final filteredUsers =
+            users.where((user) => user.id != currentUserId).toList();
+
+        _suggestedUsers.assignAll(filteredUsers);
+        LoggerHelper.info(
+          'Loaded ${filteredUsers.length} suggested users (filtered from ${users.length})',
+        );
+      }
+    } catch (e) {
+      LoggerHelper.error('Error loading suggested users', e);
+    }
+  }
+
+  Future<void> _loadUserPreferences() async {
+    try {
+      if (currentUser != null) {
+        // Load user's liked posts, bookmarks, and followed users
+        // This would typically come from the backend, but for now we'll use cached data
+        final cachedLikes =
+            _localStorage.readData<List<String>>('liked_posts') ?? [];
+        final cachedBookmarks =
+            _localStorage.readData<List<String>>('bookmarked_posts') ?? [];
+        final cachedFollows =
+            _localStorage.readData<List<String>>('followed_users') ?? [];
+
+        _likedPosts.addAll(cachedLikes);
+        _bookmarkedPosts.addAll(cachedBookmarks);
+        _followedUsers.addAll(cachedFollows);
+
+        LoggerHelper.info('User preferences loaded from cache');
+      }
+    } catch (e) {
+      LoggerHelper.error('Error loading user preferences', e);
+    }
+  }
+
+  //----- Pull to Refresh -----
+  Future<void> onRefresh() async {
+    try {
+      _setRefreshing(true);
+      _currentPage.value = 0;
+      await _loadFeedPosts();
+      await _loadSuggestedUsers();
+      _setRefreshing(false);
+    } catch (e) {
+      _setRefreshing(false);
+      _handleError('Failed to refresh feed', e);
+    }
+  }
+
+  //----- Load More Posts -----
+  Future<void> loadMorePosts() async {
+    if (_isLoadingMore.value || !_hasMorePosts.value) return;
+
+    try {
+      _setLoadingMore(true);
+      _currentPage.value++;
+      await _loadFeedPosts();
+      _setLoadingMore(false);
+    } catch (e) {
+      _setLoadingMore(false);
+      _currentPage.value--;
+      _handleError('Failed to load more posts', e);
+    }
+  }
+
+  //----- Post Interactions -----
+  Future<void> togglePostLike(String postId) async {
+    if (_isLikingPost.value) return;
+
+    try {
+      _setLikingPost(true);
+      _clearErrors();
+
+      final isCurrentlyLiked = _likedPosts.contains(postId);
+      final currentCount = _postLikeCounts[postId] ?? 0;
+
+      if (isCurrentlyLiked) {
+        _likedPosts.remove(postId);
+        _postLikeCounts[postId] =
+            (currentCount - 1).clamp(0, double.infinity).toInt();
+      } else {
+        _likedPosts.add(postId);
+        _postLikeCounts[postId] = currentCount + 1;
+      }
+
+      _updatePostInList(postId, isLiked: !isCurrentlyLiked);
+
+      //----- Call API -----
+      final response = await _likeRepository.togglePostLike(postId);
+
+      if (response['like_count'] != null) {
+        _postLikeCounts[postId] = response['like_count'];
+      }
+      if (response['is_liked'] != null) {
+        if (response['is_liked']) {
+          _likedPosts.add(postId);
+        } else {
+          _likedPosts.remove(postId);
+        }
+      }
+
+      _updatePostInList(postId, isLiked: response['is_liked']);
+      _cacheUserPreferences();
+
+      _setLikingPost(false);
+      LoggerHelper.info('Post like toggled: $postId');
+    } catch (e) {
+      _setLikingPost(false);
+
+      final isCurrentlyLiked = _likedPosts.contains(postId);
+      final currentCount = _postLikeCounts[postId] ?? 0;
+
+      if (isCurrentlyLiked) {
+        _likedPosts.remove(postId);
+        _postLikeCounts[postId] =
+            (currentCount - 1).clamp(0, double.infinity).toInt();
+      } else {
+        _likedPosts.add(postId);
+        _postLikeCounts[postId] = currentCount + 1;
+      }
+
+      _updatePostInList(postId, isLiked: !isCurrentlyLiked);
+      _handleError('Failed to like post', e);
+    }
+  }
+
+  Future<void> togglePostBookmark(String postId) async {
+    if (_isBookmarkingPost.value) return;
+
+    try {
+      _setBookmarkingPost(true);
+      _clearErrors();
+
+      final isCurrentlyBookmarked = _bookmarkedPosts.contains(postId);
+
+      // Optimistic update
+      if (isCurrentlyBookmarked) {
+        _bookmarkedPosts.remove(postId);
+      } else {
+        _bookmarkedPosts.add(postId);
+      }
+
+      //TODO: call an API here
+      // await _bookmarkRepository.toggleBookmark(postId);
+
+      _cacheUserPreferences();
+      _setBookmarkingPost(false);
+
+      final message =
+          isCurrentlyBookmarked
+              ? 'Removed from bookmarks'
+              : 'Added to bookmarks';
+      Get.snackbar(
+        'Bookmark',
+        message,
+        snackPosition: SnackPosition.BOTTOM,
+        duration: const Duration(seconds: 2),
+      );
+
+      LoggerHelper.info('Post bookmark toggled: $postId');
+    } catch (e) {
+      _setBookmarkingPost(false);
+
+      if (_bookmarkedPosts.contains(postId)) {
+        _bookmarkedPosts.remove(postId);
+      } else {
+        _bookmarkedPosts.add(postId);
+      }
+
+      _handleError('Failed to bookmark post', e);
+    }
+  }
+
+  Future<void> sharePost(String postId) async {
+    try {
+      _clearErrors();
+      final response = await _postRepository.getShareLink(postId);
+
+      if (response['share_link'] != null) {
+        await HelperFunctions.shareContent(response['share_link']);
+
+        Get.snackbar(
+          'Share',
+          'Post shared successfully',
+          snackPosition: SnackPosition.BOTTOM,
+          duration: const Duration(seconds: 2),
+        );
+
+        LoggerHelper.info('Post shared: $postId');
+      }
+    } catch (e) {
+      _handleError('Failed to share post', e);
+    }
+  }
+
+  //----- User Interactions -----
+  Future<void> toggleFollowUser(String userId) async {
+    if (_isFollowingUser.value) return;
+
+    try {
+      _setFollowingUser(true);
+      _clearErrors();
+
+      final isCurrentlyFollowing = _followedUsers.contains(userId);
+
+      if (isCurrentlyFollowing) {
+        _followedUsers.remove(userId);
+        await _followRepository.unfollowUser(userId);
+      } else {
+        _followedUsers.add(userId);
+        await _followRepository.followUser(userId);
+      }
+
+      _cacheUserPreferences();
+      _setFollowingUser(false);
+
+      final message =
+          isCurrentlyFollowing ? 'Unfollowed user' : 'Following user';
+      Get.snackbar(
+        'Follow',
+        message,
+        snackPosition: SnackPosition.BOTTOM,
+        duration: const Duration(seconds: 2),
+      );
+
+      LoggerHelper.info('User follow toggled: $userId');
+    } catch (e) {
+      _setFollowingUser(false);
+
+      if (_followedUsers.contains(userId)) {
+        _followedUsers.remove(userId);
+      } else {
+        _followedUsers.add(userId);
+      }
+
+      _handleError('Failed to follow user', e);
+    }
+  }
+
+  //----- Carousel Management -----
+  void updateCarouselIndex(String postId, int index) {
+    _currentImageIndexes[postId] = index;
+  }
+
+  void nextImage(String postId) {
+    final controller = _carouselControllers[postId];
+    final currentIndex = _currentImageIndexes[postId] ?? 0;
+    final post = _feedPosts.firstWhereOrNull((p) => p.id == postId);
+
+    if (controller != null &&
+        post != null &&
+        currentIndex < post.mediaUrls.length - 1) {
+      controller.animateToPage(currentIndex + 1);
+    }
+  }
+
+  void previousImage(String postId) {
+    final controller = _carouselControllers[postId];
+    final currentIndex = _currentImageIndexes[postId] ?? 0;
+
+    if (controller != null && currentIndex > 0) {
+      controller.animateToPage(currentIndex - 1);
+    }
+  }
+
+  CarouselSliderController? getCarouselController(String postId) {
+    return _carouselControllers[postId];
+  }
+
+  int getCurrentImageIndex(String postId) {
+    return _currentImageIndexes[postId] ?? 0;
+  }
+
+  //----- Helper Methods -----
+  bool isPostLiked(String postId) {
+    return _likedPosts.contains(postId);
+  }
+
+  bool isPostBookmarked(String postId) {
+    return _bookmarkedPosts.contains(postId);
+  }
+
+  bool isUserFollowed(String userId) {
+    return _followedUsers.contains(userId);
+  }
+
+  int getPostLikeCount(String postId) {
+    return _postLikeCounts[postId] ?? 0;
+  }
+
+  int getPostCommentCount(String postId) {
+    return _postCommentCounts[postId] ?? 0;
+  }
+
+  String getTimeAgo(DateTime createdAt) {
+    return HelperFunctions.getTimeAgo(createdAt);
+  }
+
+  void _updatePostInList(
+    String postId, {
+    bool? isLiked,
+    int? likeCount,
+    int? commentCount,
+  }) {
+    final index = _feedPosts.indexWhere((post) => post.id == postId);
+    if (index != -1) {
+      final updatedPost = _feedPosts[index].copyWith(
+        isLikedByUser: isLiked,
+        likeCount: likeCount,
+        commentCount: commentCount,
+      );
+      _feedPosts[index] = updatedPost;
+    }
+  }
+
+  //----- Caching -----
+  void _cacheFeedPosts() {
+    try {
+      final postsJson = _feedPosts.map((post) => post.toJson()).toList();
+      _localStorage.saveData('cached_feed_posts', postsJson);
+    } catch (e) {
+      LoggerHelper.error('Error caching feed posts', e);
+    }
+  }
+
+  void _cacheUserPreferences() {
+    try {
+      _localStorage.saveData('liked_posts', _likedPosts.toList());
+      _localStorage.saveData('bookmarked_posts', _bookmarkedPosts.toList());
+      _localStorage.saveData('followed_users', _followedUsers.toList());
+    } catch (e) {
+      LoggerHelper.error('Error caching user preferences', e);
+    }
+  }
+
+  void _loadCachedData() {
+    try {
+      final cachedPosts = _localStorage.readData<List<dynamic>>(
+        'cached_feed_posts',
+      );
+      if (cachedPosts != null && _feedPosts.isEmpty) {
+        final posts = <PostModel>[];
+        for (final item in cachedPosts) {
+          if (item != null && item is Map<String, dynamic>) {
+            try {
+              if (item.containsKey('id') &&
+                  item.containsKey('content') &&
+                  item.containsKey('user_id') &&
+                  item['id'] != null &&
+                  item['content'] != null &&
+                  item['user_id'] != null) {
+                posts.add(PostModel.fromJson(item));
+              } else {
+                LoggerHelper.error(
+                  'Cached post missing required fields',
+                  'Post data: $item',
+                );
+              }
+            } catch (e) {
+              LoggerHelper.error('Error parsing cached post', e);
+            }
+          }
+        }
+        if (posts.isNotEmpty) {
+          final currentUserId = _authController.currentUser?.id;
+          final filteredPosts =
+              posts.where((post) => post.userId != currentUserId).toList();
+
+          _feedPosts.assignAll(filteredPosts);
+          _initializeCarouselControllers();
+          LoggerHelper.info(
+            'Loaded ${filteredPosts.length} cached posts (filtered from ${posts.length})',
+          );
+        }
+      }
+    } catch (e) {
+      LoggerHelper.error('Error loading cached data', e);
+      try {
+        _localStorage.removeData('cached_feed_posts');
+        LoggerHelper.info('Cleared corrupted cache data');
+      } catch (clearError) {
+        LoggerHelper.error('Error clearing cache', clearError);
+      }
+    }
+  }
+
+  //----- Error Handling -----
+  void _clearErrors() {
+    _hasError.value = false;
+    _errorMessage.value = null;
+  }
+
+  void _setError(String message) {
+    _hasError.value = true;
+    _errorMessage.value = message;
+  }
+
+  void _handleError(String message, dynamic error) {
+    _setError(message);
+    LoggerHelper.error('$message: $error');
+
+    Get.snackbar(
+      'Error',
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Get.theme.colorScheme.error.withValues(alpha: 0.1),
+      colorText: Get.theme.colorScheme.error,
+    );
+  }
+
+  //----- Loading State Setters -----
+  void _setLoading(bool loading) {
+    _isLoading.value = loading;
+  }
+
+  void _setRefreshing(bool refreshing) {
+    _isRefreshing.value = refreshing;
+  }
+
+  void _setLoadingMore(bool loadingMore) {
+    _isLoadingMore.value = loadingMore;
+  }
+
+  void _setLikingPost(bool liking) {
+    _isLikingPost.value = liking;
+  }
+
+  void _setBookmarkingPost(bool bookmarking) {
+    _isBookmarkingPost.value = bookmarking;
+  }
+
+  void _setFollowingUser(bool following) {
+    _isFollowingUser.value = following;
+  }
+
+  //----- Navigation -----
+  void navigateToComments(String postId) {
+    // This will be handled by the UI, but I can prepare data
+    LoggerHelper.info('Navigating to comments for post: $postId');
+  }
+
+  void navigateToProfile(String userId) {
+    // Handle navigation to user profile
+    LoggerHelper.info('Navigating to profile: $userId');
+  }
+
+  //----- Cleanup -----
+  @override
+  void onClose() {
+    for (var controller in _carouselControllers.values) {
+      controller.stopAutoPlay();
+    }
+    LoggerHelper.info('HomeFeedController disposed');
+    super.onClose();
+  }
+}

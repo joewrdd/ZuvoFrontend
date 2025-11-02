@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zuvo/common/shapes/circular_image.dart';
-import 'package:zuvo/ui/main/views/comments/dummy/dummy_comments.dart';
+import 'package:zuvo/ui/main/views/comments/controllers/enhanced_comment_controller.dart';
+import 'package:zuvo/ui/main/views/post/models/comment_model.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/rive_like_button.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
@@ -9,11 +10,12 @@ import 'package:zuvo/utils/helpers/helper.dart';
 class ReplyCommentWidget extends StatelessWidget {
   const ReplyCommentWidget({super.key, required this.reply});
 
-  final ReplyModel reply;
+  final CommentModel reply;
 
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
+    final controller = EnhancedCommentController.instance;
     return Padding(
       padding: const EdgeInsets.only(left: 40, right: 10, top: 8, bottom: 8),
       child: Row(
@@ -26,7 +28,7 @@ class ReplyCommentWidget extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 25),
                   child: CustomCircularImage(
-                    image: reply.userAvatar,
+                    image: reply.user?.profilePictureUrl ?? '',
                     width: 26,
                     height: 26,
                     backgroundColor: Colors.transparent,
@@ -44,7 +46,7 @@ class ReplyCommentWidget extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Text(
-                              reply.username,
+                              reply.user?.username ?? 'Unknown User',
                               style: TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w600,
@@ -59,7 +61,7 @@ class ReplyCommentWidget extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.only(top: 2),
                               child: Text(
-                                reply.timeAgo,
+                                HelperFunctions.getTimeAgo(reply.createdAt),
                                 style: TextStyle(
                                   fontSize: 8,
                                   fontWeight: FontWeight.w300,
@@ -82,28 +84,8 @@ class ReplyCommentWidget extends StatelessWidget {
                             overflow: TextOverflow.visible,
                             text: TextSpan(
                               children: [
-                                if (reply.replyingTo != null) ...[
-                                  TextSpan(
-                                    text: '@${reply.replyingTo} ',
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w600,
-                                      color: ConstantColors.primary,
-                                      fontFamily: 'SFProDisplay',
-                                      height: 1,
-                                      letterSpacing: -0.3,
-                                    ),
-                                  ),
-                                ],
                                 TextSpan(
-                                  text:
-                                      reply.message.startsWith(
-                                            '@${reply.replyingTo}',
-                                          )
-                                          ? reply.message.substring(
-                                            '@${reply.replyingTo} '.length,
-                                          )
-                                          : reply.message,
+                                  text: reply.content,
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w400,
@@ -121,16 +103,23 @@ class ReplyCommentWidget extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 6),
-                        Text(
-                          'Reply',
-                          style: TextStyle(
-                            fontSize: 9,
-                            fontWeight: FontWeight.w600,
-                            fontFamily: 'SFProDisplay',
-                            color:
-                                isDark
-                                    ? ConstantColors.darkGrey
-                                    : ConstantColors.darkGrey,
+                        GestureDetector(
+                          onTap:
+                              () => controller.startReply(
+                                reply.parentCommentId ?? reply.id,
+                                reply.user?.username ?? 'User',
+                              ),
+                          child: Text(
+                            'Reply',
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: 'SFProDisplay',
+                              color:
+                                  isDark
+                                      ? ConstantColors.darkGrey
+                                      : ConstantColors.darkGrey,
+                            ),
                           ),
                         ),
                       ],
@@ -144,14 +133,14 @@ class ReplyCommentWidget extends StatelessWidget {
             children: [
               RiveLikeButton(
                 size: 16,
-                onLikeChanged: () {},
-                initialLiked: reply.isLiked,
+                onLikeChanged: () => controller.toggleCommentLike(reply.id),
+                initialLiked: reply.isLikedByUser ?? false,
                 unlikedColor:
                     isDark ? ConstantColors.darkGrey : ConstantColors.lightGrey,
               ),
               const SizedBox(height: ConstantSizes.spaceBtwItems / 2),
               Text(
-                reply.likes.toString(),
+                (reply.likeCount ?? 0).toString(),
                 style: TextStyle(
                   fontSize: 9.5,
                   fontWeight: FontWeight.w500,
