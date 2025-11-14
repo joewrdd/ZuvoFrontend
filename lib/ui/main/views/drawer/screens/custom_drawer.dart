@@ -127,7 +127,9 @@ class CustomDrawer extends StatelessWidget {
                               : ConstantColors.darkBlack,
                     ),
                   ),
-                  onTap: () {},
+                  onTap: () {
+                    Get.toNamed(CustomRoutes.profile);
+                  },
                 ),
                 ListTile(
                   contentPadding: const EdgeInsets.symmetric(
