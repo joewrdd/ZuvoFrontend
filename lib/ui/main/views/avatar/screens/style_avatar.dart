@@ -6,6 +6,7 @@ import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/ui/main/views/avatar/controllers/avatar_core_controller.dart';
 import 'package:zuvo/ui/main/views/avatar/core/shop_avatar.dart';
 import 'package:zuvo/ui/main/views/avatar/core/edit_avatar.dart';
+import 'package:zuvo/ui/main/views/avatar/controllers/avatar_edit_controller.dart';
 
 class StyleAvatarScreen extends StatelessWidget {
   const StyleAvatarScreen({super.key});
@@ -153,33 +154,66 @@ class StyleAvatarScreen extends StatelessWidget {
           ),
           actions: [
             GetX<AvatarCoreController>(
-              builder:
-                  (controller) =>
-                      !controller.isShopMode
-                          ? Padding(
+              builder: (coreController) =>
+                  !coreController.isShopMode
+                      ? GetX<AvatarEditController>(
+                          builder: (editController) => Padding(
                             padding: const EdgeInsets.only(right: 12),
-                            child: Container(
-                              width: 50,
-                              height: 36,
-                              decoration: BoxDecoration(
-                                color: ConstantColors.primary,
-                                borderRadius: BorderRadius.circular(25),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Save',
-                                  style: TextStyle(
-                                    fontSize: 12.9,
-                                    fontWeight: FontWeight.bold,
-                                    fontFamily: 'SFProDisplay',
-                                    color: ConstantColors.white,
-                                    height: 0.8,
-                                  ),
+                            child: GestureDetector(
+                              onTap: editController.hasChanges && !editController.isSaving
+                                  ? () => _handleSave(editController)
+                                  : null,
+                              child: Container(
+                                width: editController.isSaving ? 80 : 50,
+                                height: 36,
+                                decoration: BoxDecoration(
+                                  color: editController.hasChanges
+                                      ? ConstantColors.primary
+                                      : ConstantColors.primary.withValues(alpha: 0.5),
+                                  borderRadius: BorderRadius.circular(25),
+                                ),
+                                child: Center(
+                                  child: editController.isSaving
+                                      ? Row(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: const [
+                                            SizedBox(
+                                              width: 12,
+                                              height: 12,
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 2,
+                                                valueColor: AlwaysStoppedAnimation<Color>(
+                                                  ConstantColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                            SizedBox(width: 6),
+                                            Text(
+                                              'Saving',
+                                              style: TextStyle(
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.bold,
+                                                color: ConstantColors.white,
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      : Text(
+                                          'Save',
+                                          style: TextStyle(
+                                            fontSize: 12.9,
+                                            fontWeight: FontWeight.bold,
+                                            fontFamily: 'SFProDisplay',
+                                            color: ConstantColors.white,
+                                            height: 0.8,
+                                          ),
+                                        ),
                                 ),
                               ),
                             ),
-                          )
-                          : const SizedBox.shrink(),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
             ),
           ],
         ),
@@ -193,5 +227,11 @@ class StyleAvatarScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void _handleSave(AvatarEditController editController) async {
+    final success = await editController.saveAvatarChanges();
+    if (success) {
+    }
   }
 }

@@ -69,11 +69,16 @@ class ChatScreen extends StatelessWidget {
                             scale: 1.15,
                             child: Transform.flip(
                               flipX: true,
-                              child: Image.asset(
-                                ConstantImages.zuvDesignMain21,
+                              child: HelperFunctions.buildCurrentAvatarImage(
                                 width: 65,
                                 height: 65,
                                 fit: BoxFit.cover,
+                                errorWidget: Image.asset(
+                                  ConstantImages.zuvDesignMain21,
+                                  width: 65,
+                                  height: 65,
+                                  fit: BoxFit.cover,
+                                ),
                               ),
                             ),
                           ),

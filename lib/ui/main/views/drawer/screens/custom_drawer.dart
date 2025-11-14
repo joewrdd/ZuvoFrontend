@@ -6,7 +6,6 @@ import 'package:zuvo/routes/routes.dart';
 import 'package:zuvo/ui/main/views/drawer/widgets/style_avatar_button.dart';
 import 'package:zuvo/ui/main/views/drawer/widgets/posts_age_count.dart';
 import 'package:zuvo/utils/constants/colors.dart';
-import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
@@ -32,10 +31,9 @@ class CustomDrawer extends StatelessWidget {
             Center(
               child: Column(
                 children: [
-                  Image.asset(
-                    ConstantImages.zuvDesignMain20,
-                    height: 200,
+                  HelperFunctions.buildCurrentAvatarImage(
                     width: 200,
+                    height: 200,
                   ),
                   const SizedBox(height: 2),
                   Text(

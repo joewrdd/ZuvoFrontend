@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
 import '../models/conversation_message_model.dart';
 
 class MessageBubble extends StatelessWidget {
@@ -42,11 +43,16 @@ class MessageBubble extends StatelessWidget {
                   scale: 1.05,
                   child: Transform.flip(
                     flipX: true,
-                    child: Image.asset(
-                      ConstantImages.zuvDesignMain21,
+                    child: HelperFunctions.buildCurrentAvatarImage(
                       width: 40,
                       height: 40,
                       fit: BoxFit.cover,
+                      errorWidget: Image.asset(
+                        ConstantImages.zuvDesignMain21,
+                        width: 40,
+                        height: 40,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),

@@ -42,16 +42,18 @@ class GeneralBindings extends Bindings {
 
     Get.lazyPut<TokenManager>(() => TokenManager(Get.find<IStorageService>()));
 
-    Get.lazyPut<IApiClient>(
-      () => ApiClient(
+    Get.put<IApiClient>(
+      ApiClient(
         httpService: Get.find<HttpService>(),
         tokenManager: Get.find<TokenManager>(),
       ),
+      permanent: true,
     );
 
     // Repository Interfaces
-    Get.lazyPut<IAvatarRepository>(
-      () => AvatarRepository(Get.find<IApiClient>()),
+    Get.put<IAvatarRepository>(
+      AvatarRepository(Get.find<IApiClient>()),
+      permanent: true,
     );
 
     Get.lazyPut<IAuthRepository>(() => AuthRepository(Get.find<IApiClient>()));
@@ -76,8 +78,9 @@ class GeneralBindings extends Bindings {
       () => WebSocketRepository(Get.find<IApiClient>()),
     );
 
-    Get.lazyPut<IPaymentService>(
-      () => PaymentService(Get.find<IAvatarRepository>()),
+    Get.put<IPaymentService>(
+      PaymentService(Get.find<IAvatarRepository>()),
+      permanent: true,
     );
 
     // Controllers

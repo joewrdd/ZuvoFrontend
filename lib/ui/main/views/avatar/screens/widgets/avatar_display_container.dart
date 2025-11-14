@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
 import 'package:zuvo/ui/main/views/avatar/models/avatar_model.dart';
+import 'package:zuvo/ui/main/views/avatar/screens/avatar_buy_details_screen.dart';
 
 class AvatarDisplayContainerWidget extends StatelessWidget {
   const AvatarDisplayContainerWidget({
@@ -165,30 +167,39 @@ class AvatarDisplayContainerWidget extends StatelessWidget {
                   ),
                   SizedBox(height: ConstantSizes.sm / 1.3),
                   IntrinsicWidth(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 0,
-                      ),
-                      height: 24,
-                      decoration: BoxDecoration(
-                        color: const Color.fromARGB(
-                          255,
-                          235,
-                          248,
-                          255,
-                        ).withValues(alpha: 0.9),
-                        borderRadius: BorderRadius.circular(25),
-                      ),
-                      child: Center(
-                        child: Text(
-                          '\$ ${avatar.price}',
-                          maxLines: 1,
-                          overflow: TextOverflow.visible,
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.bold,
-                            color: ConstantColors.primary,
+                    child: GestureDetector(
+                      onTap: () {
+                        Get.to(() => AvatarBuyDetailsScreen(avatar: avatar));
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 0,
+                        ),
+                        height: 24,
+                        decoration: BoxDecoration(
+                          color: const Color.fromARGB(
+                            255,
+                            235,
+                            248,
+                            255,
+                          ).withValues(alpha: 0.9),
+                          borderRadius: BorderRadius.circular(25),
+                          border: Border.all(
+                            color: ConstantColors.primary.withValues(alpha: 0.3),
+                            width: 1,
+                          ),
+                        ),
+                        child: Center(
+                          child: Text(
+                            '\$ ${avatar.price}',
+                            maxLines: 1,
+                            overflow: TextOverflow.visible,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.bold,
+                              color: ConstantColors.primary,
+                            ),
                           ),
                         ),
                       ),

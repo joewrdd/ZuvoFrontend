@@ -1,11 +1,14 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:intl/intl.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:path/path.dart' as path;
 import 'package:share_plus/share_plus.dart';
+import 'package:zuvo/ui/main/views/avatar/controllers/avatar_edit_controller.dart';
+import 'package:zuvo/utils/constants/images.dart';
 
 class HelperFunctions {
   // ignore: body_might_complete_normally_nullable
@@ -111,7 +114,11 @@ class HelperFunctions {
     );
   }
 
-  static String generateFileName(AssetType assetType, int index, String extension) {
+  static String generateFileName(
+    AssetType assetType,
+    int index,
+    String extension,
+  ) {
     final type = assetType == AssetType.video ? 'video' : 'image';
     final timestamp = DateTime.now().millisecondsSinceEpoch;
     return '${type}_${index}_$timestamp$extension';
@@ -146,7 +153,9 @@ class HelperFunctions {
     }
   }
 
-  static bool validateFileSize(File file, AssetType assetType, {
+  static bool validateFileSize(
+    File file,
+    AssetType assetType, {
     int maxImageSize = 100 * 1024 * 1024, // 100MB for images
     int maxVideoSize = 4 * 1024 * 1024 * 1024, // 4GB for videos
   }) {
@@ -194,5 +203,76 @@ class HelperFunctions {
     } catch (e) {
       showToast('Failed to share content');
     }
+  }
+
+  //----- Avatar Helper Methods -----
+
+  static const String _currentAvatarKey = 'current_avatar_path';
+
+  /// Converts a database image URL to an asset path
+  /// Example: "/static/designs/16.png" -> "assets/static/designs/16.png"
+  static String getAssetPathFromUrl(String imageUrl) {
+    return 'assets/${imageUrl.replaceFirst(RegExp(r'^/+'), '')}';
+  }
+
+  /// Saves the currently wearing avatar path to local storage
+  static void saveCurrentAvatarPath(String imageUrl) {
+    try {
+      final assetPath = getAssetPathFromUrl(imageUrl);
+      GetStorage().write(_currentAvatarKey, assetPath);
+    } catch (e) {
+      // Storage error, ignore
+    }
+  }
+
+  /// Gets the currently wearing avatar image path, with fallback to default
+  static String getCurrentAvatarPath() {
+    try {
+      // First check local storage for persisted avatar
+      final storage = GetStorage();
+      final storedPath = storage.read(_currentAvatarKey);
+      if (storedPath != null && storedPath is String) {
+        return storedPath;
+      }
+
+      // If no stored path, try to get from controller
+      if (Get.isRegistered<AvatarEditController>()) {
+        final controller = Get.find<AvatarEditController>();
+        final currentAvatar = controller.currentlyWearing;
+        if (currentAvatar != null) {
+          final avatarPath = getAssetPathFromUrl(currentAvatar.avatar.imageUrl);
+          // Save it for next time
+          saveCurrentAvatarPath(currentAvatar.avatar.imageUrl);
+          return avatarPath;
+        }
+      }
+    } catch (e) {
+      // Controller not available or error occurred, use fallback
+    }
+    return ConstantImages.zuvDesignMain20; // Fallback to default
+  }
+
+  /// Widget builder for current avatar with fallback
+  static Widget buildCurrentAvatarImage({
+    required double width,
+    required double height,
+    BoxFit fit = BoxFit.cover,
+    Widget? errorWidget,
+  }) {
+    return Image.asset(
+      getCurrentAvatarPath(),
+      width: width,
+      height: height,
+      fit: fit,
+      errorBuilder: (context, error, stackTrace) {
+        return errorWidget ??
+            Image.asset(
+              ConstantImages.zuvDesignMain,
+              width: width,
+              height: height,
+              fit: fit,
+            );
+      },
+    );
   }
 }

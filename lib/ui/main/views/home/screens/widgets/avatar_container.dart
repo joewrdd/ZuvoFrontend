@@ -42,10 +42,14 @@ class AvatarContainerWidget extends StatelessWidget {
                         width: 55,
                         height: 55,
                       )
-                      : Image.asset(
-                        ConstantImages.zuvDesignMain21,
+                      : HelperFunctions.buildCurrentAvatarImage(
                         width: 55,
                         height: 55,
+                        errorWidget: Image.asset(
+                          ConstantImages.zuvDesignMain21,
+                          width: 55,
+                          height: 55,
+                        ),
                       ),
             ),
           ),

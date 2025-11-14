@@ -9,6 +9,7 @@ import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/utils/shimmers/shimmer.dart';
+import 'package:zuvo/utils/handlers/payment_callback_handler.dart';
 
 class ShopAvatar extends StatelessWidget {
   const ShopAvatar({super.key});
@@ -95,46 +96,53 @@ class ShopAvatar extends StatelessWidget {
         );
       }
 
-      return SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _avatarSection(
-                controller: controller,
-                title: 'All',
-                avatarType: null,
-                context: context,
-              ),
+      return RefreshIndicator(
+        onRefresh: () async {
+          await controller.refreshAll();
+          await PaymentCallbackHandler.manualRefresh();
+        },
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _avatarSection(
+                  controller: controller,
+                  title: 'All',
+                  avatarType: null,
+                  context: context,
+                ),
 
-              const SizedBox(height: ConstantSizes.sm),
+                const SizedBox(height: ConstantSizes.sm),
 
-              _avatarSection(
-                controller: controller,
-                title: 'Limited',
-                avatarType: 'limited',
-                context: context,
-              ),
+                _avatarSection(
+                  controller: controller,
+                  title: 'Limited',
+                  avatarType: 'limited',
+                  context: context,
+                ),
 
-              const SizedBox(height: ConstantSizes.sm),
+                const SizedBox(height: ConstantSizes.sm),
 
-              _avatarSection(
-                controller: controller,
-                title: 'Hot',
-                avatarType: 'hot',
-                context: context,
-              ),
+                _avatarSection(
+                  controller: controller,
+                  title: 'Hot',
+                  avatarType: 'hot',
+                  context: context,
+                ),
 
-              const SizedBox(height: ConstantSizes.sm),
+                const SizedBox(height: ConstantSizes.sm),
 
-              _avatarSection(
-                controller: controller,
-                title: 'Almost Gone',
-                avatarType: 'almost_gone',
-                context: context,
-              ),
-            ],
+                _avatarSection(
+                  controller: controller,
+                  title: 'Almost Gone',
+                  avatarType: 'almost_gone',
+                  context: context,
+                ),
+              ],
+            ),
           ),
         ),
       );

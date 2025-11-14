@@ -10,6 +10,8 @@ import '../routes/app_routes.dart';
 import '../utils/theme/theme.dart';
 import '../utils/local_storage/storage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'utils/handlers/payment_callback_handler.dart';
+import 'utils/handlers/deep_link_handler.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,8 +25,41 @@ Future<void> main() async {
   runApp(const RootApp());
 }
 
-class RootApp extends StatelessWidget {
+class RootApp extends StatefulWidget {
   const RootApp({super.key});
+
+  @override
+  State<RootApp> createState() => _RootAppState();
+}
+
+class _RootAppState extends State<RootApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // Initialize payment callback handler
+    PaymentCallbackHandler.initialize();
+    // Initialize deep link handler
+    DeepLinkHandler.initialize();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+
+    if (state == AppLifecycleState.resumed) {
+      // App came back from background - check for payment completion
+      PaymentCallbackHandler.handleAppResume();
+      // Also handle deep link
+      DeepLinkHandler.handleAppResume();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
