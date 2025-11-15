@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/ui/main/views/profile/screens/widgets/user_social_interactions.dart';
+import 'package:zuvo/ui/main/views/profile/screens/widgets/user_profile_buttons.dart';
 import 'package:zuvo/ui/main/views/profile/screens/widgets/user_posts.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -15,6 +17,7 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
+        elevation: 0,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -47,7 +50,32 @@ class ProfileScreen extends StatelessWidget {
         ),
       ),
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
-      body: Column(children: [UserSocialInteractions(), UserPosts()]),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          UserSocialInteractions(),
+          Padding(
+            padding: const EdgeInsets.only(left: ConstantSizes.md),
+            child: Text(
+              'じょ jo, Animation Creator & Designer',
+              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w400),
+            ),
+          ),
+          SizedBox(height: ConstantSizes.spaceBtwItems / 1.75),
+          UserProfileButtons(),
+          SizedBox(height: ConstantSizes.spaceBtwSections),
+          Divider(
+            thickness: 0.5,
+            height: 1,
+            color:
+                isDark
+                    ? ConstantColors.textWhite.withValues(alpha: 0.1)
+                    : ConstantColors.darkBlack.withValues(alpha: 0.1),
+          ),
+          SizedBox(height: 0.1),
+          UserPosts(),
+        ],
+      ),
     );
   }
 }

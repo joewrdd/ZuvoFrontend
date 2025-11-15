@@ -10,11 +10,8 @@ import 'package:zuvo/utils/helpers/helper.dart';
 
 class AvatarBuyDetailsScreen extends StatelessWidget {
   final AvatarModel avatar;
-  
-  const AvatarBuyDetailsScreen({
-    super.key,
-    required this.avatar,
-  });
+
+  const AvatarBuyDetailsScreen({super.key, required this.avatar});
 
   @override
   Widget build(BuildContext context) {
@@ -26,20 +23,36 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
         elevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            LucideIcons.arrowLeft,
-            color: isDark ? ConstantColors.white : ConstantColors.black,
-          ),
-          onPressed: () => Get.back(),
-        ),
-        title: Text(
-          'Avatar Details',
-          style: TextStyle(
-            color: isDark ? ConstantColors.white : ConstantColors.black,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
+        automaticallyImplyLeading: false,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            GestureDetector(
+              onTap: () => Get.back(),
+              child: Container(
+                width: 35,
+                height: 35,
+                decoration: BoxDecoration(
+                  color:
+                      isDark
+                          ? ConstantColors.thirdly.withValues(alpha: 0.17)
+                          : ConstantColors.fourthDark.withValues(alpha: 0.37),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  LucideIcons.moveLeft,
+                  size: 15,
+                  color: ConstantColors.textWhite,
+                ),
+              ),
+            ),
+            const SizedBox(width: 110),
+            Text(
+              'Avatar Details',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+          ],
         ),
         centerTitle: true,
       ),
@@ -72,14 +85,13 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
   }
 
   Widget _buildLoadingState() {
-    return const Center(
-      child: CircularProgressIndicator(),
-    );
+    return const Center(child: CircularProgressIndicator());
   }
 
   Widget _buildAvatarPreview(BuildContext context, bool isDark) {
     final path = 'assets/${avatar.imageUrl.replaceFirst(RegExp(r'^/+'), '')}';
-    final containerPath = 'assets/${avatar.containerImageUrl.replaceFirst(RegExp(r'^/+'), '')}';
+    final containerPath =
+        'assets/${avatar.containerImageUrl.replaceFirst(RegExp(r'^/+'), '')}';
 
     return Center(
       child: Container(
@@ -105,7 +117,10 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: isDark ? ConstantColors.darkBlack : ConstantColors.light,
+                    color:
+                        isDark
+                            ? ConstantColors.darkBlack
+                            : ConstantColors.light,
                     borderRadius: BorderRadius.circular(15),
                   ),
                   child: Text(
@@ -113,7 +128,8 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: isDark ? ConstantColors.white : ConstantColors.black,
+                      color:
+                          isDark ? ConstantColors.white : ConstantColors.black,
                     ),
                   ),
                 ),
@@ -173,18 +189,22 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
   Widget _buildAvailabilityInfo(BuildContext context, bool isDark) {
     final availabilityPercentage = (avatar.available / avatar.total) * 100;
     final isLowStock = availabilityPercentage <= 20;
-    
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark 
-            ? ConstantColors.darkGrey.withValues(alpha: 0.3)
-            : ConstantColors.grey.withValues(alpha: 0.1),
+        color:
+            isDark
+                ? ConstantColors.darkGrey.withValues(alpha: 0.3)
+                : ConstantColors.grey.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isLowStock 
-              ? Colors.orange.withValues(alpha: 0.3)
-              : (isDark ? ConstantColors.darkGrey : ConstantColors.grey.withValues(alpha: 0.3)),
+          color:
+              isLowStock
+                  ? Colors.orange.withValues(alpha: 0.3)
+                  : (isDark
+                      ? ConstantColors.darkGrey
+                      : ConstantColors.grey.withValues(alpha: 0.3)),
         ),
       ),
       child: Column(
@@ -194,9 +214,12 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
             children: [
               Icon(
                 isLowStock ? LucideIcons.triangle : LucideIcons.package,
-                color: isLowStock 
-                    ? Colors.orange 
-                    : (isDark ? ConstantColors.white : ConstantColors.black),
+                color:
+                    isLowStock
+                        ? Colors.orange
+                        : (isDark
+                            ? ConstantColors.white
+                            : ConstantColors.black),
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -218,9 +241,10 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
                 '${avatar.available} of ${avatar.total} remaining',
                 style: TextStyle(
                   fontSize: 14,
-                  color: isDark 
-                      ? ConstantColors.white.withValues(alpha: 0.8)
-                      : ConstantColors.black.withValues(alpha: 0.7),
+                  color:
+                      isDark
+                          ? ConstantColors.white.withValues(alpha: 0.8)
+                          : ConstantColors.black.withValues(alpha: 0.7),
                 ),
               ),
               Text(
@@ -236,9 +260,10 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
           const SizedBox(height: 8),
           LinearProgressIndicator(
             value: availabilityPercentage / 100,
-            backgroundColor: isDark 
-                ? ConstantColors.darkGrey.withValues(alpha: 0.5)
-                : ConstantColors.grey.withValues(alpha: 0.3),
+            backgroundColor:
+                isDark
+                    ? ConstantColors.darkGrey.withValues(alpha: 0.5)
+                    : ConstantColors.grey.withValues(alpha: 0.3),
             valueColor: AlwaysStoppedAnimation<Color>(
               isLowStock ? Colors.orange : ConstantColors.primary,
             ),
@@ -275,9 +300,10 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
                 'Price',
                 style: TextStyle(
                   fontSize: 14,
-                  color: isDark 
-                      ? ConstantColors.white.withValues(alpha: 0.7)
-                      : ConstantColors.black.withValues(alpha: 0.6),
+                  color:
+                      isDark
+                          ? ConstantColors.white.withValues(alpha: 0.7)
+                          : ConstantColors.black.withValues(alpha: 0.6),
                 ),
               ),
               const SizedBox(height: 4),
@@ -302,9 +328,9 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
   }
 
   Widget _buildPurchaseButton(
-    AvatarBuyDetailsController controller, 
-    BuildContext context, 
-    bool isDark
+    AvatarBuyDetailsController controller,
+    BuildContext context,
+    bool isDark,
   ) {
     final isAvailable = avatar.available > 0;
     final alreadyOwned = controller.alreadyOwned;
@@ -313,51 +339,58 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
       width: double.infinity,
       height: 56,
       child: ElevatedButton(
-        onPressed: !isAvailable || alreadyOwned || controller.isPurchasing
-            ? null
-            : () => controller.startPurchase(),
+        onPressed:
+            !isAvailable || alreadyOwned || controller.isPurchasing
+                ? null
+                : () => controller.startPurchase(),
         style: ElevatedButton.styleFrom(
-          backgroundColor: alreadyOwned 
-              ? Colors.green
-              : (isAvailable ? ConstantColors.primary : ConstantColors.grey),
+          backgroundColor:
+              alreadyOwned
+                  ? Colors.green
+                  : (isAvailable
+                      ? ConstantColors.primary
+                      : ConstantColors.grey),
           foregroundColor: ConstantColors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
           elevation: alreadyOwned ? 0 : (isAvailable ? 2 : 0),
         ),
-        child: controller.isPurchasing
-            ? const SizedBox(
-                height: 24,
-                width: 24,
-                child: CircularProgressIndicator(
-                  color: Colors.white,
-                  strokeWidth: 2,
-                ),
-              )
-            : Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    alreadyOwned 
-                        ? LucideIcons.check
-                        : (isAvailable ? LucideIcons.shoppingCart : LucideIcons.x),
-                    size: 20,
+        child:
+            controller.isPurchasing
+                ? const SizedBox(
+                  height: 24,
+                  width: 24,
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 2,
                   ),
-                  const SizedBox(width: 8),
-                  Text(
-                    alreadyOwned 
-                        ? 'Already Owned'
-                        : (isAvailable 
-                            ? 'Buy Now - \$${avatar.price.toStringAsFixed(2)}'
-                            : 'Sold Out'),
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
+                )
+                : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      alreadyOwned
+                          ? LucideIcons.check
+                          : (isAvailable
+                              ? LucideIcons.shoppingCart
+                              : LucideIcons.x),
+                      size: 20,
                     ),
-                  ),
-                ],
-              ),
+                    const SizedBox(width: 8),
+                    Text(
+                      alreadyOwned
+                          ? 'Already Owned'
+                          : (isAvailable
+                              ? 'Buy Now - \$${avatar.price.toStringAsFixed(2)}'
+                              : 'Sold Out'),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
       ),
     );
   }
@@ -366,9 +399,10 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark 
-            ? ConstantColors.darkGrey.withValues(alpha: 0.2)
-            : ConstantColors.grey.withValues(alpha: 0.1),
+        color:
+            isDark
+                ? ConstantColors.darkGrey.withValues(alpha: 0.2)
+                : ConstantColors.grey.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -383,9 +417,21 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          _buildDetailRow('Type', _getTypeDisplayName(avatar.avatarType), isDark),
-          _buildDetailRow('Created', avatar.createdAt.toString().split(' ')[0], isDark),
-          _buildDetailRow('Last Updated', avatar.updatedAt.toString().split(' ')[0], isDark),
+          _buildDetailRow(
+            'Type',
+            _getTypeDisplayName(avatar.avatarType),
+            isDark,
+          ),
+          _buildDetailRow(
+            'Created',
+            avatar.createdAt.toString().split(' ')[0],
+            isDark,
+          ),
+          _buildDetailRow(
+            'Last Updated',
+            avatar.updatedAt.toString().split(' ')[0],
+            isDark,
+          ),
           _buildDetailRow('Total Supply', '${avatar.total} avatars', isDark),
           _buildDetailRow('Remaining', '${avatar.available} avatars', isDark),
         ],
@@ -403,9 +449,10 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 14,
-              color: isDark 
-                  ? ConstantColors.white.withValues(alpha: 0.7)
-                  : ConstantColors.black.withValues(alpha: 0.6),
+              color:
+                  isDark
+                      ? ConstantColors.white.withValues(alpha: 0.7)
+                      : ConstantColors.black.withValues(alpha: 0.6),
             ),
           ),
           Text(
