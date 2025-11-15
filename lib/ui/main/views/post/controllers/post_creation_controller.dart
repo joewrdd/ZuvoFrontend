@@ -13,6 +13,7 @@ import 'package:zuvo/utils/validators/validation.dart';
 import 'package:zuvo/utils/logging/logger.dart';
 import 'package:zuvo/utils/local_storage/storage.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:zuvo/ui/main/views/post/screens/widgets/future_widgets.dart';
 
 class PostCreationController extends GetxController {
   static PostCreationController get instance => Get.find();
@@ -123,6 +124,7 @@ class PostCreationController extends GetxController {
   @override
   void onClose() {
     _captionController.dispose();
+    clearPhotoCache();
     super.onClose();
   }
 

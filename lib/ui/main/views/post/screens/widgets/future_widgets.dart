@@ -1,10 +1,31 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
+final Map<String, Future<Widget>> _thumbnailCache = {};
+final Map<String, Future<Widget>> _imageCache = {};
+
+void clearPhotoCache() {
+  _thumbnailCache.clear();
+  _imageCache.clear();
+}
+
 Future<Widget> buildImageWidget(AssetEntity asset, BuildContext context) async {
+  final cacheKey = asset.id;
+  
+  if (_imageCache.containsKey(cacheKey)) {
+    return await _imageCache[cacheKey]!;
+  }
+
+  final future = _buildImageWidgetInternal(asset, context);
+  _imageCache[cacheKey] = future;
+  return await future;
+}
+
+Future<Widget> _buildImageWidgetInternal(AssetEntity asset, BuildContext context) async {
   final isDark = HelperFunctions.isDarkMode(context);
   try {
     final file = await asset.file;
@@ -65,6 +86,21 @@ Future<Widget> buildImageWidget(AssetEntity asset, BuildContext context) async {
 }
 
 Future<Widget> buildThumbnailWidget(
+  AssetEntity asset,
+  BuildContext context,
+) async {
+  final cacheKey = asset.id;
+  
+  if (_thumbnailCache.containsKey(cacheKey)) {
+    return await _thumbnailCache[cacheKey]!;
+  }
+
+  final future = _buildThumbnailWidgetInternal(asset, context);
+  _thumbnailCache[cacheKey] = future;
+  return await future;
+}
+
+Future<Widget> _buildThumbnailWidgetInternal(
   AssetEntity asset,
   BuildContext context,
 ) async {
