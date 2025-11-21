@@ -228,6 +228,8 @@ class ChatController extends GetxController {
 
       _clearCurrentConversation();
 
+      await _loadConversations();
+
       LoggerHelper.info('Bot mode toggled to: $currentModeName');
     } catch (e) {
       isBuddyMode.value = !isBuddyMode.value;
@@ -303,7 +305,9 @@ class ChatController extends GetxController {
 
         if (conversationList.isNotEmpty) {
           final activeConversations =
-              conversationList.where((c) => c.isActive).toList();
+              conversationList
+                  .where((c) => c.isActive && c.botType == currentBotMode)
+                  .toList();
 
           if (activeConversations.isNotEmpty) {
             currentConversation.value = activeConversations.first;

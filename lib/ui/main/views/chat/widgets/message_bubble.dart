@@ -3,6 +3,7 @@ import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import '../models/conversation_message_model.dart';
+import 'rich_text_formatter.dart';
 
 class MessageBubble extends StatelessWidget {
   final ConversationMessageModel message;
@@ -115,9 +116,9 @@ class MessageBubble extends StatelessWidget {
                         ),
                       ),
                     ),
-                  Text(
-                    message.content,
-                    style: TextStyle(
+                  RichTextFormatter(
+                    text: message.content,
+                    baseStyle: TextStyle(
                       fontFamily: 'SFProDisplay',
                       height: 1.4,
                       color:
@@ -128,7 +129,7 @@ class MessageBubble extends StatelessWidget {
                               : ConstantColors.white,
                       fontSize: 14,
                     ),
-                    softWrap: true,
+                    isDark: isDark,
                   ),
                   const SizedBox(height: 4),
                   Text(

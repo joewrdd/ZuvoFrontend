@@ -5,27 +5,39 @@ import 'package:photo_manager/photo_manager.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
-final Map<String, Future<Widget>> _thumbnailCache = {};
-final Map<String, Future<Widget>> _imageCache = {};
+final Map<String, Completer<Widget>> _thumbnailCompleters = {};
+final Map<String, Completer<Widget>> _imageCompleters = {};
 
 void clearPhotoCache() {
-  _thumbnailCache.clear();
-  _imageCache.clear();
+  _thumbnailCompleters.clear();
+  _imageCompleters.clear();
 }
 
 Future<Widget> buildImageWidget(AssetEntity asset, BuildContext context) async {
   final cacheKey = asset.id;
-  
-  if (_imageCache.containsKey(cacheKey)) {
-    return await _imageCache[cacheKey]!;
+
+  if (_imageCompleters.containsKey(cacheKey)) {
+    return await _imageCompleters[cacheKey]!.future;
   }
 
-  final future = _buildImageWidgetInternal(asset, context);
-  _imageCache[cacheKey] = future;
-  return await future;
+  final completer = Completer<Widget>();
+  _imageCompleters[cacheKey] = completer;
+
+  try {
+    final widget = await _buildImageWidgetInternal(asset, context);
+    completer.complete(widget);
+    return widget;
+  } catch (e) {
+    completer.completeError(e);
+    _imageCompleters.remove(cacheKey);
+    rethrow;
+  }
 }
 
-Future<Widget> _buildImageWidgetInternal(AssetEntity asset, BuildContext context) async {
+Future<Widget> _buildImageWidgetInternal(
+  AssetEntity asset,
+  BuildContext context,
+) async {
   final isDark = HelperFunctions.isDarkMode(context);
   try {
     final file = await asset.file;
@@ -90,14 +102,23 @@ Future<Widget> buildThumbnailWidget(
   BuildContext context,
 ) async {
   final cacheKey = asset.id;
-  
-  if (_thumbnailCache.containsKey(cacheKey)) {
-    return await _thumbnailCache[cacheKey]!;
+
+  if (_thumbnailCompleters.containsKey(cacheKey)) {
+    return await _thumbnailCompleters[cacheKey]!.future;
   }
 
-  final future = _buildThumbnailWidgetInternal(asset, context);
-  _thumbnailCache[cacheKey] = future;
-  return await future;
+  final completer = Completer<Widget>();
+  _thumbnailCompleters[cacheKey] = completer;
+
+  try {
+    final widget = await _buildThumbnailWidgetInternal(asset, context);
+    completer.complete(widget);
+    return widget;
+  } catch (e) {
+    completer.completeError(e);
+    _thumbnailCompleters.remove(cacheKey);
+    rethrow;
+  }
 }
 
 Future<Widget> _buildThumbnailWidgetInternal(

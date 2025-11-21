@@ -3,7 +3,7 @@ abstract class IUserRepository {
 
   Future<Map<String, dynamic>> getUserById(String userId);
 
-  Future<Map<String, dynamic>> searchUsers(
+  Future<List<dynamic>> searchUsers(
     String query, {
     int skip = 0,
     int limit = 20,

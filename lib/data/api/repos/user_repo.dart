@@ -31,7 +31,7 @@ class UserRepository implements IUserRepository {
 
   // GET /users/search
   @override
-  Future<Map<String, dynamic>> searchUsers(
+  Future<List<dynamic>> searchUsers(
     String query, {
     int skip = 0,
     int limit = 20,
@@ -41,7 +41,7 @@ class UserRepository implements IUserRepository {
         'users/search',
         queryParameters: {'query': query, 'skip': skip, 'limit': limit},
       );
-      return response;
+      return response as List<dynamic>;
     } catch (e) {
       throw _handleError(e);
     }

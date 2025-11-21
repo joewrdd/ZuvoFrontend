@@ -1,0 +1,76 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+
+class RichTextFormatter extends StatelessWidget {
+  final String text;
+  final TextStyle baseStyle;
+  final bool isDark;
+
+  const RichTextFormatter({
+    super.key,
+    required this.text,
+    required this.baseStyle,
+    required this.isDark,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return RichText(text: _buildFormattedText(), softWrap: true);
+  }
+
+  TextSpan _buildFormattedText() {
+    final List<TextSpan> spans = [];
+    final RegExp pattern = RegExp(
+      r'\*{1,2}@(\w+)\*{1,2}|\*{1,2}([^*]+)\*{1,2}',
+    );
+
+    int lastIndex = 0;
+
+    for (final Match match in pattern.allMatches(text)) {
+      if (match.start > lastIndex) {
+        spans.add(
+          TextSpan(
+            text: text.substring(lastIndex, match.start),
+            style: baseStyle,
+          ),
+        );
+      }
+
+      final String? username = match.group(1);
+      final String? boldText = match.group(2);
+
+      if (username != null) {
+        spans.add(
+          TextSpan(
+            text: '@$username',
+            style: baseStyle.copyWith(
+              color: Colors.blue,
+              fontWeight: FontWeight.bold,
+            ),
+            recognizer: _createTapRecognizer(username),
+          ),
+        );
+      } else if (boldText != null) {
+        spans.add(TextSpan(text: boldText, style: baseStyle));
+      }
+
+      lastIndex = match.end;
+    }
+
+    // Add remaining text
+    if (lastIndex < text.length) {
+      spans.add(TextSpan(text: text.substring(lastIndex), style: baseStyle));
+    }
+
+    return TextSpan(children: spans);
+  }
+
+  TapGestureRecognizer? _createTapRecognizer(String username) {
+    return TapGestureRecognizer()
+      ..onTap = () {
+        // TODO:
+        // Empty onTap - placeholder for future navigation
+        // Example: Get.toNamed('/profile', parameters: {'username': username});
+      };
+  }
+}

@@ -52,12 +52,13 @@ class HttpService {
         print('URL: $_baseUrl$path');
         print('Headers: ${options?.headers}');
         print('Query Parameters: $queryParameters');
-        print('Request Data: $data');
+        print('Request Data: ${_sanitizeData(data)}');
         print('Data Type: ${data.runtimeType}');
         if (data is Map) {
           print('Data Keys: ${data.keys.toList()}');
           data.forEach((key, value) {
-            debugPrint('  $key: $value (${value.runtimeType})');
+            final sanitizedValue = _sanitizeValue(key, value);
+            debugPrint('  $key: $sanitizedValue (${value.runtimeType})');
           });
         }
         print('==============================');
@@ -144,5 +145,24 @@ class HttpService {
     } else {
       return FetchDataException('An unexpected error occurred: ${e.message}');
     }
+  }
+
+  dynamic _sanitizeData(dynamic data) {
+    if (data is Map) {
+      final sanitized = <String, dynamic>{};
+      data.forEach((key, value) {
+        sanitized[key] = _sanitizeValue(key, value);
+      });
+      return sanitized;
+    }
+    return data;
+  }
+
+  String _sanitizeValue(String key, dynamic value) {
+    final sensitiveKeys = ['password', 'token', 'secret', 'key', 'authorization'];
+    if (sensitiveKeys.any((sensitive) => key.toLowerCase().contains(sensitive))) {
+      return '[REDACTED]';
+    }
+    return value.toString();
   }
 }

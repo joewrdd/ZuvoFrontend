@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/ui/main/views/profile/screens/widgets/user_social_interactions.dart';
 import 'package:zuvo/ui/main/views/profile/screens/widgets/user_profile_buttons.dart';
 import 'package:zuvo/ui/main/views/profile/screens/widgets/user_posts.dart';
+import 'package:zuvo/ui/main/views/profile/controllers/profile_controller.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -14,6 +16,8 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
+    final controller = Get.put(ProfileController());
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -42,40 +46,110 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 20),
-            Text(
-              'joewrdd',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            Obx(
+              () => Text(
+                controller.user.value?.username ?? '',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              ),
             ),
           ],
         ),
       ),
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          UserSocialInteractions(),
-          Padding(
-            padding: const EdgeInsets.only(left: ConstantSizes.md),
-            child: Text(
-              'じょ jo, Animation Creator & Designer',
-              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w400),
+      body: Obx(() {
+        if (controller.isLoading.value && controller.user.value == null) {
+          return Center(
+            child: CircleDualDotsLoader(
+              dotColor: ConstantColors.primary,
+              size: 60,
+              color: ConstantColors.primary,
+              duration: 2000,
             ),
-          ),
-          SizedBox(height: ConstantSizes.spaceBtwItems / 1.75),
-          UserProfileButtons(),
-          SizedBox(height: ConstantSizes.spaceBtwSections),
-          Divider(
-            thickness: 0.5,
-            height: 1,
-            color:
-                isDark
-                    ? ConstantColors.textWhite.withValues(alpha: 0.1)
-                    : ConstantColors.darkBlack.withValues(alpha: 0.1),
-          ),
-          SizedBox(height: 0.1),
-          UserPosts(),
-        ],
-      ),
+          );
+        }
+
+        if (controller.error.value != null) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.error_outline,
+                  size: 64,
+                  color:
+                      isDark
+                          ? Colors.grey.withValues(alpha: 0.5)
+                          : Colors.grey.withValues(alpha: 0.7),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  controller.error.value!,
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: isDark ? ConstantColors.light : ConstantColors.dark,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () => controller.loadUserProfile(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: ConstantColors.primary,
+                    foregroundColor: ConstantColors.textWhite,
+                  ),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Profile Stats & Image
+            UserSocialInteractions(),
+
+            // User Bio Section
+            Obx(() {
+              final user = controller.user.value;
+              if (user?.bio?.isNotEmpty == true) {
+                return Padding(
+                  padding: const EdgeInsets.only(left: ConstantSizes.md),
+                  child: Text(
+                    user!.bio!,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                );
+              }
+              return const SizedBox.shrink();
+            }),
+
+            SizedBox(height: ConstantSizes.spaceBtwItems / 1.75),
+
+            // Action Buttons
+            UserProfileButtons(),
+
+            SizedBox(height: ConstantSizes.spaceBtwSections),
+
+            Divider(
+              thickness: 0.5,
+              height: 1,
+              color:
+                  isDark
+                      ? ConstantColors.textWhite.withValues(alpha: 0.1)
+                      : ConstantColors.darkBlack.withValues(alpha: 0.1),
+            ),
+            SizedBox(height: 0.1),
+
+            // Posts Grid
+            UserPosts(),
+          ],
+        );
+      }),
     );
   }
 }

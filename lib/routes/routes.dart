@@ -12,6 +12,7 @@ class CustomRoutes {
   static const inbox = '/inbox';
   static const search = '/search';
   static const profile = '/profile';
+  static const searchedProfile = '/searched-profile';
   static const settings = '/settings';
   static const styleAvatar = '/style-avatar';
 }

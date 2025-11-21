@@ -76,8 +76,12 @@ class PostModel {
         json['user'] != null
             ? UserModel.fromJson(json['user'] as Map<String, dynamic>)
             : null,
-    likeCount: json['like_count'] as int?,
-    commentCount: json['comment_count'] as int?,
+    likeCount: json['like_count'] != null 
+        ? int.tryParse(json['like_count'].toString()) ?? 0
+        : null,
+    commentCount: json['comment_count'] != null 
+        ? int.tryParse(json['comment_count'].toString()) ?? 0
+        : null,
     isLikedByUser: json['is_liked_by_user'] as bool?,
   );
 

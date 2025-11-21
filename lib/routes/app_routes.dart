@@ -15,6 +15,7 @@ import '../ui/main/views/search/screens/search.dart';
 import '../ui/main/views/profile/screens/profile.dart';
 import '../ui/main/views/settings/screens/settings.dart';
 import '../ui/main/views/avatar/screens/style_avatar.dart';
+import '../ui/main/views/search/screens/searched_profile.dart';
 
 class AppRoutes {
   static final pages = [
@@ -43,6 +44,10 @@ class AppRoutes {
     GetPage(name: CustomRoutes.inbox, page: () => const InboxScreen()),
     GetPage(name: CustomRoutes.search, page: () => const SearchScreen()),
     GetPage(name: CustomRoutes.profile, page: () => const ProfileScreen()),
+    GetPage(
+      name: CustomRoutes.searchedProfile,
+      page: () => const SearchedProfileScreen(),
+    ),
     GetPage(
       name: CustomRoutes.styleAvatar,
       page: () => const StyleAvatarScreen(),

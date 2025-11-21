@@ -7,6 +7,7 @@ class ConversationModel {
   final String botId;
   final String title;
   final ConversationStatus status;
+  final BotMode botType;
   final String? summary;
   final Map<String, dynamic>? contextData;
   final int messageCount;
@@ -23,6 +24,7 @@ class ConversationModel {
     required this.botId,
     required this.title,
     required this.status,
+    required this.botType,
     this.summary,
     this.contextData,
     required this.messageCount,
@@ -40,6 +42,7 @@ class ConversationModel {
     botId: '',
     title: 'New Conversation',
     status: ConversationStatus.active,
+    botType: BotMode.buddy,
     messageCount: 0,
     createdAt: DateTime.now(),
     updatedAt: DateTime.now(),
@@ -64,6 +67,9 @@ class ConversationModel {
         title: json['title'] as String? ?? 'New Conversation',
         status: ConversationStatusExtension.fromString(
           json['status'] as String? ?? 'active',
+        ),
+        botType: BotModeExtension.fromString(
+          json['bot_type'] as String? ?? 'buddy',
         ),
         summary: json['summary'] as String?,
         contextData: json['context_data'] as Map<String, dynamic>?,
@@ -101,6 +107,7 @@ class ConversationModel {
     String? botId,
     String? title,
     ConversationStatus? status,
+    BotMode? botType,
     String? summary,
     Map<String, dynamic>? contextData,
     int? messageCount,
@@ -117,6 +124,7 @@ class ConversationModel {
       botId: botId ?? this.botId,
       title: title ?? this.title,
       status: status ?? this.status,
+      botType: botType ?? this.botType,
       summary: summary ?? this.summary,
       contextData: contextData ?? this.contextData,
       messageCount: messageCount ?? this.messageCount,
