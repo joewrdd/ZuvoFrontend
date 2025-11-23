@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/common/styles/mock/divider.dart';
+import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
 import 'package:zuvo/ui/main/views/comments/controllers/enhanced_comment_controller.dart';
 import 'package:zuvo/ui/main/views/comments/widgets/single_comment.dart';
 import 'package:zuvo/ui/main/views/comments/widgets/giphy_widget.dart';
@@ -12,18 +13,19 @@ import 'package:zuvo/utils/helpers/helper.dart';
 
 class CommentsScreen extends StatelessWidget {
   final String postId;
-  
+
   const CommentsScreen({super.key, required this.postId});
 
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
+    final userController = AuthController.instance;
+    final controller = Get.put(EnhancedCommentController(), tag: postId);
 
-    final controller = Get.put(EnhancedCommentController());
-    
-    // Initialize comments for this post
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.initializeCommentsForPost(postId);
+      if (controller.currentPostId != postId) {
+        controller.initializeCommentsForPost(postId);
+      }
     });
 
     return Container(
@@ -71,17 +73,21 @@ class CommentsScreen extends StatelessWidget {
             ),
             Expanded(
               child: Obx(
-                () => controller.comments.isEmpty
-                    ? _buildEmptyState(isDark)
-                    : ListView.builder(
-                        shrinkWrap: true,
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        itemCount: controller.comments.length,
-                        itemBuilder: (context, index) {
-                          final comment = controller.comments[index];
-                          return SingleCommentWidget(comment: comment);
-                        },
-                      ),
+                () =>
+                    controller.comments.isEmpty
+                        ? _buildEmptyState(isDark)
+                        : ListView.builder(
+                          shrinkWrap: true,
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          itemCount: controller.comments.length,
+                          itemBuilder: (context, index) {
+                            final comment = controller.comments[index];
+                            return SingleCommentWidget(
+                              comment: comment,
+                              controller: controller,
+                            );
+                          },
+                        ),
               ),
             ),
             CustomDivider(
@@ -97,7 +103,13 @@ class CommentsScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 18,
-                    backgroundImage: AssetImage(ConstantImages.testUser1),
+                    backgroundImage:
+                        userController.currentUser?.profilePictureUrl != null
+                            ? NetworkImage(
+                              userController.currentUser!.profilePictureUrl!,
+                            )
+                            : AssetImage(ConstantImages.mainUser)
+                                as ImageProvider,
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -125,9 +137,10 @@ class CommentsScreen extends StatelessWidget {
                         textInputAction: TextInputAction.send,
                         onSubmitted: (_) => controller.addComment(),
                         decoration: InputDecoration(
-                          hintText: controller.isReplying 
-                              ? 'Reply to ${controller.replyingToUsername}'
-                              : 'What do you think of this?',
+                          hintText:
+                              controller.isReplying
+                                  ? 'Reply to ${controller.replyingToUsername}'
+                                  : 'What do you think of this?',
                           hintStyle: TextStyle(
                             color:
                                 isDark
@@ -153,26 +166,33 @@ class CommentsScreen extends StatelessWidget {
                             horizontal: 16,
                             vertical: 12,
                           ),
-                          suffixIcon: Obx(() => controller.canAddComment || controller.canAddReply
-                              ? GestureDetector(
-                                  onTap: controller.isReplying 
-                                      ? controller.addReply 
-                                      : controller.addComment,
-                                  child: Container(
-                                    margin: const EdgeInsets.all(8),
-                                    padding: const EdgeInsets.all(4),
-                                    decoration: BoxDecoration(
-                                      color: ConstantColors.primary,
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: const Icon(
-                                      Icons.send,
-                                      color: Colors.white,
-                                      size: 16,
-                                    ),
-                                  ),
-                                )
-                              : const SizedBox.shrink()),
+                          suffixIcon: Obx(
+                            () =>
+                                controller.canAddComment ||
+                                        controller.canAddReply
+                                    ? GestureDetector(
+                                      onTap:
+                                          controller.isReplying
+                                              ? controller.addReply
+                                              : controller.addComment,
+                                      child: Container(
+                                        margin: const EdgeInsets.all(8),
+                                        padding: const EdgeInsets.all(4),
+                                        decoration: BoxDecoration(
+                                          color: ConstantColors.primary,
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
+                                        ),
+                                        child: const Icon(
+                                          Icons.send,
+                                          color: Colors.white,
+                                          size: 16,
+                                        ),
+                                      ),
+                                    )
+                                    : const SizedBox.shrink(),
+                          ),
                         ),
                         style: TextStyle(
                           color:
@@ -239,9 +259,10 @@ class CommentsScreen extends StatelessWidget {
             Icon(
               Icons.chat_bubble_outline,
               size: 64,
-              color: isDark 
-                  ? ConstantColors.darkGrey.withValues(alpha: 0.6)
-                  : ConstantColors.lightGrey.withValues(alpha: 0.8),
+              color:
+                  isDark
+                      ? ConstantColors.darkGrey.withValues(alpha: 0.6)
+                      : ConstantColors.lightGrey.withValues(alpha: 0.8),
             ),
             const SizedBox(height: 16),
             Text(
@@ -249,9 +270,8 @@ class CommentsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
-                color: isDark 
-                    ? ConstantColors.darkGrey
-                    : ConstantColors.lightGrey,
+                color:
+                    isDark ? ConstantColors.darkGrey : ConstantColors.lightGrey,
                 fontFamily: 'SFProDisplay',
               ),
             ),
@@ -261,9 +281,10 @@ class CommentsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w400,
-                color: isDark 
-                    ? ConstantColors.darkGrey.withValues(alpha: 0.8)
-                    : ConstantColors.lightGrey.withValues(alpha: 0.9),
+                color:
+                    isDark
+                        ? ConstantColors.darkGrey.withValues(alpha: 0.8)
+                        : ConstantColors.lightGrey.withValues(alpha: 0.9),
                 fontFamily: 'SFProDisplay',
               ),
             ),

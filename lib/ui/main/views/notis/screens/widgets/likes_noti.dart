@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:zuvo/common/shapes/circular_image.dart';
+import 'package:zuvo/ui/main/views/notis/models/notification_model.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:zuvo/utils/formatters/formatter.dart';
 
 class LikesNotiWidget extends StatelessWidget {
-  const LikesNotiWidget({super.key});
+  const LikesNotiWidget({super.key, required this.notification});
+
+  final NotificationModel notification;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +22,9 @@ class LikesNotiWidget extends StatelessWidget {
           child: Row(
             children: [
               CustomCircularImage(
-                image: ConstantImages.testUser3,
+                image:
+                    notification.relatedUser?.profilePictureUrl ??
+                    ConstantImages.placeholderEmptyPost,
                 width: 40,
                 height: 40,
                 backgroundColor: Colors.transparent,
@@ -29,7 +35,10 @@ class LikesNotiWidget extends StatelessWidget {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: 'satorugoichi',
+                      text: Formatter.getUsernameFromNotification(
+                        notification.message,
+                        notification.relatedUser?.username,
+                      ),
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
@@ -39,7 +48,8 @@ class LikesNotiWidget extends StatelessWidget {
                       ),
                     ),
                     TextSpan(
-                      text: ' liked your post.',
+                      text:
+                          ' ${Formatter.getNotificationAction(notification.message)}',
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w500,
@@ -49,7 +59,8 @@ class LikesNotiWidget extends StatelessWidget {
                       ),
                     ),
                     TextSpan(
-                      text: ' 1d',
+                      text:
+                          ' ${HelperFunctions.getTimeAgo(notification.createdAt)}',
                       style: TextStyle(
                         color: ConstantColors.darkerGrey,
                         fontSize: 11.5,
@@ -69,11 +80,28 @@ class LikesNotiWidget extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(6),
-            image: DecorationImage(
-              image: AssetImage(ConstantImages.japan3),
-              fit: BoxFit.cover,
-            ),
+            color: ConstantColors.darkerGrey.withValues(alpha: 0.3),
+            image:
+                Formatter.getPostImageFromMetadata(notification.metadata) !=
+                        null
+                    ? DecorationImage(
+                      image: NetworkImage(
+                        Formatter.getPostImageFromMetadata(
+                          notification.metadata,
+                        )!,
+                      ),
+                      fit: BoxFit.cover,
+                    )
+                    : null,
           ),
+          child:
+              Formatter.getPostImageFromMetadata(notification.metadata) == null
+                  ? Icon(
+                    Icons.image_outlined,
+                    color: ConstantColors.darkerGrey,
+                    size: 20,
+                  )
+                  : null,
         ),
       ],
     );

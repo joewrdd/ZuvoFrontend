@@ -121,6 +121,39 @@ class UserRepository implements IUserRepository {
     }
   }
 
+  // GET /users/me/liked-posts
+  @override
+  Future<List<String>> getUserLikedPosts() async {
+    try {
+      final response = await _apiClient.get('users/me/liked-posts');
+      return List<String>.from(response['items']);
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // GET /users/me/bookmarked-posts
+  @override
+  Future<List<String>> getUserBookmarkedPosts() async {
+    try {
+      final response = await _apiClient.get('users/me/bookmarked-posts');
+      return List<String>.from(response['items']);
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // GET /users/me/following
+  @override
+  Future<List<String>> getUserFollowing() async {
+    try {
+      final response = await _apiClient.get('users/my/following-list');
+      return List<String>.from(response['items']);
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
   Exception _handleError(dynamic error) {
     if (error is AppException) {
       return error;

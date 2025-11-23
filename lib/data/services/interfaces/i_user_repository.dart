@@ -28,4 +28,10 @@ abstract class IUserRepository {
   Future<Map<String, dynamic>> getUserStatsOverview();
 
   Future<Map<String, dynamic>> getUserStats(String userId);
+
+  Future<List<String>> getUserLikedPosts();
+
+  Future<List<String>> getUserBookmarkedPosts();
+
+  Future<List<String>> getUserFollowing();
 }

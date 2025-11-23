@@ -5,6 +5,7 @@ import 'package:zuvo/data/services/interfaces/i_like_repository.dart';
 import 'package:zuvo/ui/main/views/post/models/comment_model.dart';
 import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
 import 'package:zuvo/ui/main/views/auth/models/user_model.dart';
+import 'package:zuvo/ui/main/views/home/controllers/home_feed_controller.dart';
 import 'package:zuvo/utils/logging/logger.dart';
 import 'package:zuvo/utils/local_storage/storage.dart';
 
@@ -244,7 +245,14 @@ class EnhancedCommentController extends GetxController {
 
   //----- Add Comment -----
   Future<void> addComment() async {
-    if (!canAddComment || !_validateComment()) return;
+    LoggerHelper.info(
+      'Adding comment - canAdd: $canAddComment, user: ${currentUser?.id}, post: ${_currentPostId.value}',
+    );
+
+    if (!canAddComment || !_validateComment()) {
+      LoggerHelper.warning('Comment validation failed');
+      return;
+    }
 
     try {
       _setAddingComment(true);
@@ -260,18 +268,20 @@ class EnhancedCommentController extends GetxController {
       final newComment = CommentModel.fromJson(response);
       _comments.insert(0, newComment);
 
+      try {
+        if (Get.isRegistered<HomeFeedController>()) {
+          final homeFeedController = Get.find<HomeFeedController>();
+          homeFeedController.incrementPostCommentCount(_currentPostId.value);
+        }
+      } catch (e) {
+        LoggerHelper.error('Could not update home feed comment count', e);
+      }
+
       commentController.clear();
       commentFocusNode.unfocus();
 
       _cacheCommentsData();
       _setAddingComment(false);
-
-      Get.snackbar(
-        'Success',
-        'Comment added successfully',
-        snackPosition: SnackPosition.BOTTOM,
-        duration: const Duration(seconds: 2),
-      );
 
       LoggerHelper.info('Comment added successfully');
     } catch (e) {
@@ -314,13 +324,6 @@ class EnhancedCommentController extends GetxController {
       cancelReply();
       _cacheCommentsData();
       _setAddingReply(false);
-
-      Get.snackbar(
-        'Success',
-        'Reply added successfully',
-        snackPosition: SnackPosition.BOTTOM,
-        duration: const Duration(seconds: 2),
-      );
 
       LoggerHelper.info('Reply added successfully');
     } catch (e) {

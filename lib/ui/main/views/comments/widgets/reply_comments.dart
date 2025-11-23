@@ -8,14 +8,14 @@ import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
 class ReplyCommentWidget extends StatelessWidget {
-  const ReplyCommentWidget({super.key, required this.reply});
+  const ReplyCommentWidget({super.key, required this.reply, required this.controller});
 
   final CommentModel reply;
+  final EnhancedCommentController controller;
 
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
-    final controller = EnhancedCommentController.instance;
     return Padding(
       padding: const EdgeInsets.only(left: 40, right: 10, top: 8, bottom: 8),
       child: Row(

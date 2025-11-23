@@ -15,6 +15,8 @@ class ConstantImages {
   static const String testUser7 = 'assets/images/testUser7.png';
   static const String mainUser = 'assets/icons/mainUser.png';
 
+  static const String placeholderEmptyPost = 'assets/app/placeholder.png';
+
   // -- Nav Icons
   static const String homeIcon = 'assets/icons/nav-icons/1.png';
   static const String searchIcon = 'assets/icons/nav-icons/2.png';

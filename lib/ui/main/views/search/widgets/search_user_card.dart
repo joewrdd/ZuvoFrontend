@@ -30,7 +30,7 @@ class SearchUserCard extends StatelessWidget {
                     image:
                         user.profilePictureUrl?.isNotEmpty == true
                             ? user.profilePictureUrl!
-                            : ConstantImages.testUser3,
+                            : ConstantImages.placeholderEmptyPost,
                     width: 44,
                     height: 44,
                     backgroundColor: Colors.transparent,

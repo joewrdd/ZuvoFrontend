@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:zuvo/ui/main/views/profile/controllers/profile_controller.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
@@ -10,6 +12,8 @@ class PostsAgeCount extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
+    final controller = Get.put(ProfileController());
+
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: ConstantSizes.defaultSpace / 1.7,
@@ -32,17 +36,19 @@ class PostsAgeCount extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '23',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: 'SFProDisplay',
-                      letterSpacing: -0.25,
-                      color:
-                          isDark
-                              ? ConstantColors.textWhite
-                              : ConstantColors.darkBlack,
+                  Obx(
+                    () => Text(
+                      controller.formattedPostsCount,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: 'SFProDisplay',
+                        letterSpacing: -0.25,
+                        color:
+                            isDark
+                                ? ConstantColors.textWhite
+                                : ConstantColors.darkBlack,
+                      ),
                     ),
                   ),
                   Text(

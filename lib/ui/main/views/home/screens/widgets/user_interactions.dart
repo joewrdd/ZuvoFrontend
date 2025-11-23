@@ -11,14 +11,14 @@ import 'package:zuvo/utils/helpers/helper.dart';
 
 class UserInteractionsWidget extends StatelessWidget {
   final PostModel post;
-  
+
   const UserInteractionsWidget({super.key, required this.post});
 
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
     final feedController = Get.find<HomeFeedController>();
-    
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -27,55 +27,62 @@ class UserInteractionsWidget extends StatelessWidget {
           children: [
             Row(
               children: [
-                Obx(() => RiveLikeButton(
-                  size: 26, 
-                  initialLiked: feedController.isPostLiked(post.id),
-                  onLikeChanged: () => feedController.togglePostLike(post.id),
-                )),
-                const SizedBox(width: 3),
-                Obx(() => Text(
-                  '${feedController.getPostLikeCount(post.id)}',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color:
-                        isDark
-                            ? ConstantColors.fourthLight
-                            : ConstantColors.fourthDark,
+                Obx(
+                  () => RiveLikeButton(
+                    size: 26,
+                    initialLiked: feedController.isPostLiked(post.id),
+                    onLikeChanged: () => feedController.togglePostLike(post.id),
                   ),
-                )),
+                ),
+                const SizedBox(width: 3),
+                Obx(
+                  () => Text(
+                    '${feedController.getPostLikeCount(post.id)}',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color:
+                          isDark
+                              ? ConstantColors.fourthLight
+                              : ConstantColors.fourthDark,
+                    ),
+                  ),
+                ),
               ],
             ),
             const SizedBox(width: ConstantSizes.spaceBtwItems / 2),
             Row(
               children: [
                 GestureDetector(
-                  onTap: () => showModalBottomSheet(
-                    backgroundColor:
-                        isDark
-                            ? const Color.fromARGB(255, 25, 26, 28)
-                            : ConstantColors.light,
-                    isScrollControlled: true,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    context: context,
-                    builder: (context) => CommentsScreen(postId: post.id),
-                  ),
+                  onTap:
+                      () => showModalBottomSheet(
+                        backgroundColor:
+                            isDark
+                                ? const Color.fromARGB(255, 25, 26, 28)
+                                : ConstantColors.light,
+                        isScrollControlled: true,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        context: context,
+                        builder: (context) => CommentsScreen(postId: post.id),
+                      ),
                   child: Icon(LucideIcons.messageCircle, size: 23),
                 ),
                 const SizedBox(width: 3),
-                Obx(() => Text(
-                  '${feedController.getPostCommentCount(post.id)}',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color:
-                        isDark
-                            ? ConstantColors.fourthLight
-                            : ConstantColors.fourthDark,
+                Obx(
+                  () => Text(
+                    '${feedController.getPostCommentCount(post.id)}',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color:
+                          isDark
+                              ? ConstantColors.fourthLight
+                              : ConstantColors.fourthDark,
+                    ),
                   ),
-                )),
+                ),
               ],
             ),
             const SizedBox(width: ConstantSizes.spaceBtwItems / 2),
@@ -103,15 +110,20 @@ class UserInteractionsWidget extends StatelessWidget {
         ),
         GestureDetector(
           onTap: () => feedController.togglePostBookmark(post.id),
-          child: Obx(() => Icon(
-            feedController.isPostBookmarked(post.id) 
-                ? LucideIcons.bookmark400 
-                : LucideIcons.bookmark,
-            size: 23,
-            color: feedController.isPostBookmarked(post.id)
-                ? ConstantColors.primary
-                : (isDark ? ConstantColors.fourthLight : ConstantColors.fourthDark),
-          )),
+          child: Obx(
+            () => Icon(
+              feedController.isPostBookmarked(post.id)
+                  ? LucideIcons.bookmark400
+                  : LucideIcons.bookmark,
+              size: 23,
+              color:
+                  feedController.isPostBookmarked(post.id)
+                      ? ConstantColors.primary
+                      : (isDark
+                          ? ConstantColors.fourthLight
+                          : ConstantColors.fourthDark),
+            ),
+          ),
         ),
       ],
     );

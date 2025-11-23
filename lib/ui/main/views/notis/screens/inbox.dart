@@ -1,6 +1,9 @@
+import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:micro_loaders/widgets/circle_dots_loader.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 import 'package:zuvo/common/buttons/tappable_button.dart';
 import 'package:zuvo/common/shapes/circular_image.dart';
 import 'package:zuvo/ui/main/views/notis/screens/widgets/likes_noti.dart';
@@ -12,6 +15,7 @@ import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/utils/constants/colors.dart';
+import 'package:rive_animated_icon/rive_animated_icon.dart';
 
 class InboxScreen extends StatelessWidget {
   const InboxScreen({super.key});
@@ -19,7 +23,7 @@ class InboxScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
-    final _ = Get.put(InboxController());
+    final controller = Get.put(InboxController());
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -74,21 +78,221 @@ class InboxScreen extends StatelessWidget {
         ),
       ),
       backgroundColor: isDark ? ConstantColors.dark : ConstantColors.light,
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12.5, vertical: 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const FollowsNotiWidget(),
-              const SizedBox(height: ConstantSizes.spaceBtwItems + 5),
-              const CommentsNotiWidget(),
-              const SizedBox(height: ConstantSizes.spaceBtwItems + 5),
-              const LikesNotiWidget(),
-            ],
+      body: Obx(() {
+        if (controller.isLoading && controller.notifications.isEmpty) {
+          return const Center(
+            child: CircleDotsLoader(
+              size: 40,
+              color: ConstantColors.primary,
+              duration: 1,
+            ),
+          );
+        }
+
+        if (controller.hasError) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  controller.errorMessage ?? 'Something went wrong',
+                  style: TextStyle(
+                    color: isDark ? ConstantColors.white : ConstantColors.black,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () => controller.refreshNotifications(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          );
+        }
+
+        if (controller.isEmpty) {
+          return CustomMaterialIndicator(
+            onRefresh: controller.refreshNotifications,
+            backgroundColor: Colors.transparent,
+            indicatorBuilder: (context, controller) {
+              return Padding(
+                padding: const EdgeInsets.all(6.0),
+                child: CircleDualDotsLoader(
+                  dotColor: ConstantColors.primary,
+                  size: 120,
+                  color: ConstantColors.primary,
+                  duration: 2000,
+                ),
+              );
+            },
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              child: SizedBox(
+                height: MediaQuery.of(context).size.height * 0.7,
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      RiveAnimatedIcon(
+                        riveIcon: RiveIcon.bell,
+                        width: 72,
+                        height: 72,
+                        color: ConstantColors.primary,
+                        loopAnimation: true,
+                        onTap: () {},
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        'No notifications yet',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w400,
+                          fontStyle: FontStyle.italic,
+                          color:
+                              isDark
+                                  ? ConstantColors.darkGrey
+                                  : ConstantColors.lightGrey,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Pull down to refresh',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color:
+                              isDark
+                                  ? ConstantColors.darkGrey
+                                  : ConstantColors.lightGrey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
+        return CustomMaterialIndicator(
+          onRefresh: controller.refreshNotifications,
+          backgroundColor: Colors.transparent,
+          indicatorBuilder: (context, controller) {
+            return Padding(
+              padding: const EdgeInsets.all(6.0),
+              child: CircleDualDotsLoader(
+                dotColor: ConstantColors.primary,
+                size: 120,
+                color: ConstantColors.primary,
+                duration: 2000,
+              ),
+            );
+          },
+          child: ListView.separated(
+            padding: const EdgeInsets.symmetric(horizontal: 12.5, vertical: 10),
+            itemCount:
+                controller.notifications.length +
+                (controller.hasMoreNotifications ? 1 : 0),
+            separatorBuilder:
+                (context, index) =>
+                    const SizedBox(height: ConstantSizes.spaceBtwItems + 5),
+            itemBuilder: (context, index) {
+              if (index == controller.notifications.length) {
+                // Load more indicator
+                return controller.isLoadingMore
+                    ? const Center(child: CircularProgressIndicator())
+                    : InkWell(
+                      onTap: controller.loadMoreNotifications,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        child: Center(
+                          child: Text(
+                            'Load more',
+                            style: TextStyle(
+                              color: ConstantColors.primary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+              }
+
+              final notification = controller.notifications[index];
+
+              if (notification.isFollowNotification) {
+                return FollowsNotiWidget(notification: notification);
+              } else if (notification.isCommentNotification) {
+                return CommentsNotiWidget(notification: notification);
+              } else if (notification.isLikeNotification) {
+                return LikesNotiWidget(notification: notification);
+              } else {
+                return Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color:
+                        notification.read
+                            ? Colors.transparent
+                            : (isDark
+                                    ? ConstantColors.dark
+                                    : ConstantColors.light)
+                                .withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.notifications,
+                        color:
+                            isDark
+                                ? ConstantColors.darkGrey
+                                : ConstantColors.lightGrey,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              notification.title,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                                color:
+                                    isDark
+                                        ? ConstantColors.white
+                                        : ConstantColors.black,
+                              ),
+                            ),
+                            Text(
+                              notification.message,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color:
+                                    isDark
+                                        ? ConstantColors.darkGrey
+                                        : ConstantColors.lightGrey,
+                              ),
+                            ),
+                            Text(
+                              HelperFunctions.getTimeAgo(
+                                notification.createdAt,
+                              ),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: ConstantColors.darkerGrey,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }
+            },
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }

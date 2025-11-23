@@ -159,6 +159,16 @@ class HomeFeedController extends GetxController {
           _feedPosts.addAll(posts);
         }
 
+        // Initialize like and comment counts from PostModel data
+        for (final post in posts) {
+          if (post.likeCount != null) {
+            _postLikeCounts[post.id] = post.likeCount!;
+          }
+          if (post.commentCount != null) {
+            _postCommentCounts[post.id] = post.commentCount!;
+          }
+        }
+
         _hasMorePosts.value = posts.length >= _postsPerPage;
         _initializeCarouselControllers();
         _cacheFeedPosts();
@@ -209,23 +219,41 @@ class HomeFeedController extends GetxController {
   Future<void> _loadUserPreferences() async {
     try {
       if (currentUser != null) {
-        // Load user's liked posts, bookmarks, and followed users
-        // This would typically come from the backend, but for now we'll use cached data
-        final cachedLikes =
-            _localStorage.readData<List<String>>('liked_posts') ?? [];
-        final cachedBookmarks =
-            _localStorage.readData<List<String>>('bookmarked_posts') ?? [];
-        final cachedFollows =
-            _localStorage.readData<List<String>>('followed_users') ?? [];
+        final futures = [
+          _userRepository.getUserLikedPosts(),
+          _userRepository.getUserBookmarkedPosts(),
+          _userRepository.getUserFollowing(),
+        ];
 
-        _likedPosts.addAll(cachedLikes);
-        _bookmarkedPosts.addAll(cachedBookmarks);
-        _followedUsers.addAll(cachedFollows);
+        final results = await Future.wait(futures);
 
-        LoggerHelper.info('User preferences loaded from cache');
+        _likedPosts.addAll(results[0]);
+        _bookmarkedPosts.addAll(results[1]);
+        _followedUsers.addAll(results[2]);
+
+        _cacheUserPreferences();
+
+        LoggerHelper.info('User preferences loaded from backend');
       }
     } catch (e) {
-      LoggerHelper.error('Error loading user preferences', e);
+      LoggerHelper.error('Error loading user preferences from backend', e);
+
+      try {
+        final cachedLikes =
+            _localStorage.readData<List<dynamic>>('liked_posts') ?? [];
+        final cachedBookmarks =
+            _localStorage.readData<List<dynamic>>('bookmarked_posts') ?? [];
+        final cachedFollows =
+            _localStorage.readData<List<dynamic>>('followed_users') ?? [];
+
+        _likedPosts.addAll(cachedLikes.map((e) => e.toString()));
+        _bookmarkedPosts.addAll(cachedBookmarks.map((e) => e.toString()));
+        _followedUsers.addAll(cachedFollows.map((e) => e.toString()));
+
+        LoggerHelper.info('User preferences loaded from cache as fallback');
+      } catch (cacheError) {
+        LoggerHelper.error('Error loading cached user preferences', cacheError);
+      }
     }
   }
 
@@ -329,15 +357,13 @@ class HomeFeedController extends GetxController {
 
       final isCurrentlyBookmarked = _bookmarkedPosts.contains(postId);
 
-      // Optimistic update
       if (isCurrentlyBookmarked) {
         _bookmarkedPosts.remove(postId);
       } else {
         _bookmarkedPosts.add(postId);
       }
 
-      //TODO: call an API here
-      // await _bookmarkRepository.toggleBookmark(postId);
+      //TODO: bookmark functionality api
 
       _cacheUserPreferences();
       _setBookmarkingPost(false);
@@ -488,6 +514,12 @@ class HomeFeedController extends GetxController {
     return _postCommentCounts[postId] ?? 0;
   }
 
+  void incrementPostCommentCount(String postId) {
+    final currentCount = _postCommentCounts[postId] ?? 0;
+    _postCommentCounts[postId] = currentCount + 1;
+    _updatePostInList(postId, commentCount: currentCount + 1);
+  }
+
   String getTimeAgo(DateTime createdAt) {
     return HelperFunctions.getTimeAgo(createdAt);
   }
@@ -542,18 +574,19 @@ class HomeFeedController extends GetxController {
               if (item.containsKey('id') &&
                   item.containsKey('content') &&
                   item.containsKey('user_id') &&
+                  item.containsKey('created_at') &&
+                  item.containsKey('media_urls') &&
+                  item.containsKey('user') &&
                   item['id'] != null &&
                   item['content'] != null &&
-                  item['user_id'] != null) {
+                  item['user_id'] != null &&
+                  item['user'] != null) {
                 posts.add(PostModel.fromJson(item));
               } else {
-                LoggerHelper.error(
-                  'Cached post missing required fields',
-                  'Post data: $item',
-                );
+                continue;
               }
             } catch (e) {
-              LoggerHelper.error('Error parsing cached post', e);
+              continue;
             }
           }
         }
@@ -567,6 +600,9 @@ class HomeFeedController extends GetxController {
           LoggerHelper.info(
             'Loaded ${filteredPosts.length} cached posts (filtered from ${posts.length})',
           );
+        } else {
+          _localStorage.removeData('cached_feed_posts');
+          LoggerHelper.info('Cleared invalid cached posts');
         }
       }
     } catch (e) {
@@ -631,12 +667,10 @@ class HomeFeedController extends GetxController {
 
   //----- Navigation -----
   void navigateToComments(String postId) {
-    // This will be handled by the UI, but I can prepare data
     LoggerHelper.info('Navigating to comments for post: $postId');
   }
 
   void navigateToProfile(String userId) {
-    // Handle navigation to user profile
     LoggerHelper.info('Navigating to profile: $userId');
   }
 

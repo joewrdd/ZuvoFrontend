@@ -6,19 +6,25 @@ import 'package:zuvo/ui/main/views/post/models/comment_model.dart';
 import 'package:zuvo/ui/main/views/comments/widgets/reply_comments.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/rive_like_button.dart';
 import 'package:zuvo/utils/constants/colors.dart';
+import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
 
 class SingleCommentWidget extends StatelessWidget {
-  const SingleCommentWidget({super.key, required this.comment});
+  const SingleCommentWidget({
+    super.key,
+    required this.comment,
+    required this.controller,
+  });
 
   final CommentModel comment;
+  final EnhancedCommentController controller;
 
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
-    final controller = EnhancedCommentController.instance;
-
+    final userController = AuthController.instance;
     return Column(
       children: [
         Padding(
@@ -35,7 +41,10 @@ class SingleCommentWidget extends StatelessWidget {
                         bottom: comment.hasReplies ? 20 : 41,
                       ),
                       child: CustomCircularImage(
-                        image: comment.user?.profilePictureUrl ?? '',
+                        image:
+                            comment.user?.profilePictureUrl ??
+                            userController.currentUser?.profilePictureUrl ??
+                            ConstantImages.mainUser,
                         width: 30,
                         height: 30,
                         backgroundColor: Colors.transparent,
@@ -68,7 +77,9 @@ class SingleCommentWidget extends StatelessWidget {
                                 Padding(
                                   padding: const EdgeInsets.only(top: 2),
                                   child: Text(
-                                    HelperFunctions.getTimeAgo(comment.createdAt),
+                                    HelperFunctions.getTimeAgo(
+                                      comment.createdAt,
+                                    ),
                                     style: TextStyle(
                                       fontSize: 8.5,
                                       fontWeight: FontWeight.w300,
@@ -166,7 +177,8 @@ class SingleCommentWidget extends StatelessWidget {
                 children: [
                   RiveLikeButton(
                     size: 18,
-                    onLikeChanged: () => controller.toggleCommentLike(comment.id),
+                    onLikeChanged:
+                        () => controller.toggleCommentLike(comment.id),
                     initialLiked: comment.isLikedByUser ?? false,
                     unlikedColor:
                         isDark
@@ -198,7 +210,12 @@ class SingleCommentWidget extends StatelessWidget {
             return Column(
               children:
                   comment.replies!
-                      .map((reply) => ReplyCommentWidget(reply: reply))
+                      .map(
+                        (reply) => ReplyCommentWidget(
+                          reply: reply,
+                          controller: controller,
+                        ),
+                      )
                       .toList(),
             );
           }

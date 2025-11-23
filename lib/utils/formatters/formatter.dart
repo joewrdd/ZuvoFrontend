@@ -10,7 +10,7 @@ class Formatter {
 
   static String formatCurrency(double amount) {
     return NumberFormat.currency(
-      locale: 'en_US', 
+      locale: 'en_US',
       symbol: '\$',
       decimalDigits: 2,
     ).format(amount);
@@ -118,5 +118,69 @@ class Formatter {
     }
     final sum = ratings.reduce((a, b) => a + b);
     return (sum / ratings.length).toStringAsFixed(1);
+  }
+
+  // Notification Helpers
+  static String getUsernameFromNotification(
+    String message,
+    String? relatedUsername,
+  ) {
+    if (relatedUsername != null && relatedUsername.isNotEmpty) {
+      return relatedUsername.toLowerCase();
+    }
+
+    final parts = message.split(' ');
+    if (parts.isNotEmpty) {
+      return parts.first.toLowerCase();
+    }
+
+    return 'Unknown User';
+  }
+
+  static String getNotificationAction(String message) {
+    if (message.contains('liked your post')) {
+      return 'liked your post';
+    } else if (message.contains('liked your comment')) {
+      return 'liked your comment';
+    } else if (message.contains('commented on your post')) {
+      return 'commented:';
+    } else if (message.contains('replied to your comment')) {
+      return 'replied:';
+    } else if (message.contains('started following you')) {
+      return 'started following you';
+    } else if (message.contains('wants to follow you')) {
+      return 'wants to follow you';
+    } else if (message.contains('accepted your follow request')) {
+      return 'accepted your follow request';
+    }
+
+    return message;
+  }
+
+  static String? getPostImageFromMetadata(Map<String, dynamic>? metadata) {
+    if (metadata == null) return null;
+
+    final postMediaUrls = metadata['post_media_urls'];
+    if (postMediaUrls != null &&
+        postMediaUrls is List &&
+        postMediaUrls.isNotEmpty) {
+      return postMediaUrls[0] as String;
+    }
+
+    return null;
+  }
+
+  static String? getCommentPreviewFromMetadata(Map<String, dynamic>? metadata) {
+    if (metadata == null) return null;
+
+    final commentPreview = metadata['comment_preview'];
+    final replyPreview = metadata['reply_preview'];
+
+    final preview = commentPreview ?? replyPreview;
+    if (preview != null && preview is String && preview.isNotEmpty) {
+      return preview;
+    }
+
+    return null;
   }
 }

@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zuvo/common/shapes/circular_image.dart';
 import 'package:zuvo/ui/main/views/notis/controllers/inbox_controller.dart';
+import 'package:zuvo/ui/main/views/notis/models/notification_model.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:zuvo/utils/formatters/formatter.dart';
 
 class FollowsNotiWidget extends StatelessWidget {
-  const FollowsNotiWidget({super.key});
+  const FollowsNotiWidget({super.key, required this.notification});
+
+  final NotificationModel notification;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +26,9 @@ class FollowsNotiWidget extends StatelessWidget {
             child: Row(
               children: [
                 CustomCircularImage(
-                  image: ConstantImages.testUser1,
+                  image:
+                      notification.relatedUser?.profilePictureUrl ??
+                      ConstantImages.placeholderEmptyPost,
                   width: 40,
                   height: 40,
                   backgroundColor: Colors.transparent,
@@ -34,7 +40,10 @@ class FollowsNotiWidget extends StatelessWidget {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: 'kenkaneki',
+                          text: Formatter.getUsernameFromNotification(
+                            notification.message,
+                            notification.relatedUser?.username,
+                          ),
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w600,
@@ -46,7 +55,8 @@ class FollowsNotiWidget extends StatelessWidget {
                           ),
                         ),
                         TextSpan(
-                          text: ' started following you.',
+                          text:
+                              ' ${Formatter.getNotificationAction(notification.message)}',
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w500,
@@ -58,7 +68,8 @@ class FollowsNotiWidget extends StatelessWidget {
                           ),
                         ),
                         TextSpan(
-                          text: ' 2d',
+                          text:
+                              ' ${HelperFunctions.getTimeAgo(notification.createdAt)}',
                           style: TextStyle(
                             color: ConstantColors.darkerGrey,
                             fontSize: 11.5,
@@ -75,13 +86,16 @@ class FollowsNotiWidget extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           GestureDetector(
-            onTap: () => controller.toggleFollowUser('joewrdd'),
+            onTap:
+                () => controller.toggleFollowUser(
+                  notification.relatedUserId ?? '',
+                ),
             child: Container(
               width: 90,
               height: 30,
               decoration: BoxDecoration(
                 color:
-                    controller.isUserFollowed('joewrdd')
+                    controller.isUserFollowed(notification.relatedUserId ?? '')
                         ? (isDark
                             ? ConstantColors.darkerGrey.withValues(alpha: 0.3)
                             : ConstantColors.grey.withValues(alpha: 0.95))
@@ -92,12 +106,14 @@ class FollowsNotiWidget extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  controller.isUserFollowed('joewrdd')
+                  controller.isUserFollowed(notification.relatedUserId ?? '')
                       ? 'Following'
                       : 'Follow back',
                   style: TextStyle(
                     color:
-                        controller.isUserFollowed('joewrdd')
+                        controller.isUserFollowed(
+                              notification.relatedUserId ?? '',
+                            )
                             ? (isDark
                                 ? ConstantColors.light
                                 : ConstantColors.dark)

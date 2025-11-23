@@ -132,7 +132,7 @@ class PostRepository implements IPostRepository {
   }) async {
     try {
       final response = await _apiClient.post(
-        'posts/$postId/comments/',
+        'posts/$postId/comments',
         data: {
           'post_id': postId,
           'content': content,
@@ -154,7 +154,7 @@ class PostRepository implements IPostRepository {
   }) async {
     try {
       final response = await _apiClient.get(
-        'posts/$postId/comments/',
+        'posts/$postId/comments',
         queryParameters: {'skip': skip, 'limit': limit},
       );
       return response;
@@ -171,7 +171,7 @@ class PostRepository implements IPostRepository {
   }) async {
     try {
       final response = await _apiClient.put(
-        'posts/comments/$commentId/',
+        'posts/comments/$commentId',
         data: {'content': content},
       );
       return response;
@@ -184,7 +184,7 @@ class PostRepository implements IPostRepository {
   @override
   Future<Map<String, dynamic>> deleteComment(String commentId) async {
     try {
-      final response = await _apiClient.delete('posts/comments/$commentId/');
+      final response = await _apiClient.delete('posts/comments/$commentId');
       return response;
     } catch (e) {
       throw _handleError(e);

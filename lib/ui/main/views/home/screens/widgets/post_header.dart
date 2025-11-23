@@ -9,7 +9,7 @@ import 'package:zuvo/utils/helpers/helper.dart';
 
 class PostHeaderWidget extends StatelessWidget {
   final PostModel post;
-  
+
   const PostHeaderWidget({super.key, required this.post});
 
   @override
@@ -24,7 +24,9 @@ class PostHeaderWidget extends StatelessWidget {
           child: Row(
             children: [
               CustomCircularImage(
-                image: post.user?.profilePictureUrl ?? ConstantImages.mainUser,
+                image:
+                    post.user?.profilePictureUrl ??
+                    ConstantImages.placeholderEmptyPost,
                 width: 30,
                 height: 30,
                 backgroundColor: Colors.transparent,
@@ -47,7 +49,7 @@ class PostHeaderWidget extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (post.location != null) 
+                  if (post.location != null)
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,

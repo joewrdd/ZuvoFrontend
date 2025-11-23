@@ -97,7 +97,7 @@ class SearchedUserSocialInteractions extends StatelessWidget {
               imageUrl:
                   user.profilePictureUrl?.isNotEmpty == true
                       ? user.profilePictureUrl!
-                      : ConstantImages.testUser3,
+                      : ConstantImages.placeholderEmptyPost,
               width: 100,
               height: 100,
               borderRadius: 100,
