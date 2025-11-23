@@ -4,11 +4,16 @@ import 'package:zuvo/ui/main/views/comments/controllers/enhanced_comment_control
 import 'package:zuvo/ui/main/views/post/models/comment_model.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/rive_like_button.dart';
 import 'package:zuvo/utils/constants/colors.dart';
+import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 
 class ReplyCommentWidget extends StatelessWidget {
-  const ReplyCommentWidget({super.key, required this.reply, required this.controller});
+  const ReplyCommentWidget({
+    super.key,
+    required this.reply,
+    required this.controller,
+  });
 
   final CommentModel reply;
   final EnhancedCommentController controller;
@@ -28,7 +33,11 @@ class ReplyCommentWidget extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 25),
                   child: CustomCircularImage(
-                    image: reply.user?.profilePictureUrl ?? '',
+                    image:
+                        reply.user?.profilePictureUrl ??
+                        ConstantImages.placeholderEmptyPost,
+                    isNetworkImage: (reply.user?.profilePictureUrl ?? '')
+                        .startsWith('http'),
                     width: 26,
                     height: 26,
                     backgroundColor: Colors.transparent,

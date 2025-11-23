@@ -114,7 +114,6 @@ class SearchedUserPosts extends StatelessWidget {
                 controller.userPosts.length +
                 (controller.hasMorePosts.value ? 1 : 0),
             itemBuilder: (context, index) {
-              // Loading indicator for more posts
               if (index == controller.userPosts.length) {
                 return Container(
                   decoration: BoxDecoration(
@@ -158,50 +157,71 @@ class SearchedUserPosts extends StatelessWidget {
                       children: [
                         // Post Media
                         if (post.mediaUrls.isNotEmpty)
-                          Image.network(
-                            post.mediaUrls.first,
-                            fit: BoxFit.cover,
-                            loadingBuilder: (context, child, loadingProgress) {
-                              if (loadingProgress == null) return child;
-                              return Container(
-                                color:
-                                    isDark
-                                        ? ConstantColors.darkerGrey.withValues(
-                                          alpha: 0.25,
-                                        )
-                                        : ConstantColors.grey.withValues(
-                                          alpha: 0.75,
-                                        ),
-                                child: Center(
-                                  child: CircleDualDotsLoader(
-                                    dotColor: ConstantColors.primary,
-                                    size: 20,
-                                    color: ConstantColors.primary,
-                                    duration: 1000,
-                                  ),
-                                ),
+                          Builder(
+                            builder: (context) {
+                              final validUrl = HelperFunctions.getValidImageUrl(
+                                post.mediaUrls.first,
                               );
-                            },
-                            errorBuilder: (context, error, stackTrace) {
-                              return Container(
-                                color:
-                                    isDark
-                                        ? ConstantColors.darkerGrey.withValues(
-                                          alpha: 0.25,
-                                        )
-                                        : ConstantColors.grey.withValues(
-                                          alpha: 0.75,
-                                        ),
-                                child: Center(
+                              if (validUrl == null) {
+                                return Container(
+                                  color: ConstantColors.darkerGrey.withValues(
+                                    alpha: 0.3,
+                                  ),
                                   child: Icon(
-                                    Icons.error_outline,
+                                    Icons.image_not_supported_outlined,
+                                    color: ConstantColors.darkerGrey,
+                                    size: 40,
+                                  ),
+                                );
+                              }
+                              return Image.network(
+                                validUrl,
+                                fit: BoxFit.cover,
+                                loadingBuilder: (
+                                  context,
+                                  child,
+                                  loadingProgress,
+                                ) {
+                                  if (loadingProgress == null) return child;
+                                  return Container(
                                     color:
                                         isDark
                                             ? ConstantColors.darkerGrey
-                                            : ConstantColors.darkGrey,
-                                    size: 20,
-                                  ),
-                                ),
+                                                .withValues(alpha: 0.25)
+                                            : ConstantColors.grey.withValues(
+                                              alpha: 0.75,
+                                            ),
+                                    child: Center(
+                                      child: CircleDualDotsLoader(
+                                        dotColor: ConstantColors.primary,
+                                        size: 20,
+                                        color: ConstantColors.primary,
+                                        duration: 1000,
+                                      ),
+                                    ),
+                                  );
+                                },
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Container(
+                                    color:
+                                        isDark
+                                            ? ConstantColors.darkerGrey
+                                                .withValues(alpha: 0.25)
+                                            : ConstantColors.grey.withValues(
+                                              alpha: 0.75,
+                                            ),
+                                    child: Center(
+                                      child: Icon(
+                                        Icons.error_outline,
+                                        color:
+                                            isDark
+                                                ? ConstantColors.darkerGrey
+                                                : ConstantColors.darkGrey,
+                                        size: 20,
+                                      ),
+                                    ),
+                                  );
+                                },
                               );
                             },
                           )

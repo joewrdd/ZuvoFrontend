@@ -101,15 +101,19 @@ class CommentsScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               child: Row(
                 children: [
-                  CircleAvatar(
-                    radius: 18,
-                    backgroundImage:
-                        userController.currentUser?.profilePictureUrl != null
-                            ? NetworkImage(
-                              userController.currentUser!.profilePictureUrl!,
-                            )
+                  Builder(
+                    builder: (context) {
+                      final validUrl = HelperFunctions.getValidImageUrl(
+                        userController.currentUser?.profilePictureUrl,
+                      );
+                      return CircleAvatar(
+                        radius: 18,
+                        backgroundImage: validUrl != null
+                            ? NetworkImage(validUrl)
                             : AssetImage(ConstantImages.mainUser)
                                 as ImageProvider,
+                      );
+                    },
                   ),
                   const SizedBox(width: 12),
                   Expanded(

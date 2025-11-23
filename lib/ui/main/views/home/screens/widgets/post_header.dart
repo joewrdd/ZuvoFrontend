@@ -25,8 +25,15 @@ class PostHeaderWidget extends StatelessWidget {
             children: [
               CustomCircularImage(
                 image:
-                    post.user?.profilePictureUrl ??
+                    HelperFunctions.getValidImageUrl(
+                      post.user?.profilePictureUrl,
+                    ) ??
                     ConstantImages.placeholderEmptyPost,
+                isNetworkImage:
+                    HelperFunctions.getValidImageUrl(
+                      post.user?.profilePictureUrl,
+                    ) !=
+                    null,
                 width: 30,
                 height: 30,
                 backgroundColor: Colors.transparent,

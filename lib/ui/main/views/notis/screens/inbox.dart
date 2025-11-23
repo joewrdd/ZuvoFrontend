@@ -6,6 +6,7 @@ import 'package:micro_loaders/widgets/circle_dots_loader.dart';
 import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 import 'package:zuvo/common/buttons/tappable_button.dart';
 import 'package:zuvo/common/shapes/circular_image.dart';
+import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
 import 'package:zuvo/ui/main/views/notis/screens/widgets/likes_noti.dart';
 import 'package:zuvo/ui/main/views/notis/screens/widgets/follows_noti.dart';
 import 'package:zuvo/ui/main/views/notis/screens/widgets/comments_noti.dart';
@@ -22,6 +23,7 @@ class InboxScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final userController = AuthController.instance;
     final isDark = HelperFunctions.isDarkMode(context);
     final controller = Get.put(InboxController());
     return Scaffold(
@@ -41,7 +43,12 @@ class InboxScreen extends StatelessWidget {
           padding: const EdgeInsets.only(left: 12.5),
           child: Center(
             child: CustomCircularImage(
-              image: ConstantImages.mainUser,
+              image:
+                  userController.currentUser?.profilePictureUrl ??
+                  ConstantImages.placeholderEmptyPost,
+              isNetworkImage: (userController.currentUser?.profilePictureUrl ??
+                      '')
+                  .startsWith('http'),
               width: 33,
               height: 33,
               backgroundColor: Colors.transparent,

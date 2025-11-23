@@ -92,6 +92,9 @@ class AuthRepository implements IAuthRepository {
     String? bio,
     String? profilePictureUrl,
     bool? privateAccount,
+    String? website,
+    String? location,
+    DateTime? dateOfBirth,
   }) async {
     try {
       final Map<String, dynamic> data = {};
@@ -104,6 +107,11 @@ class AuthRepository implements IAuthRepository {
         data['profile_picture_url'] = profilePictureUrl;
       }
       if (privateAccount != null) data['private_account'] = privateAccount;
+      if (website != null) data['website'] = website;
+      if (location != null) data['location'] = location;
+      if (dateOfBirth != null) {
+        data['date_of_birth'] = dateOfBirth.toIso8601String();
+      }
 
       final response = await _apiClient.put('auth/update-profile', data: data);
       return response;
@@ -171,9 +179,7 @@ class AuthRepository implements IAuthRepository {
 
   // POST /auth/check-username
   @override
-  Future<Map<String, dynamic>> checkUsername({
-    required String username,
-  }) async {
+  Future<Map<String, dynamic>> checkUsername({required String username}) async {
     try {
       final request = CheckUsernameRequest(username: username);
       final response = await _apiClient.post(

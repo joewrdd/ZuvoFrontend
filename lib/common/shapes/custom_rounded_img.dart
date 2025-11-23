@@ -1,4 +1,7 @@
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
+import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -41,6 +44,58 @@ class CustomRoundedImg extends StatelessWidget {
   final double? iconSize;
   final Color? iconColor;
 
+  Widget _buildNetworkImage() {
+    final validUrl = HelperFunctions.getValidImageUrl(imageUrl);
+
+    if (validUrl == null) {
+      // Show error placeholder for invalid URLs
+      return Container(
+        color: Colors.grey[850],
+        child: Center(
+          child: Icon(
+            Icons.image_not_supported_outlined,
+            color: Colors.grey[600],
+            size: width != null ? width! * 0.3 : 30,
+          ),
+        ),
+      );
+    }
+
+    return Image(
+      image: NetworkImage(validUrl),
+      fit: fit,
+      errorBuilder: (context, error, stackTrace) {
+        return Container(
+          color: Colors.grey[850],
+          child: Center(
+            child: Icon(
+              Icons.image_not_supported_outlined,
+              color: Colors.grey[600],
+              size: width != null ? width! * 0.3 : 30,
+            ),
+          ),
+        );
+      },
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Container(
+          color: Colors.grey[850]!.withValues(alpha: 0.5),
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.all(6.0),
+              child: CircleDualDotsLoader(
+                dotColor: ConstantColors.primary,
+                size: 12.5,
+                color: ConstantColors.primary,
+                duration: 2000,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -67,40 +122,7 @@ class CustomRoundedImg extends StatelessWidget {
                       : isSvg
                       ? SvgPicture.asset(imageUrl, fit: fit ?? BoxFit.cover)
                       : isNetworkImage
-                      ? Image(
-                        image: NetworkImage(imageUrl),
-                        fit: fit,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            color: Colors.grey[850],
-                            child: Center(
-                              child: Icon(
-                                Icons.image_not_supported_outlined,
-                                color: Colors.grey[600],
-                                size: width != null ? width! * 0.3 : 30,
-                              ),
-                            ),
-                          );
-                        },
-                        loadingBuilder: (context, child, loadingProgress) {
-                          if (loadingProgress == null) return child;
-                          return Container(
-                            color: Colors.grey[850]!.withValues(alpha: 0.5),
-                            child: Center(
-                              child: CircularProgressIndicator(
-                                value:
-                                    loadingProgress.expectedTotalBytes != null
-                                        ? loadingProgress
-                                                .cumulativeBytesLoaded /
-                                            loadingProgress.expectedTotalBytes!
-                                        : null,
-                                color: Colors.white,
-                                strokeWidth: 2,
-                              ),
-                            ),
-                          );
-                        },
-                      )
+                      ? _buildNetworkImage()
                       : Image(
                         image: AssetImage(imageUrl) as ImageProvider,
                         fit: fit,

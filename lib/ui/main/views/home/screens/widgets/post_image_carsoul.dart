@@ -35,34 +35,51 @@ class PostImageCarousel extends StatelessWidget {
               itemBuilder: (context, index, realIndex) {
                 return SizedBox(
                   width: double.infinity,
-                  child: Image.network(
-                    post.mediaUrls[index],
-                    width: double.infinity,
-                    height: double.infinity,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        color:
-                            isDark
-                                ? ConstantColors.darkGrey
-                                : ConstantColors.lightGrey,
-                        child: const Icon(Icons.broken_image, size: 50),
+                  child: Builder(
+                    builder: (context) {
+                      final validUrl = HelperFunctions.getValidImageUrl(
+                        post.mediaUrls[index],
                       );
-                    },
-                    loadingBuilder: (context, child, loadingProgress) {
-                      if (loadingProgress == null) return child;
-                      return Container(
-                        color:
-                            isDark
-                                ? ConstantColors.darkGrey
-                                : ConstantColors.lightGrey,
-                        child: const Center(
-                          child: CircularProgressIndicator(
-                            color: ConstantColors.primary,
-                            strokeWidth: 2,
-                            strokeCap: StrokeCap.round,
+                      if (validUrl == null) {
+                        return Container(
+                          color: ConstantColors.darkGrey,
+                          child: const Icon(
+                            Icons.image_not_supported_outlined,
+                            color: ConstantColors.darkerGrey,
+                            size: 50,
                           ),
-                        ),
+                        );
+                      }
+                      return Image.network(
+                        validUrl,
+                        width: double.infinity,
+                        height: double.infinity,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            color:
+                                isDark
+                                    ? ConstantColors.darkGrey
+                                    : ConstantColors.lightGrey,
+                            child: const Icon(Icons.broken_image, size: 50),
+                          );
+                        },
+                        loadingBuilder: (context, child, loadingProgress) {
+                          if (loadingProgress == null) return child;
+                          return Container(
+                            color:
+                                isDark
+                                    ? ConstantColors.darkGrey
+                                    : ConstantColors.lightGrey,
+                            child: const Center(
+                              child: CircularProgressIndicator(
+                                color: ConstantColors.primary,
+                                strokeWidth: 2,
+                                strokeCap: StrokeCap.round,
+                              ),
+                            ),
+                          );
+                        },
                       );
                     },
                   ),

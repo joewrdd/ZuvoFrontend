@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../exceptions/format_exceptions.dart';
+import '../helpers/helper.dart';
 
 class Formatter {
   static String formatDate(DateTime? date) {
@@ -164,7 +165,8 @@ class Formatter {
     if (postMediaUrls != null &&
         postMediaUrls is List &&
         postMediaUrls.isNotEmpty) {
-      return postMediaUrls[0] as String;
+      final url = postMediaUrls[0] as String;
+      return HelperFunctions.getValidImageUrl(url);
     }
 
     return null;

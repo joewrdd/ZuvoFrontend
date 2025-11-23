@@ -87,16 +87,18 @@ class UserSocialInteractions extends StatelessWidget {
 
         return Row(
           children: [
-            CustomRoundedImg(
-              imageUrl:
-                  user?.profilePictureUrl?.isNotEmpty == true
-                      ? user!.profilePictureUrl!
-                      : ConstantImages.mainUser,
-              width: 100,
-              height: 100,
-              borderRadius: 100,
-              backgroundColor: Colors.transparent,
-              isNetworkImage: user?.profilePictureUrl?.isNotEmpty == true,
+            Builder(
+              builder: (context) {
+                final validUrl = HelperFunctions.getValidImageUrl(user?.profilePictureUrl);
+                return CustomRoundedImg(
+                  imageUrl: validUrl ?? ConstantImages.placeholderEmptyPost,
+                  width: 100,
+                  height: 100,
+                  borderRadius: 100,
+                  backgroundColor: Colors.transparent,
+                  isNetworkImage: validUrl != null,
+                );
+              },
             ),
             SizedBox(width: ConstantSizes.spaceBtwSections),
 

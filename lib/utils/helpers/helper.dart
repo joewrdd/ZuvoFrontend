@@ -205,6 +205,25 @@ class HelperFunctions {
     }
   }
 
+  //----- URL Validation Helper Methods -----
+  
+  /// Validates URL and returns null for invalid/demo URLs to prevent 404 errors
+  /// Accepts Firebase URLs and other valid image hosting URLs
+  /// Skips example.com, placeholder, localhost URLs (demo data)
+  static String? getValidImageUrl(String? url) {
+    if (url == null || url.trim().isEmpty) return null;
+    
+    // Skip invalid URLs (demo data) to prevent 404 errors
+    if (url.contains('example.com') || 
+        url.contains('placeholder') ||
+        url.contains('localhost') ||
+        (!url.startsWith('http://') && !url.startsWith('https://'))) {
+      return null;
+    }
+    
+    return url;
+  }
+
   //----- Avatar Helper Methods -----
 
   static const String _currentAvatarKey = 'current_avatar_path';

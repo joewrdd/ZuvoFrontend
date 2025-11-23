@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
 
 class CustomCircularImage extends StatefulWidget {
   const CustomCircularImage({
@@ -181,11 +183,15 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
           color: Colors.grey.withValues(alpha: 0.3),
           borderRadius: BorderRadius.circular(widget.circularRadius),
         ),
-        child: const Center(
-          child: SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(strokeWidth: 2),
+        child: Center(
+          child: Padding(
+            padding: EdgeInsets.all(6.0),
+            child: CircleDualDotsLoader(
+              dotColor: ConstantColors.primary,
+              size: 12.5,
+              color: ConstantColors.primary,
+              duration: 2000,
+            ),
           ),
         ),
       );
@@ -232,16 +238,46 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
         padding: EdgeInsets.all(widget.padding),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(widget.radius),
-          child: Image(
-            fit: widget.fit,
-            width: widget.imageWidth,
-            height: widget.imageHeight,
-            image:
-                widget.isNetworkImage
-                    ? NetworkImage(widget.image)
-                    : AssetImage(widget.image) as ImageProvider,
-            color: widget.overlayColor,
-          ),
+          child: widget.isNetworkImage
+              ? Builder(
+                builder: (context) {
+                  final validUrl = HelperFunctions.getValidImageUrl(widget.image);
+                  if (validUrl == null) {
+                    return Container(
+                      color: Colors.grey[600],
+                      child: Icon(
+                        Icons.image_not_supported_outlined,
+                        color: Colors.grey[400],
+                        size: widget.width * 0.4,
+                      ),
+                    );
+                  }
+                  return Image(
+                    fit: widget.fit,
+                    width: widget.imageWidth,
+                    height: widget.imageHeight,
+                    image: NetworkImage(validUrl),
+                    color: widget.overlayColor,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        color: Colors.grey[600],
+                        child: Icon(
+                          Icons.image_not_supported_outlined,
+                          color: Colors.grey[400],
+                          size: widget.width * 0.4,
+                        ),
+                      );
+                    },
+                  );
+                },
+              )
+              : Image(
+                fit: widget.fit,
+                width: widget.imageWidth,
+                height: widget.imageHeight,
+                image: AssetImage(widget.image) as ImageProvider,
+                color: widget.overlayColor,
+              ),
         ),
       ),
     );

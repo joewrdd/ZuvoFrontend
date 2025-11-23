@@ -29,6 +29,9 @@ class FollowsNotiWidget extends StatelessWidget {
                   image:
                       notification.relatedUser?.profilePictureUrl ??
                       ConstantImages.placeholderEmptyPost,
+                  isNetworkImage:
+                      (notification.relatedUser?.profilePictureUrl ?? '')
+                          .startsWith('http'),
                   width: 40,
                   height: 40,
                   backgroundColor: Colors.transparent,

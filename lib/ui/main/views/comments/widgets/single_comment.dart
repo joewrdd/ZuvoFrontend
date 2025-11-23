@@ -44,7 +44,11 @@ class SingleCommentWidget extends StatelessWidget {
                         image:
                             comment.user?.profilePictureUrl ??
                             userController.currentUser?.profilePictureUrl ??
-                            ConstantImages.mainUser,
+                            ConstantImages.placeholderEmptyPost,
+                        isNetworkImage: (comment.user?.profilePictureUrl ??
+                                userController.currentUser?.profilePictureUrl ??
+                                '')
+                            .startsWith('http'),
                         width: 30,
                         height: 30,
                         backgroundColor: Colors.transparent,

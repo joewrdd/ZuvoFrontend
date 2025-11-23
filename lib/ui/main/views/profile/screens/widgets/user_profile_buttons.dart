@@ -3,6 +3,7 @@ import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import '../../controllers/profile_controller.dart';
+import 'edit_profile_sheet.dart';
 
 class UserProfileButtons extends StatelessWidget {
   const UserProfileButtons({super.key});
@@ -22,7 +23,24 @@ class UserProfileButtons extends StatelessWidget {
           // Edit Profile Button
           Expanded(
             child: GestureDetector(
-              onTap: () => controller.editProfile(),
+              onTap:
+                  () => showModalBottomSheet(
+                    backgroundColor:
+                        isDark
+                            ? const Color.fromARGB(255, 25, 26, 28)
+                            : ConstantColors.light,
+                    isScrollControlled: true,
+                    showDragHandle: false,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    context: context,
+                    builder:
+                        (context) => SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.9,
+                          child: EditProfileSheet(),
+                        ),
+                  ),
               child: Container(
                 height: 40,
                 decoration: BoxDecoration(

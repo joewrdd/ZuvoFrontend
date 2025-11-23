@@ -24,6 +24,9 @@ abstract class IAuthRepository {
     String? bio,
     String? profilePictureUrl,
     bool? privateAccount,
+    String? website,
+    String? location,
+    DateTime? dateOfBirth,
   });
 
   Future<Map<String, dynamic>> getPublicProfile(String username);

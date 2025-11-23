@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:zuvo/utils/constants/colors.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
 
 class AssetsCircle extends StatelessWidget {
   const AssetsCircle({
@@ -39,14 +40,22 @@ class AssetsCircle extends StatelessWidget {
           borderRadius: BorderRadius.circular(circularRadius),
           child:
               image.isNotEmpty
-                  ? Image.network(
-                    image,
-                    width: width,
-                    height: height,
-                    fit: fit,
-                    errorBuilder:
-                        (context, error, stackTrace) =>
-                            Icon(Icons.error, color: ConstantColors.white),
+                  ? Builder(
+                    builder: (context) {
+                      final validUrl = HelperFunctions.getValidImageUrl(image);
+                      if (validUrl == null) {
+                        return Icon(Icons.image_not_supported_outlined, color: ConstantColors.white);
+                      }
+                      return Image.network(
+                        validUrl,
+                        width: width,
+                        height: height,
+                        fit: fit,
+                        errorBuilder:
+                            (context, error, stackTrace) =>
+                                Icon(Icons.error, color: ConstantColors.white),
+                      );
+                    },
                   )
                   : Icon(Icons.image, color: ConstantColors.white),
         ),
