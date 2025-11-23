@@ -29,10 +29,21 @@ class PostInfoHeader extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: () => Get.back(),
-              child: Icon(
-                LucideIcons.chevronLeft,
-                color: isDark ? Colors.white : Colors.black,
-                size: 28,
+              child: Container(
+                width: 35,
+                height: 35,
+                decoration: BoxDecoration(
+                  color:
+                      isDark
+                          ? ConstantColors.thirdly.withValues(alpha: 0.17)
+                          : ConstantColors.fourthDark.withValues(alpha: 0.37),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  LucideIcons.moveLeft,
+                  size: 15,
+                  color: ConstantColors.textWhite,
+                ),
               ),
             ),
             Expanded(

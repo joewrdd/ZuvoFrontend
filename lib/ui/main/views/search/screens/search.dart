@@ -15,18 +15,36 @@ class SearchScreen extends StatelessWidget {
 
   // TODO: Actual Images
   final List<String> sampleImages = const [
-    'https://images.unsplash.com/photo-1494790108755-2616c96ce29b?w=400',
-    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400',
-    'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400',
-    'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400',
-    'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=400',
-    'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=400',
-    'https://images.unsplash.com/photo-1566492031773-4f4e44671d66?w=400',
-    'https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400',
-    'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400',
-    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400',
-    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400',
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400',
+    'https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=400',
+    'https://images.unsplash.com/photo-1513581166391-887a96ddeafd?w=400',
+    'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400',
+    'https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?w=400',
+    'https://images.unsplash.com/photo-1503152394-c571994fd383?w=400',
+    'https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=400',
+    'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400',
+    'https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=400',
+    'https://images.unsplash.com/photo-1431274172761-fca41d930114?w=400',
+    'https://images.unsplash.com/photo-1548013146-72479768bada?w=400',
+    'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=400',
+    'https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=400',
+    'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400',
+    'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400',
+    'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=400',
+    'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400',
+    'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400',
+    'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=400',
+    'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=400',
+    'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400',
+    'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=400',
+    'https://images.unsplash.com/photo-1484399172022-72a90b12e3c1?w=400',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400',
+    'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=400',
+    'https://images.unsplash.com/photo-1505832018823-50331d70d237?w=400',
+    'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=400',
+    'https://images.unsplash.com/photo-1496372412473-e8548ffd82bc?w=400',
+    'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400',
+    'https://images.unsplash.com/photo-1476900543704-4312b78632f8?w=400',
+    'https://images.unsplash.com/photo-1482192505345-5655af888cc4?w=400',
   ];
 
   @override
@@ -189,7 +207,7 @@ class SearchScreen extends StatelessWidget {
           mainAxisSpacing: 1,
           childAspectRatio: 1,
         ),
-        itemCount: 30,
+        itemCount: sampleImages.length,
         itemBuilder: (context, index) {
           return GestureDetector(
             onTap: () {},
@@ -204,7 +222,7 @@ class SearchScreen extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(2),
                 child: Image.network(
-                  sampleImages[index % sampleImages.length],
+                  sampleImages[index],
                   fit: BoxFit.cover,
                   loadingBuilder: (context, child, loadingProgress) {
                     if (loadingProgress == null) return child;

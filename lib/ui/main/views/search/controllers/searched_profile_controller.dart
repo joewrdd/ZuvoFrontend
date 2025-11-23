@@ -56,6 +56,7 @@ class SearchedProfileController extends GetxController {
         _loadUserData(),
         _loadFollowStatus(),
         _loadUserPosts(),
+        _loadUserStats(),
       ]);
 
       LoggerHelper.info('User profile loaded successfully');
@@ -94,13 +95,6 @@ class SearchedProfileController extends GetxController {
       followStatus.value = statusString;
       isFollowing.value = isFollowingBool;
 
-      final counts = response['counts'];
-      if (counts != null) {
-        followersCount.value = counts['followers_count'] ?? 0;
-        followingCount.value = counts['following_count'] ?? 0;
-        postsCount.value = counts['posts_count'] ?? 0;
-      }
-
       LoggerHelper.info(
         'Follow status loaded: ${followStatus.value}, isFollowing: ${isFollowing.value}',
       );
@@ -108,6 +102,22 @@ class SearchedProfileController extends GetxController {
       LoggerHelper.error('Error loading follow status', e);
       followStatus.value = 'not_following';
       isFollowing.value = false;
+    }
+  }
+
+  Future<void> _loadUserStats() async {
+    try {
+      final response = await _userRepository.getUserStats(userId.value);
+
+      followersCount.value = response['followers_count'] ?? 0;
+      followingCount.value = response['following_count'] ?? 0;
+      postsCount.value = response['posts_count'] ?? 0;
+
+      LoggerHelper.info(
+        'User stats loaded: Posts: ${postsCount.value}, Followers: ${followersCount.value}, Following: ${followingCount.value}',
+      );
+    } catch (e) {
+      LoggerHelper.error('Error loading user stats', e);
     }
   }
 
@@ -174,19 +184,12 @@ class SearchedProfileController extends GetxController {
       followError.value = null;
 
       if (isFollowing.value || followStatus.value == 'pending') {
-        final response = await _followRepository.unfollowUser(userId.value);
+        await _followRepository.unfollowUser(userId.value);
 
         isFollowing.value = false;
         followStatus.value = 'not_following';
 
-        final counts = response['counts'];
-        if (counts != null) {
-          followersCount.value =
-              counts['followers_count'] ?? followersCount.value;
-          followingCount.value =
-              counts['following_count'] ?? followingCount.value;
-          postsCount.value = counts['posts_count'] ?? postsCount.value;
-        }
+        _loadUserStats();
 
         final currentUser = user.value;
         if (currentUser?.privateAccount == true) {
@@ -201,7 +204,6 @@ class SearchedProfileController extends GetxController {
 
           final action = response['action'];
           final status = response['status'];
-          final counts = response['counts'];
 
           String statusString = 'not_following';
           if (status == 'ACCEPTED') {
@@ -225,13 +227,8 @@ class SearchedProfileController extends GetxController {
             LoggerHelper.info('Follow request sent (private account)');
           }
 
-          if (counts != null) {
-            followersCount.value =
-                counts['followers_count'] ?? followersCount.value;
-            followingCount.value =
-                counts['following_count'] ?? followingCount.value;
-            postsCount.value = counts['posts_count'] ?? postsCount.value;
-          }
+          // Reload stats to get updated counts
+          _loadUserStats();
         } catch (followError) {
           final errorMessage = followError.toString().toLowerCase();
 
@@ -241,6 +238,7 @@ class SearchedProfileController extends GetxController {
             LoggerHelper.info('User is already being followed');
 
             _loadFollowStatus();
+            _loadUserStats();
 
             final currentUser = user.value;
             if (currentUser?.privateAccount == true) {
@@ -253,6 +251,7 @@ class SearchedProfileController extends GetxController {
             LoggerHelper.info('Follow request already pending');
 
             _loadFollowStatus();
+            _loadUserStats();
           } else {
             rethrow;
           }

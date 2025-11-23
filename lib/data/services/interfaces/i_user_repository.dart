@@ -26,4 +26,6 @@ abstract class IUserRepository {
   });
 
   Future<Map<String, dynamic>> getUserStatsOverview();
+
+  Future<Map<String, dynamic>> getUserStats(String userId);
 }

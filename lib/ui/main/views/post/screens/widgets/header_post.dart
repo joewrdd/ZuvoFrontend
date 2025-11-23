@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/routes/routes.dart';
 import 'package:zuvo/ui/main/views/post/controllers/post_creation_controller.dart';
 import 'package:zuvo/utils/constants/colors.dart';
@@ -32,10 +33,21 @@ class PostHeader extends StatelessWidget {
           children: [
             GestureDetector(
               onTap: () => Get.back(),
-              child: Icon(
-                Icons.close,
-                color: isDark ? Colors.white : Colors.black,
-                size: 28,
+              child: Container(
+                width: 35,
+                height: 35,
+                decoration: BoxDecoration(
+                  color:
+                      isDark
+                          ? ConstantColors.thirdly.withValues(alpha: 0.17)
+                          : ConstantColors.fourthDark.withValues(alpha: 0.37),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  LucideIcons.x,
+                  size: 15,
+                  color: ConstantColors.textWhite,
+                ),
               ),
             ),
             Text(
@@ -47,24 +59,28 @@ class PostHeader extends StatelessWidget {
                 fontFamily: 'SFProDisplay',
               ),
             ),
-            Obx(() => GestureDetector(
-              onTap: postController.selectedAssets.isNotEmpty
-                  ? () {
-                      Get.toNamed(CustomRoutes.postInfo);
-                    }
-                  : null,
-              child: Text(
-                'Next',
-                style: TextStyle(
-                  color: postController.selectedAssets.isNotEmpty
-                      ? ConstantColors.primary
-                      : ConstantColors.primary.withValues(alpha: 0.5),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  fontFamily: 'SFProDisplay',
+            Obx(
+              () => GestureDetector(
+                onTap:
+                    postController.selectedAssets.isNotEmpty
+                        ? () {
+                          Get.toNamed(CustomRoutes.postInfo);
+                        }
+                        : null,
+                child: Text(
+                  'Next',
+                  style: TextStyle(
+                    color:
+                        postController.selectedAssets.isNotEmpty
+                            ? ConstantColors.primary
+                            : ConstantColors.primary.withValues(alpha: 0.5),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: 'SFProDisplay',
+                  ),
                 ),
               ),
-            )),
+            ),
           ],
         ),
       ),

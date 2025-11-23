@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:zuvo/data/services/interfaces/i_user_repository.dart';
 import 'package:zuvo/data/services/interfaces/i_post_repository.dart';
-import 'package:zuvo/data/services/interfaces/i_follow_repository.dart';
 import 'package:zuvo/ui/main/views/auth/models/user_model.dart';
 import 'package:zuvo/ui/main/views/post/models/post_model.dart';
 import 'package:zuvo/utils/logging/logger.dart';
@@ -13,7 +12,6 @@ class ProfileController extends GetxController {
 
   final IUserRepository _userRepository = Get.find<IUserRepository>();
   final IPostRepository _postRepository = Get.find<IPostRepository>();
-  final IFollowRepository _followRepository = Get.find<IFollowRepository>();
 
   final Rx<UserModel?> user = Rx<UserModel?>(null);
 
@@ -77,16 +75,13 @@ class ProfileController extends GetxController {
       final currentUser = authController.currentUser;
 
       if (currentUser != null) {
-        final response = await _followRepository.getFollowStatus(
-          currentUser.id,
-        );
-
-        final counts = response['counts'];
-        if (counts != null) {
-          followersCount.value = counts['followers_count'] ?? 0;
-          followingCount.value = counts['following_count'] ?? 0;
-          postsCount.value = counts['posts_count'] ?? 0;
-        }
+        final response = await _userRepository.getUserStats(currentUser.id);
+        
+        followersCount.value = response['followers_count'] ?? 0;
+        followingCount.value = response['following_count'] ?? 0;
+        postsCount.value = response['posts_count'] ?? 0;
+        
+        LoggerHelper.info('User stats loaded: Posts: ${postsCount.value}, Followers: ${followersCount.value}, Following: ${followingCount.value}');
       }
     } catch (e) {
       LoggerHelper.error('Error loading user counts', e);

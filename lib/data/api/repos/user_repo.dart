@@ -110,6 +110,17 @@ class UserRepository implements IUserRepository {
     }
   }
 
+  // GET /users/{user_id}/stats
+  @override
+  Future<Map<String, dynamic>> getUserStats(String userId) async {
+    try {
+      final response = await _apiClient.get('users/$userId/stats');
+      return response;
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
   Exception _handleError(dynamic error) {
     if (error is AppException) {
       return error;
