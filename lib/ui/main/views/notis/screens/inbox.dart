@@ -208,9 +208,15 @@ class InboxScreen extends StatelessWidget {
                     const SizedBox(height: ConstantSizes.spaceBtwItems + 5),
             itemBuilder: (context, index) {
               if (index == controller.notifications.length) {
-                // Load more indicator
                 return controller.isLoadingMore
-                    ? const Center(child: CircularProgressIndicator())
+                    ? const Center(
+                      child: CircleDualDotsLoader(
+                        dotColor: ConstantColors.primary,
+                        size: 12,
+                        color: ConstantColors.primary,
+                        duration: 2000,
+                      ),
+                    )
                     : InkWell(
                       onTap: controller.loadMoreNotifications,
                       child: Container(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
@@ -313,11 +314,11 @@ class ChatScreen extends StatelessWidget {
                             child: const SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  ConstantColors.primary,
-                                ),
+                              child: CircleDualDotsLoader(
+                                dotColor: ConstantColors.primary,
+                                size: 12,
+                                color: ConstantColors.primary,
+                                duration: 2000,
                               ),
                             ),
                           ),

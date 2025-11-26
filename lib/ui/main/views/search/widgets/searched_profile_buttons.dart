@@ -4,6 +4,7 @@ import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import '../controllers/searched_profile_controller.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 
 class SearchedProfileButtons extends StatelessWidget {
   const SearchedProfileButtons({super.key});
@@ -67,11 +68,11 @@ class SearchedProfileButtons extends StatelessWidget {
                             ? SizedBox(
                               width: 16,
                               height: 16,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  textColor,
-                                ),
+                              child: CircleDualDotsLoader(
+                                dotColor: ConstantColors.primary,
+                                size: 12,
+                                color: ConstantColors.primary,
+                                duration: 2000,
                               ),
                             )
                             : Text(

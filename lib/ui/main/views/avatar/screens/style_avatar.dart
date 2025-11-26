@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
@@ -154,66 +155,82 @@ class StyleAvatarScreen extends StatelessWidget {
           ),
           actions: [
             GetX<AvatarCoreController>(
-              builder: (coreController) =>
-                  !coreController.isShopMode
-                      ? GetX<AvatarEditController>(
-                          builder: (editController) => Padding(
-                            padding: const EdgeInsets.only(right: 12),
-                            child: GestureDetector(
-                              onTap: editController.hasChanges && !editController.isSaving
-                                  ? () => _handleSave(editController)
-                                  : null,
-                              child: Container(
-                                width: editController.isSaving ? 80 : 50,
-                                height: 36,
-                                decoration: BoxDecoration(
-                                  color: editController.hasChanges
-                                      ? ConstantColors.primary
-                                      : ConstantColors.primary.withValues(alpha: 0.5),
-                                  borderRadius: BorderRadius.circular(25),
-                                ),
-                                child: Center(
-                                  child: editController.isSaving
-                                      ? Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: const [
-                                            SizedBox(
-                                              width: 12,
-                                              height: 12,
-                                              child: CircularProgressIndicator(
-                                                strokeWidth: 2,
-                                                valueColor: AlwaysStoppedAnimation<Color>(
-                                                  ConstantColors.white,
+              builder:
+                  (coreController) =>
+                      !coreController.isShopMode
+                          ? GetX<AvatarEditController>(
+                            builder:
+                                (editController) => Padding(
+                                  padding: const EdgeInsets.only(right: 12),
+                                  child: GestureDetector(
+                                    onTap:
+                                        editController.hasChanges &&
+                                                !editController.isSaving
+                                            ? () => _handleSave(editController)
+                                            : null,
+                                    child: Container(
+                                      width: editController.isSaving ? 80 : 50,
+                                      height: 36,
+                                      decoration: BoxDecoration(
+                                        color:
+                                            editController.hasChanges
+                                                ? ConstantColors.primary
+                                                : ConstantColors.primary
+                                                    .withValues(alpha: 0.5),
+                                        borderRadius: BorderRadius.circular(25),
+                                      ),
+                                      child: Center(
+                                        child:
+                                            editController.isSaving
+                                                ? Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: const [
+                                                    SizedBox(
+                                                      width: 12,
+                                                      height: 12,
+                                                      child:
+                                                          CircleDualDotsLoader(
+                                                            dotColor:
+                                                                ConstantColors
+                                                                    .primary,
+                                                            size: 12,
+                                                            color:
+                                                                ConstantColors
+                                                                    .primary,
+                                                            duration: 2000,
+                                                          ),
+                                                    ),
+                                                    SizedBox(width: 6),
+                                                    Text(
+                                                      'Saving',
+                                                      style: TextStyle(
+                                                        fontSize: 11,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color:
+                                                            ConstantColors
+                                                                .white,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                )
+                                                : Text(
+                                                  'Save',
+                                                  style: TextStyle(
+                                                    fontSize: 12.9,
+                                                    fontWeight: FontWeight.bold,
+                                                    fontFamily: 'SFProDisplay',
+                                                    color: ConstantColors.white,
+                                                    height: 0.8,
+                                                  ),
                                                 ),
-                                              ),
-                                            ),
-                                            SizedBox(width: 6),
-                                            Text(
-                                              'Saving',
-                                              style: TextStyle(
-                                                fontSize: 11,
-                                                fontWeight: FontWeight.bold,
-                                                color: ConstantColors.white,
-                                              ),
-                                            ),
-                                          ],
-                                        )
-                                      : Text(
-                                          'Save',
-                                          style: TextStyle(
-                                            fontSize: 12.9,
-                                            fontWeight: FontWeight.bold,
-                                            fontFamily: 'SFProDisplay',
-                                            color: ConstantColors.white,
-                                            height: 0.8,
-                                          ),
-                                        ),
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
-                          ),
-                        )
-                      : const SizedBox.shrink(),
+                          )
+                          : const SizedBox.shrink(),
             ),
           ],
         ),
@@ -231,7 +248,6 @@ class StyleAvatarScreen extends StatelessWidget {
 
   void _handleSave(AvatarEditController editController) async {
     final success = await editController.saveAvatarChanges();
-    if (success) {
-    }
+    if (success) {}
   }
 }

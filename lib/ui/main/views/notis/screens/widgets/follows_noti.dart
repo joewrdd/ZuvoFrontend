@@ -8,6 +8,7 @@ import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/utils/formatters/formatter.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 
 class FollowsNotiWidget extends StatelessWidget {
   const FollowsNotiWidget({super.key, required this.notification});
@@ -123,16 +124,11 @@ class FollowsNotiWidget extends StatelessWidget {
                         ? SizedBox(
                           width: 16,
                           height: 16,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color:
-                                controller.isUserFollowed(
-                                      notification.relatedUserId ?? '',
-                                    )
-                                    ? (isDark
-                                        ? ConstantColors.light
-                                        : ConstantColors.dark)
-                                    : ConstantColors.textWhite,
+                          child: CircleDualDotsLoader(
+                            dotColor: ConstantColors.primary,
+                            size: 12,
+                            color: ConstantColors.primary,
+                            duration: 2000,
                           ),
                         )
                         : Text(

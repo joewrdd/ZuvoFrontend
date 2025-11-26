@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 
 class TappableContainerAnimated extends StatelessWidget {
   const TappableContainerAnimated({
@@ -53,11 +54,11 @@ class TappableContainerAnimated extends StatelessWidget {
                       ? SizedBox(
                         width: 20,
                         height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.5,
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            loadingColor ?? ConstantColors.textWhite,
-                          ),
+                        child: CircleDualDotsLoader(
+                          dotColor: ConstantColors.primary,
+                          size: 12,
+                          color: ConstantColors.primary,
+                          duration: 2000,
                         ),
                       )
                       : Text(

@@ -7,6 +7,7 @@ import 'package:zuvo/ui/main/views/avatar/screens/widgets/avatar_display_contain
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 
 class AvatarBuyDetailsScreen extends StatelessWidget {
   final AvatarModel avatar;
@@ -85,7 +86,14 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
   }
 
   Widget _buildLoadingState() {
-    return const Center(child: CircularProgressIndicator());
+    return const Center(
+      child: CircleDualDotsLoader(
+        dotColor: ConstantColors.primary,
+        size: 60,
+        color: ConstantColors.primary,
+        duration: 2000,
+      ),
+    );
   }
 
   Widget _buildAvatarPreview(BuildContext context, bool isDark) {
@@ -361,9 +369,11 @@ class AvatarBuyDetailsScreen extends StatelessWidget {
                 ? const SizedBox(
                   height: 24,
                   width: 24,
-                  child: CircularProgressIndicator(
-                    color: Colors.white,
-                    strokeWidth: 2,
+                  child: CircleDualDotsLoader(
+                    dotColor: ConstantColors.primary,
+                    size: 12,
+                    color: ConstantColors.primary,
+                    duration: 2000,
                   ),
                 )
                 : Row(

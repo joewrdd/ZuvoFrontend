@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/common/styles/mock/divider.dart';
 import 'package:zuvo/ui/main/views/post/controllers/post_creation_controller.dart';
@@ -222,12 +223,11 @@ class PostInfoScreen extends StatelessWidget {
                                     SizedBox(
                                       height: 16,
                                       width: 16,
-                                      child: CircularProgressIndicator(
-                                        valueColor:
-                                            AlwaysStoppedAnimation<Color>(
-                                              ConstantColors.primary,
-                                            ),
-                                        strokeWidth: 2,
+                                      child: CircleDualDotsLoader(
+                                        dotColor: ConstantColors.primary,
+                                        size: 12,
+                                        color: ConstantColors.primary,
+                                        duration: 2000,
                                       ),
                                     ),
                                     const SizedBox(width: 12),
@@ -299,11 +299,11 @@ class PostInfoScreen extends StatelessWidget {
                           ? SizedBox(
                             height: 20,
                             width: 20,
-                            child: CircularProgressIndicator(
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                ConstantColors.white,
-                              ),
-                              strokeWidth: 2,
+                            child: CircleDualDotsLoader(
+                              dotColor: ConstantColors.primary,
+                              size: 12,
+                              color: ConstantColors.primary,
+                              duration: 2000,
                             ),
                           )
                           : Text(

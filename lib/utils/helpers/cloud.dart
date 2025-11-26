@@ -1,11 +1,20 @@
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
+import 'package:zuvo/utils/constants/colors.dart';
 
 class CloudHelperFunctions {
   static Widget? checkSingleRecordState<T>(AsyncSnapshot<T> snapshot) {
     if (snapshot.connectionState == ConnectionState.waiting) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(
+        child: CircleDualDotsLoader(
+          dotColor: ConstantColors.primary,
+          size: 12,
+          color: ConstantColors.primary,
+          duration: 2000,
+        ),
+      );
     }
 
     if (!snapshot.hasData || snapshot.data == null) {
@@ -27,7 +36,14 @@ class CloudHelperFunctions {
   }) {
     if (snapshot.connectionState == ConnectionState.waiting) {
       if (loader != null) return loader;
-      return const Center(child: CircularProgressIndicator());
+      return Center(
+        child: CircleDualDotsLoader(
+          dotColor: ConstantColors.primary,
+          size: 12,
+          color: ConstantColors.primary,
+          duration: 2000,
+        ),
+      );
     }
 
     if (!snapshot.hasData || snapshot.data == null || snapshot.data!.isEmpty) {

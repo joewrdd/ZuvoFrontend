@@ -8,6 +8,7 @@ import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 
 class CreateUsernameScreen extends StatelessWidget {
   const CreateUsernameScreen({super.key});
@@ -108,11 +109,11 @@ class CreateUsernameScreen extends StatelessWidget {
                                   SizedBox(
                                     width: 12,
                                     height: 12,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 1.5,
-                                      valueColor: AlwaysStoppedAnimation(
-                                        ConstantColors.primary,
-                                      ),
+                                    child: CircleDualDotsLoader(
+                                      dotColor: ConstantColors.primary,
+                                      size: 12,
+                                      color: ConstantColors.primary,
+                                      duration: 2000,
                                     ),
                                   ),
                                   const SizedBox(width: 8),

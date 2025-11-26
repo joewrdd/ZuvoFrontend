@@ -9,6 +9,7 @@ import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 
 class EditAvatar extends StatelessWidget {
   const EditAvatar({super.key});
@@ -110,7 +111,14 @@ class EditAvatar extends StatelessWidget {
           color: Colors.grey.withValues(alpha: 0.3),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: const Center(child: CircularProgressIndicator()),
+        child: const Center(
+          child: CircleDualDotsLoader(
+            dotColor: ConstantColors.primary,
+            size: 60,
+            color: ConstantColors.primary,
+            duration: 2000,
+          ),
+        ),
       );
     }
 
