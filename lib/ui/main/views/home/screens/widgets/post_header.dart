@@ -16,79 +16,89 @@ class PostHeaderWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 3),
-          child: Row(
-            children: [
-              CustomCircularImage(
-                image:
-                    HelperFunctions.getValidImageUrl(
-                      post.user?.profilePictureUrl,
-                    ) ??
-                    ConstantImages.placeholderEmptyPost,
-                isNetworkImage:
-                    HelperFunctions.getValidImageUrl(
-                      post.user?.profilePictureUrl,
-                    ) !=
-                    null,
-                width: 30,
-                height: 30,
-                backgroundColor: Colors.transparent,
-                padding: 0,
-              ),
-              const SizedBox(width: ConstantSizes.spaceBtwItemsSmall / 2),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(left: 2),
-                    child: Text(
-                      post.user?.username ?? 'Unknown User',
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: 'SFProDisplay',
-                        color:
-                            isDark ? ConstantColors.light : ConstantColors.dark,
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(left: 3),
+            child: Row(
+              children: [
+                CustomCircularImage(
+                  image:
+                      HelperFunctions.getValidImageUrl(
+                        post.user?.profilePictureUrl,
+                      ) ??
+                      ConstantImages.placeholderEmptyPost,
+                  isNetworkImage:
+                      HelperFunctions.getValidImageUrl(
+                        post.user?.profilePictureUrl,
+                      ) !=
+                      null,
+                  width: 30,
+                  height: 30,
+                  backgroundColor: Colors.transparent,
+                  padding: 0,
+                ),
+                const SizedBox(width: ConstantSizes.spaceBtwItemsSmall / 2),
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 2),
+                        child: SizedBox(
+                          width: 120,
+                          child: Text(
+                            post.user?.username ?? 'Unknown User',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: 'SFProDisplay',
+                              color:
+                                  isDark
+                                      ? ConstantColors.light
+                                      : ConstantColors.dark,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                       ),
-                    ),
+                      if (post.location != null)
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.location_on_outlined,
+                              size: 9.5,
+                              color:
+                                  isDark
+                                      ? ConstantColors.fourthLight
+                                      : ConstantColors.fourthDark,
+                            ),
+                            const SizedBox(width: 2),
+                            SizedBox(
+                              width: 200,
+                              child: Text(
+                                post.location!,
+                                style: TextStyle(
+                                  fontSize: 9.5,
+                                  fontWeight: FontWeight.w300,
+                                  color:
+                                      isDark
+                                          ? ConstantColors.fourthLight
+                                          : ConstantColors.fourthDark,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
                   ),
-                  if (post.location != null)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: Icon(
-                            Icons.location_on_outlined,
-                            size: 9.5,
-                            color:
-                                isDark
-                                    ? ConstantColors.fourthLight
-                                    : ConstantColors.fourthDark,
-                          ),
-                        ),
-                        const SizedBox(width: 2),
-                        Text(
-                          post.location!,
-                          style: TextStyle(
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w300,
-                            color:
-                                isDark
-                                    ? ConstantColors.fourthLight
-                                    : ConstantColors.fourthDark,
-                          ),
-                        ),
-                      ],
-                    ),
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
         ),
         Padding(

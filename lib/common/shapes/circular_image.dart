@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
@@ -5,6 +6,7 @@ import 'package:micro_loaders/widgets/dual_dot_loader.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:zuvo/utils/shimmers/shimmer.dart';
 
 class CustomCircularImage extends StatefulWidget {
   const CustomCircularImage({
@@ -238,46 +240,52 @@ class _CustomCircularImageState extends State<CustomCircularImage> {
         padding: EdgeInsets.all(widget.padding),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(widget.radius),
-          child: widget.isNetworkImage
-              ? Builder(
-                builder: (context) {
-                  final validUrl = HelperFunctions.getValidImageUrl(widget.image);
-                  if (validUrl == null) {
-                    return Container(
-                      color: Colors.grey[600],
-                      child: Icon(
-                        Icons.image_not_supported_outlined,
-                        color: Colors.grey[400],
-                        size: widget.width * 0.4,
-                      ),
-                    );
-                  }
-                  return Image(
+          child:
+              widget.isNetworkImage
+                  ? Builder(
+                    builder: (context) {
+                      final validUrl = HelperFunctions.getValidImageUrl(
+                        widget.image,
+                      );
+                      if (validUrl == null) {
+                        return Container(
+                          color: Colors.grey[600],
+                          child: Icon(
+                            Icons.image_not_supported_outlined,
+                            color: Colors.grey[400],
+                            size: widget.width * 0.4,
+                          ),
+                        );
+                      }
+                      return CachedNetworkImage(
+                        imageUrl: validUrl,
+                        fit: widget.fit ?? BoxFit.cover,
+                        width: widget.imageWidth,
+                        height: widget.imageHeight,
+                        color: widget.overlayColor,
+                        placeholder:
+                            (context, url) => CircularShimmerEffect(
+                              radius: (widget.width - widget.padding * 2) / 2,
+                            ),
+                        errorWidget:
+                            (context, url, error) => Container(
+                              color: Colors.grey[600],
+                              child: Icon(
+                                Icons.image_not_supported_outlined,
+                                color: Colors.grey[400],
+                                size: widget.width * 0.4,
+                              ),
+                            ),
+                      );
+                    },
+                  )
+                  : Image(
                     fit: widget.fit,
                     width: widget.imageWidth,
                     height: widget.imageHeight,
-                    image: NetworkImage(validUrl),
+                    image: AssetImage(widget.image) as ImageProvider,
                     color: widget.overlayColor,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        color: Colors.grey[600],
-                        child: Icon(
-                          Icons.image_not_supported_outlined,
-                          color: Colors.grey[400],
-                          size: widget.width * 0.4,
-                        ),
-                      );
-                    },
-                  );
-                },
-              )
-              : Image(
-                fit: widget.fit,
-                width: widget.imageWidth,
-                height: widget.imageHeight,
-                image: AssetImage(widget.image) as ImageProvider,
-                color: widget.overlayColor,
-              ),
+                  ),
         ),
       ),
     );

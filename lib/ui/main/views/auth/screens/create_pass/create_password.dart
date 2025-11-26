@@ -145,14 +145,17 @@ class CreatePasswordScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: ConstantSizes.spaceBtwSections * 11),
+            const SizedBox(height: ConstantSizes.spaceBtwSections * 10),
             Center(
               child: Obx(
-                () => TappableContainerAnimated(
-                  title: authController.isRegistering ? '' : 'Join Zuvo',
-                  onTap: authController.completeRegistration,
-                  icon: Icons.abc,
-                  isLoading: authController.isRegistering,
+                () => Padding(
+                  padding: const EdgeInsets.only(left: 5.0, right: 5.0),
+                  child: TappableContainerAnimated(
+                    title: authController.isRegistering ? '' : 'Join Zuvo',
+                    onTap: authController.completeRegistration,
+                    icon: Icons.abc,
+                    isLoading: authController.isRegistering,
+                  ),
                 ),
               ),
             ),

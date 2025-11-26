@@ -36,6 +36,36 @@ class CustomShimmerEffect extends StatelessWidget {
   }
 }
 
+class CircularShimmerEffect extends StatelessWidget {
+  const CircularShimmerEffect({
+    super.key,
+    required this.radius,
+    this.color,
+  });
+
+  final double radius;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = HelperFunctions.isDarkMode(context);
+    return Shimmer.fromColors(
+      baseColor: dark ? Colors.grey[850]! : Colors.grey[300]!,
+      highlightColor: dark ? Colors.grey[700]! : Colors.grey[100]!,
+      child: Container(
+        width: radius * 2,
+        height: radius * 2,
+        decoration: BoxDecoration(
+          color:
+              color ??
+              (dark ? ConstantColors.darkerGrey : ConstantColors.white),
+          shape: BoxShape.circle,
+        ),
+      ),
+    );
+  }
+}
+
 class AvatarDisplayContainerShimmer extends StatelessWidget {
   const AvatarDisplayContainerShimmer({
     super.key,

@@ -16,6 +16,7 @@ class SearchedProfileController extends GetxController {
 
   final Rx<UserModel?> user = Rx<UserModel?>(null);
   final RxString userId = ''.obs;
+  final RxString username = ''.obs;
 
   final RxBool isFollowing = false.obs;
   final RxBool isFollowLoading = false.obs;
@@ -39,9 +40,14 @@ class SearchedProfileController extends GetxController {
   void onInit() {
     super.onInit();
     final String? userIdParam = Get.parameters['userId'];
+    final String? usernameParam = Get.parameters['username'];
+
     if (userIdParam != null) {
       userId.value = userIdParam;
       loadUserProfile();
+    } else if (usernameParam != null) {
+      username.value = usernameParam;
+      loadUserProfileByUsername();
     }
   }
 
@@ -68,12 +74,49 @@ class SearchedProfileController extends GetxController {
     }
   }
 
+  Future<void> loadUserProfileByUsername() async {
+    if (username.value.isEmpty) return;
+
+    try {
+      isLoading.value = true;
+      error.value = null;
+
+      await _loadUserDataByUsername();
+
+      if (userId.value.isNotEmpty) {
+        await Future.wait([
+          _loadFollowStatus(),
+          _loadUserPosts(),
+          _loadUserStats(),
+        ]);
+      }
+
+      LoggerHelper.info('User profile loaded successfully by username');
+    } catch (e) {
+      error.value = 'Failed to load user profile';
+      LoggerHelper.error('Error loading user profile by username', e);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   Future<void> _loadUserData() async {
     try {
       final response = await _userRepository.getUserById(userId.value);
       user.value = UserModel.fromJson(response);
     } catch (e) {
       LoggerHelper.error('Error loading user data', e);
+      rethrow;
+    }
+  }
+
+  Future<void> _loadUserDataByUsername() async {
+    try {
+      final response = await _userRepository.getUserByUsername(username.value);
+      user.value = UserModel.fromJson(response);
+      userId.value = user.value!.id;
+    } catch (e) {
+      LoggerHelper.error('Error loading user data by username', e);
       rethrow;
     }
   }
@@ -336,9 +379,15 @@ class SearchedProfileController extends GetxController {
     loadUserProfile();
   }
 
+  void initializeWithUsername(String usernameParam) {
+    username.value = usernameParam;
+    loadUserProfileByUsername();
+  }
+
   void clearData() {
     user.value = null;
     userId.value = '';
+    username.value = '';
     userPosts.clear();
     isFollowing.value = false;
     followStatus.value = 'not_following';

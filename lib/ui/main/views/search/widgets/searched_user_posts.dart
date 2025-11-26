@@ -6,6 +6,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import '../controllers/searched_profile_controller.dart';
+import '../screens/searched_post_detail_view.dart';
 
 class SearchedUserPosts extends StatelessWidget {
   const SearchedUserPosts({super.key});
@@ -138,9 +139,15 @@ class SearchedUserPosts extends StatelessWidget {
 
               return GestureDetector(
                 onTap: () {
-                  // TODO:
-                  // Navigate to post detail
-                  // Get.toNamed('/post/${post.id}');
+                  Get.to(
+                    () => SearchedPostDetailView(
+                      post: post,
+                      heroTag: 'searched_post_${post.id}',
+                      username: controller.user.value?.username,
+                    ),
+                    transition: Transition.rightToLeft,
+                    duration: const Duration(milliseconds: 300),
+                  );
                 },
                 child: Container(
                   decoration: BoxDecoration(

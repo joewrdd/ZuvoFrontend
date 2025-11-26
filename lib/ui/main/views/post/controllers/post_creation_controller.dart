@@ -14,6 +14,7 @@ import 'package:zuvo/utils/logging/logger.dart';
 import 'package:zuvo/utils/local_storage/storage.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/ui/main/views/post/screens/widgets/future_widgets.dart';
+import 'package:zuvo/ui/main/views/profile/controllers/profile_controller.dart';
 
 class PostCreationController extends GetxController {
   static PostCreationController get instance => Get.find();
@@ -533,8 +534,17 @@ class PostCreationController extends GetxController {
     // Save To Local Cache If Needed
     _savePostToCache(post);
 
-    // Notify Other Controllers About New Post
-    // I Can See Using GetX's Reactive Pattern or Event Bus Here
+    // Notify ProfileController About New Post
+    try {
+      if (Get.isRegistered<ProfileController>()) {
+        final profileController = Get.find<ProfileController>();
+        profileController.addNewPost(post);
+        LoggerHelper.info('ProfileController notified of new post');
+      }
+    } catch (e) {
+      LoggerHelper.error('Error notifying ProfileController', e);
+    }
+
     LoggerHelper.info('Post created successfully: ${post.id}');
   }
 

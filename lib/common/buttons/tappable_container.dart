@@ -31,49 +31,46 @@ class TappableContainerAnimated extends StatelessWidget {
         () => AnimatedScale(
           scale: controller.isPressed.value ? 0.98 : 1.0,
           duration: const Duration(milliseconds: 150),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 415,
-                height: 42,
-                alignment: Alignment.center,
-                padding: EdgeInsets.symmetric(
-                  horizontal: ConstantSizes.defaultSpace,
-                ),
-                decoration: BoxDecoration(
-                  color: isLoading 
+          child: Container(
+            width: double.infinity,
+            height: 42,
+            alignment: Alignment.center,
+            padding: EdgeInsets.symmetric(
+              horizontal: ConstantSizes.defaultSpace,
+            ),
+            decoration: BoxDecoration(
+              color:
+                  isLoading
                       ? ConstantColors.primary.withValues(alpha: 0.6)
                       : ConstantColors.primary.withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(
-                    ConstantSizes.borderRadiusLg + 10,
-                  ),
-                ),
-                child: Center(
-                  child: isLoading
+              borderRadius: BorderRadius.circular(
+                ConstantSizes.borderRadiusLg + 10,
+              ),
+            ),
+            child: Center(
+              child:
+                  isLoading
                       ? SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2.5,
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              loadingColor ?? ConstantColors.textWhite,
-                            ),
-                          ),
-                        )
-                      : Text(
-                          title,
-                          style: TextStyle(
-                            color: ConstantColors.textWhite,
-                            fontFamily: 'SFProDisplay',
-                            letterSpacing: -0.25,
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.5,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            loadingColor ?? ConstantColors.textWhite,
                           ),
                         ),
-                ),
-              ),
-            ],
+                      )
+                      : Text(
+                        title,
+                        style: TextStyle(
+                          color: ConstantColors.textWhite,
+                          fontFamily: 'SFProDisplay',
+                          letterSpacing: -0.25,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+            ),
           ),
         ),
       ),

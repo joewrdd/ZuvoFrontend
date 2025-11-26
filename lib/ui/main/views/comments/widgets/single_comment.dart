@@ -9,7 +9,6 @@ import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
-import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
 
 class SingleCommentWidget extends StatelessWidget {
   const SingleCommentWidget({
@@ -24,7 +23,6 @@ class SingleCommentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
-    final userController = AuthController.instance;
     return Column(
       children: [
         Padding(
@@ -43,11 +41,8 @@ class SingleCommentWidget extends StatelessWidget {
                       child: CustomCircularImage(
                         image:
                             comment.user?.profilePictureUrl ??
-                            userController.currentUser?.profilePictureUrl ??
                             ConstantImages.placeholderEmptyPost,
-                        isNetworkImage: (comment.user?.profilePictureUrl ??
-                                userController.currentUser?.profilePictureUrl ??
-                                '')
+                        isNetworkImage: (comment.user?.profilePictureUrl ?? '')
                             .startsWith('http'),
                         width: 30,
                         height: 30,

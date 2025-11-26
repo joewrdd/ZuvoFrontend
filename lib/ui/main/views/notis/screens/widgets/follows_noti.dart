@@ -27,11 +27,15 @@ class FollowsNotiWidget extends StatelessWidget {
               children: [
                 CustomCircularImage(
                   image:
-                      notification.relatedUser?.profilePictureUrl ??
+                      HelperFunctions.getValidImageUrl(
+                        notification.relatedUser?.profilePictureUrl,
+                      ) ??
                       ConstantImages.placeholderEmptyPost,
                   isNetworkImage:
-                      (notification.relatedUser?.profilePictureUrl ?? '')
-                          .startsWith('http'),
+                      HelperFunctions.getValidImageUrl(
+                        notification.relatedUser?.profilePictureUrl,
+                      ) !=
+                      null,
                   width: 40,
                   height: 40,
                   backgroundColor: Colors.transparent,
@@ -90,9 +94,13 @@ class FollowsNotiWidget extends StatelessWidget {
           const SizedBox(width: 10),
           GestureDetector(
             onTap:
-                () => controller.toggleFollowUser(
-                  notification.relatedUserId ?? '',
-                ),
+                controller.isFollowingInProgress(
+                      notification.relatedUserId ?? '',
+                    )
+                    ? null
+                    : () => controller.toggleFollowUser(
+                      notification.relatedUserId ?? '',
+                    ),
             child: Container(
               width: 90,
               height: 30,
@@ -108,25 +116,46 @@ class FollowsNotiWidget extends StatelessWidget {
                 ),
               ),
               child: Center(
-                child: Text(
-                  controller.isUserFollowed(notification.relatedUserId ?? '')
-                      ? 'Following'
-                      : 'Follow back',
-                  style: TextStyle(
-                    color:
-                        controller.isUserFollowed(
-                              notification.relatedUserId ?? '',
-                            )
-                            ? (isDark
-                                ? ConstantColors.light
-                                : ConstantColors.dark)
-                            : ConstantColors.textWhite,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: 'SFProDisplay',
-                    letterSpacing: -0.25,
-                  ),
-                ),
+                child:
+                    controller.isFollowingInProgress(
+                          notification.relatedUserId ?? '',
+                        )
+                        ? SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color:
+                                controller.isUserFollowed(
+                                      notification.relatedUserId ?? '',
+                                    )
+                                    ? (isDark
+                                        ? ConstantColors.light
+                                        : ConstantColors.dark)
+                                    : ConstantColors.textWhite,
+                          ),
+                        )
+                        : Text(
+                          controller.isUserFollowed(
+                                notification.relatedUserId ?? '',
+                              )
+                              ? 'Following'
+                              : 'Follow back',
+                          style: TextStyle(
+                            color:
+                                controller.isUserFollowed(
+                                      notification.relatedUserId ?? '',
+                                    )
+                                    ? (isDark
+                                        ? ConstantColors.light
+                                        : ConstantColors.dark)
+                                    : ConstantColors.textWhite,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: 'SFProDisplay',
+                            letterSpacing: -0.25,
+                          ),
+                        ),
               ),
             ),
           ),

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zuvo/data/services/interfaces/i_auth_repository.dart';
+import 'package:zuvo/data/services/interfaces/i_avatar_repository.dart';
 import 'package:zuvo/data/api/models/auth_tokens.dart';
 import 'package:zuvo/ui/main/views/auth/models/user_model.dart';
 import 'package:zuvo/data/services/token_manager.dart';
 import 'package:zuvo/utils/validators/validation.dart';
 import 'package:zuvo/utils/logging/logger.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/routes/routes.dart';
 import 'package:zuvo/ui/navigation/nav.dart';
 
@@ -117,9 +119,29 @@ class AuthController extends GetxController {
     try {
       final response = await _authRepository.getCurrentUser();
       _currentUser.value = UserModel.fromJson(response);
+
+      _loadCurrentAvatar();
     } catch (e) {
       LoggerHelper.error('Error getting current user', e);
       _logout();
+    }
+  }
+
+  //----- Load Current Avatar -----
+  Future<void> _loadCurrentAvatar() async {
+    try {
+      final avatarRepository = Get.find<IAvatarRepository>();
+      final avatars = await avatarRepository.getMyAvatars();
+      final currentWearing = avatars.where((a) => a.isActive).firstOrNull;
+
+      if (currentWearing != null) {
+        HelperFunctions.saveCurrentAvatarPath(currentWearing.avatar.imageUrl);
+        LoggerHelper.info(
+          'Loaded current avatar: ${currentWearing.avatar.name}',
+        );
+      }
+    } catch (e) {
+      LoggerHelper.error('Error loading current avatar', e);
     }
   }
 

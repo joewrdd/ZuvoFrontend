@@ -6,6 +6,7 @@ import 'package:zuvo/ui/main/views/home/controllers/home_post_controller.dart';
 import 'package:zuvo/ui/main/views/post/models/post_model.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:zuvo/utils/shimmers/shimmer.dart';
 
 class PostImageCarousel extends StatelessWidget {
   final PostModel post;
@@ -66,18 +67,10 @@ class PostImageCarousel extends StatelessWidget {
                         },
                         loadingBuilder: (context, child, loadingProgress) {
                           if (loadingProgress == null) return child;
-                          return Container(
-                            color:
-                                isDark
-                                    ? ConstantColors.darkGrey
-                                    : ConstantColors.lightGrey,
-                            child: const Center(
-                              child: CircularProgressIndicator(
-                                color: ConstantColors.primary,
-                                strokeWidth: 2,
-                                strokeCap: StrokeCap.round,
-                              ),
-                            ),
+                          return CustomShimmerEffect(
+                            width: double.infinity,
+                            height: double.infinity,
+                            radius: 0,
                           );
                         },
                       );
@@ -199,6 +192,16 @@ class PostImageCarouselWithDots extends StatelessWidget {
                     width: double.infinity,
                     height: double.infinity,
                     fit: BoxFit.cover,
+                    frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+                      if (wasSynchronouslyLoaded) return child;
+                      return frame != null 
+                          ? child 
+                          : CustomShimmerEffect(
+                              width: double.infinity,
+                              height: double.infinity,
+                              radius: 0,
+                            );
+                    },
                   ),
                 );
               },
@@ -270,6 +273,16 @@ class MinimalPostCarousel extends StatelessWidget {
               width: double.infinity,
               height: double.infinity,
               fit: BoxFit.cover,
+              frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+                if (wasSynchronouslyLoaded) return child;
+                return frame != null 
+                    ? child 
+                    : CustomShimmerEffect(
+                        width: double.infinity,
+                        height: double.infinity,
+                        radius: 0,
+                      );
+              },
             ),
           );
         },

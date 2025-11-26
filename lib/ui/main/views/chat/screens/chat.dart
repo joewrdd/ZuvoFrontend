@@ -74,7 +74,7 @@ class ChatScreen extends StatelessWidget {
                                 height: 65,
                                 fit: BoxFit.cover,
                                 errorWidget: Image.asset(
-                                  ConstantImages.zuvDesignMain21,
+                                  ConstantImages.zuvDesignMain,
                                   width: 65,
                                   height: 65,
                                   fit: BoxFit.cover,

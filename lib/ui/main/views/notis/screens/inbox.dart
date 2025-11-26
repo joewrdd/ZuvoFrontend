@@ -44,11 +44,15 @@ class InboxScreen extends StatelessWidget {
           child: Center(
             child: CustomCircularImage(
               image:
-                  userController.currentUser?.profilePictureUrl ??
+                  HelperFunctions.getValidImageUrl(
+                    userController.currentUser?.profilePictureUrl,
+                  ) ??
                   ConstantImages.placeholderEmptyPost,
-              isNetworkImage: (userController.currentUser?.profilePictureUrl ??
-                      '')
-                  .startsWith('http'),
+              isNetworkImage:
+                  HelperFunctions.getValidImageUrl(
+                    userController.currentUser?.profilePictureUrl,
+                  ) !=
+                  null,
               width: 33,
               height: 33,
               backgroundColor: Colors.transparent,

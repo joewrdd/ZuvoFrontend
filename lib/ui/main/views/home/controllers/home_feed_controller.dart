@@ -108,6 +108,18 @@ class HomeFeedController extends GetxController {
       _clearErrors();
       _currentPage.value = 0;
 
+      int attempts = 0;
+      while (_authController.currentUser == null && attempts < 20) {
+        await Future.delayed(const Duration(milliseconds: 100));
+        attempts++;
+      }
+
+      if (_authController.currentUser == null) {
+        LoggerHelper.error('Current user not available for feed loading');
+        _setLoading(false);
+        return;
+      }
+
       await Future.wait([
         _loadFeedPosts(),
         _loadSuggestedUsers(),
@@ -124,6 +136,13 @@ class HomeFeedController extends GetxController {
 
   Future<void> _loadFeedPosts() async {
     try {
+      // CRITICAL: Don't load feed without a current user
+      final currentUserId = _authController.currentUser?.id;
+      if (currentUserId == null) {
+        LoggerHelper.error('Cannot load feed - no current user ID');
+        return;
+      }
+
       final response = await _postRepository.getPosts(
         skip: _currentPage.value * _postsPerPage,
         limit: _postsPerPage,
@@ -143,10 +162,28 @@ class HomeFeedController extends GetxController {
                 .toList();
       }
 
-      // Filter out current user's own posts
-      final currentUserId = _authController.currentUser?.id;
+      // Filter out current user's own posts (case-insensitive comparison)
       final posts =
-          allPosts.where((post) => post.userId != currentUserId).toList();
+          allPosts
+              .where(
+                (post) =>
+                    post.userId.toLowerCase() != currentUserId.toLowerCase(),
+              )
+              .toList();
+
+      // Debug: Log any posts that belong to current user
+      final ownPosts =
+          allPosts
+              .where(
+                (post) =>
+                    post.userId.toLowerCase() == currentUserId.toLowerCase(),
+              )
+              .toList();
+      if (ownPosts.isNotEmpty) {
+        LoggerHelper.info(
+          'Filtered out ${ownPosts.length} of current user\'s own posts',
+        );
+      }
 
       LoggerHelper.info(
         'Feed filtering: Total posts: ${allPosts.length}, Current user ID: $currentUserId, Filtered posts: ${posts.length}',
@@ -259,6 +296,11 @@ class HomeFeedController extends GetxController {
 
   //----- Pull to Refresh -----
   Future<void> onRefresh() async {
+    if (_authController.currentUser == null) {
+      LoggerHelper.error('Cannot refresh - no current user');
+      return;
+    }
+
     try {
       _setRefreshing(true);
       _currentPage.value = 0;
@@ -274,6 +316,7 @@ class HomeFeedController extends GetxController {
   //----- Load More Posts -----
   Future<void> loadMorePosts() async {
     if (_isLoadingMore.value || !_hasMorePosts.value) return;
+    if (_authController.currentUser == null) return;
 
     try {
       _setLoadingMore(true);
@@ -563,6 +606,11 @@ class HomeFeedController extends GetxController {
 
   void _loadCachedData() {
     try {
+      if (_authController.currentUser == null) {
+        LoggerHelper.info('Skipping cache load - no current user');
+        return;
+      }
+
       final cachedPosts = _localStorage.readData<List<dynamic>>(
         'cached_feed_posts',
       );
@@ -592,8 +640,16 @@ class HomeFeedController extends GetxController {
         }
         if (posts.isNotEmpty) {
           final currentUserId = _authController.currentUser?.id;
+          if (currentUserId == null) return;
+
           final filteredPosts =
-              posts.where((post) => post.userId != currentUserId).toList();
+              posts
+                  .where(
+                    (post) =>
+                        post.userId.toLowerCase() !=
+                        currentUserId.toLowerCase(),
+                  )
+                  .toList();
 
           _feedPosts.assignAll(filteredPosts);
           _initializeCarouselControllers();
@@ -674,11 +730,30 @@ class HomeFeedController extends GetxController {
     LoggerHelper.info('Navigating to profile: $userId');
   }
 
+  //----- Clear All Data (for logout) -----
+  void clearAllData() {
+    _feedPosts.clear();
+    _suggestedUsers.clear();
+    _carouselControllers.clear();
+    _currentImageIndexes.clear();
+    _likedPosts.clear();
+    _bookmarkedPosts.clear();
+    _followedUsers.clear();
+    _postLikeCounts.clear();
+    _postCommentCounts.clear();
+    _currentPage.value = 0;
+    _hasMorePosts.value = true;
+    _clearErrors();
+    LoggerHelper.info('HomeFeedController data cleared');
+  }
+
   //----- Cleanup -----
   @override
   void onClose() {
     for (var controller in _carouselControllers.values) {
-      controller.stopAutoPlay();
+      try {
+        controller.stopAutoPlay();
+      } catch (_) {}
     }
     LoggerHelper.info('HomeFeedController disposed');
     super.onClose();

@@ -34,13 +34,16 @@ class GeneralBindings extends Bindings {
     // Network & Utilities
     Get.put(NetworkManager());
 
-    // Storage Services
-    Get.lazyPut<IStorageService>(() => SecureStorageService());
+    // Storage Services - fenix ensures recreation if deleted
+    Get.lazyPut<IStorageService>(() => SecureStorageService(), fenix: true);
 
     // Core Services
-    Get.lazyPut<HttpService>(() => HttpService());
+    Get.lazyPut<HttpService>(() => HttpService(), fenix: true);
 
-    Get.lazyPut<TokenManager>(() => TokenManager(Get.find<IStorageService>()));
+    Get.lazyPut<TokenManager>(
+      () => TokenManager(Get.find<IStorageService>()),
+      fenix: true,
+    );
 
     Get.put<IApiClient>(
       ApiClient(
@@ -50,32 +53,50 @@ class GeneralBindings extends Bindings {
       permanent: true,
     );
 
-    // Repository Interfaces
+    // Repository Interfaces - fenix ensures recreation after logout
     Get.put<IAvatarRepository>(
       AvatarRepository(Get.find<IApiClient>()),
       permanent: true,
     );
 
-    Get.lazyPut<IAuthRepository>(() => AuthRepository(Get.find<IApiClient>()));
+    Get.lazyPut<IAuthRepository>(
+      () => AuthRepository(Get.find<IApiClient>()),
+      fenix: true,
+    );
 
-    Get.lazyPut<IUserRepository>(() => UserRepository(Get.find<IApiClient>()));
+    Get.lazyPut<IUserRepository>(
+      () => UserRepository(Get.find<IApiClient>()),
+      fenix: true,
+    );
 
-    Get.lazyPut<IPostRepository>(() => PostRepository(Get.find<IApiClient>()));
+    Get.lazyPut<IPostRepository>(
+      () => PostRepository(Get.find<IApiClient>()),
+      fenix: true,
+    );
 
-    Get.lazyPut<ILikeRepository>(() => LikeRepository(Get.find<IApiClient>()));
+    Get.lazyPut<ILikeRepository>(
+      () => LikeRepository(Get.find<IApiClient>()),
+      fenix: true,
+    );
 
     Get.lazyPut<IFollowRepository>(
       () => FollowRepository(Get.find<IApiClient>()),
+      fenix: true,
     );
 
-    Get.lazyPut<IBotRepository>(() => BotRepository(Get.find<IApiClient>()));
+    Get.lazyPut<IBotRepository>(
+      () => BotRepository(Get.find<IApiClient>()),
+      fenix: true,
+    );
 
     Get.lazyPut<INotificationsRepository>(
       () => NotificationsRepository(Get.find<IApiClient>()),
+      fenix: true,
     );
 
     Get.lazyPut<IWebSocketRepository>(
       () => WebSocketRepository(Get.find<IApiClient>()),
+      fenix: true,
     );
 
     Get.put<IPaymentService>(

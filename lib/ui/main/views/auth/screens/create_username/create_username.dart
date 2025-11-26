@@ -310,14 +310,17 @@ class CreateUsernameScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: ConstantSizes.spaceBtwSections * 9),
+            const SizedBox(height: ConstantSizes.spaceBtwSections * 7),
             Center(
               child: Obx(
-                () => TappableContainerAnimated(
-                  title: authController.isCheckingUsername ? '' : 'Continue',
-                  onTap: authController.proceedToPasswordCreation,
-                  icon: Icons.abc,
-                  isLoading: authController.isCheckingUsername,
+                () => Padding(
+                  padding: const EdgeInsets.only(left: 5.0, right: 5.0),
+                  child: TappableContainerAnimated(
+                    title: authController.isCheckingUsername ? '' : 'Continue',
+                    onTap: authController.proceedToPasswordCreation,
+                    icon: Icons.abc,
+                    isLoading: authController.isCheckingUsername,
+                  ),
                 ),
               ),
             ),

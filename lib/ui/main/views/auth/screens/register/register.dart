@@ -96,11 +96,14 @@ class RegisterScreen extends StatelessWidget {
           ),
           const SizedBox(height: ConstantSizes.spaceBtwInputFields + 5),
           Obx(
-            () => TappableContainerAnimated(
-              title: authController.isRegistering ? '' : 'Continue',
-              onTap: authController.startEmailRegistration,
-              icon: Icons.abc,
-              isLoading: authController.isRegistering,
+            () => Padding(
+              padding: const EdgeInsets.only(left: 5.0, right: 5.0),
+              child: TappableContainerAnimated(
+                title: authController.isRegistering ? '' : 'Continue',
+                onTap: authController.startEmailRegistration,
+                icon: Icons.abc,
+                isLoading: authController.isRegistering,
+              ),
             ),
           ),
           const SizedBox(height: ConstantSizes.spaceBtwInputFields + 5),

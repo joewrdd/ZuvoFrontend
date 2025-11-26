@@ -206,21 +206,21 @@ class HelperFunctions {
   }
 
   //----- URL Validation Helper Methods -----
-  
+
   /// Validates URL and returns null for invalid/demo URLs to prevent 404 errors
   /// Accepts Firebase URLs and other valid image hosting URLs
   /// Skips example.com, placeholder, localhost URLs (demo data)
   static String? getValidImageUrl(String? url) {
     if (url == null || url.trim().isEmpty) return null;
-    
+
     // Skip invalid URLs (demo data) to prevent 404 errors
-    if (url.contains('example.com') || 
+    if (url.contains('example.com') ||
         url.contains('placeholder') ||
         url.contains('localhost') ||
         (!url.startsWith('http://') && !url.startsWith('https://'))) {
       return null;
     }
-    
+
     return url;
   }
 
@@ -228,17 +228,41 @@ class HelperFunctions {
 
   static const String _currentAvatarKey = 'current_avatar_path';
 
+  /// Reactive avatar path for real-time updates across the app
+  static final RxString currentAvatarPath = RxString(
+    ConstantImages.zuvDesignMain,
+  );
+
+  /// Initialize avatar path from storage (call on app startup)
+  static void initializeAvatarPath() {
+    try {
+      final storage = GetStorage();
+      final storedPath = storage.read(_currentAvatarKey);
+      if (storedPath != null && storedPath is String && storedPath.isNotEmpty) {
+        currentAvatarPath.value = storedPath;
+      }
+    } catch (e) {
+      // Storage error, use default
+    }
+  }
+
+  /// Clear avatar path (call on logout)
+  static void clearAvatarPath() {
+    currentAvatarPath.value = ConstantImages.zuvDesignMain;
+  }
+
   /// Converts a database image URL to an asset path
   /// Example: "/static/designs/16.png" -> "assets/static/designs/16.png"
   static String getAssetPathFromUrl(String imageUrl) {
     return 'assets/${imageUrl.replaceFirst(RegExp(r'^/+'), '')}';
   }
 
-  /// Saves the currently wearing avatar path to local storage
+  /// Saves the currently wearing avatar path to local storage and updates reactive state
   static void saveCurrentAvatarPath(String imageUrl) {
     try {
       final assetPath = getAssetPathFromUrl(imageUrl);
       GetStorage().write(_currentAvatarKey, assetPath);
+      currentAvatarPath.value = assetPath; // Update reactive state
     } catch (e) {
       // Storage error, ignore
     }
@@ -246,11 +270,17 @@ class HelperFunctions {
 
   /// Gets the currently wearing avatar image path, with fallback to default
   static String getCurrentAvatarPath() {
+    // Return reactive value if set
+    if (currentAvatarPath.value != ConstantImages.zuvDesignMain) {
+      return currentAvatarPath.value;
+    }
+
     try {
       // First check local storage for persisted avatar
       final storage = GetStorage();
       final storedPath = storage.read(_currentAvatarKey);
       if (storedPath != null && storedPath is String) {
+        currentAvatarPath.value = storedPath;
         return storedPath;
       }
 
@@ -268,30 +298,34 @@ class HelperFunctions {
     } catch (e) {
       // Controller not available or error occurred, use fallback
     }
-    return ConstantImages.zuvDesignMain20; // Fallback to default
+    return ConstantImages.zuvDesignMain; // Fallback to default
   }
 
-  /// Widget builder for current avatar with fallback
+  /// Reactive widget builder for current avatar - automatically updates when avatar changes
   static Widget buildCurrentAvatarImage({
     required double width,
     required double height,
     BoxFit fit = BoxFit.cover,
     Widget? errorWidget,
   }) {
-    return Image.asset(
-      getCurrentAvatarPath(),
-      width: width,
-      height: height,
-      fit: fit,
-      errorBuilder: (context, error, stackTrace) {
-        return errorWidget ??
-            Image.asset(
-              ConstantImages.zuvDesignMain,
-              width: width,
-              height: height,
-              fit: fit,
-            );
-      },
+    return Obx(
+      () => Image.asset(
+        currentAvatarPath.value.isNotEmpty
+            ? currentAvatarPath.value
+            : ConstantImages.zuvDesignMain,
+        width: width,
+        height: height,
+        fit: fit,
+        errorBuilder: (context, error, stackTrace) {
+          return errorWidget ??
+              Image.asset(
+                ConstantImages.zuvDesignMain,
+                width: width,
+                height: height,
+                fit: fit,
+              );
+        },
+      ),
     );
   }
 }

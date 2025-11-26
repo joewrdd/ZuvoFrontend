@@ -127,7 +127,7 @@ class VerifyEmailScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: ConstantSizes.spaceBtwSections * 16),
+            const SizedBox(height: ConstantSizes.spaceBtwSections * 14),
             RichText(
               textAlign: TextAlign.center,
               text: TextSpan(
@@ -178,11 +178,14 @@ class VerifyEmailScreen extends StatelessWidget {
             const SizedBox(height: ConstantSizes.spaceBtwItems),
             Center(
               child: Obx(
-                () => TappableContainerAnimated(
-                  title: authController.isVerifyingEmail ? '' : 'Continue',
-                  onTap: authController.verifyEmail,
-                  icon: Icons.abc,
-                  isLoading: authController.isVerifyingEmail,
+                () => Padding(
+                  padding: const EdgeInsets.only(left: 5.0, right: 5.0),
+                  child: TappableContainerAnimated(
+                    title: authController.isVerifyingEmail ? '' : 'Continue',
+                    onTap: authController.verifyEmail,
+                    icon: Icons.abc,
+                    isLoading: authController.isVerifyingEmail,
+                  ),
                 ),
               ),
             ),

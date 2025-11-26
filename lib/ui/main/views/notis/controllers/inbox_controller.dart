@@ -1,5 +1,8 @@
 import 'package:get/get.dart';
+import 'package:zuvo/data/services/interfaces/i_follow_repository.dart';
 import 'package:zuvo/data/services/interfaces/i_notifications_repository.dart';
+import 'package:zuvo/data/services/interfaces/i_user_repository.dart';
+import 'package:zuvo/ui/main/views/auth/models/user_model.dart';
 import 'package:zuvo/ui/main/views/notis/models/notification_model.dart';
 import 'package:zuvo/utils/logging/logger.dart';
 
@@ -17,11 +20,16 @@ class InboxController extends GetxController {
 
   final INotificationsRepository _notificationsRepository =
       Get.find<INotificationsRepository>();
+  final IUserRepository _userRepository = Get.find<IUserRepository>();
+  final IFollowRepository _followRepository = Get.find<IFollowRepository>();
+
+  final Map<String, UserModel> _userCache = {};
 
   // ----- UI State -----
   final RxInt _selectedTabIndex = 0.obs;
   final RxInt _hoveredTabIndex = (-1).obs;
   final RxSet<String> _followedUsers = <String>{}.obs;
+  final RxSet<String> _followingInProgress = <String>{}.obs;
 
   // ----- Notifications Data -----
   final RxList<NotificationModel> _allNotifications = <NotificationModel>[].obs;
@@ -74,7 +82,19 @@ class InboxController extends GetxController {
     _clearErrors();
     loadNotifications();
     loadUnreadCount();
+    _loadFollowedUsers();
     LoggerHelper.info('InboxController initialized');
+  }
+
+  // ----- Load Followed Users -----
+  Future<void> _loadFollowedUsers() async {
+    try {
+      final followingIds = await _userRepository.getUserFollowing();
+      _followedUsers.assignAll(followingIds.toSet());
+      LoggerHelper.info('Loaded ${followingIds.length} followed users');
+    } catch (e) {
+      LoggerHelper.error('Error loading followed users', e);
+    }
   }
 
   // ----- Tab Management -----
@@ -124,6 +144,9 @@ class InboxController extends GetxController {
                 .toList();
       }
 
+      // Fetch user data for notifications that don't have relatedUser
+      newNotifications = await _populateRelatedUsers(newNotifications);
+
       if (_currentPage.value == 0) {
         _allNotifications.assignAll(newNotifications);
       } else {
@@ -139,6 +162,47 @@ class InboxController extends GetxController {
     } catch (e) {
       _setLoading(false);
       _handleError('Failed to load notifications', e);
+    }
+  }
+
+  // ----- Populate Related Users -----
+  Future<List<NotificationModel>> _populateRelatedUsers(
+    List<NotificationModel> notifications,
+  ) async {
+    final userIdsToFetch = <String>{};
+    for (final notif in notifications) {
+      if (notif.relatedUserId != null &&
+          notif.relatedUser == null &&
+          !_userCache.containsKey(notif.relatedUserId)) {
+        userIdsToFetch.add(notif.relatedUserId!);
+      }
+    }
+
+    await Future.wait(
+      userIdsToFetch.map((userId) => _fetchAndCacheUser(userId)),
+    );
+
+    return notifications.map((notif) {
+      if (notif.relatedUserId != null && notif.relatedUser == null) {
+        final cachedUser = _userCache[notif.relatedUserId];
+        if (cachedUser != null) {
+          return notif.copyWith(relatedUser: cachedUser);
+        }
+      }
+      return notif;
+    }).toList();
+  }
+
+  Future<void> _fetchAndCacheUser(String userId) async {
+    try {
+      final response = await _userRepository.getUserById(userId);
+      final user = UserModel.fromJson(response);
+      _userCache[userId] = user;
+      LoggerHelper.info(
+        'Fetched user: ${user.username}, profilePic: ${user.profilePictureUrl}',
+      );
+    } catch (e) {
+      LoggerHelper.error('Failed to fetch user $userId', e);
     }
   }
 
@@ -170,6 +234,8 @@ class InboxController extends GetxController {
       }
 
       if (newNotifications.isNotEmpty) {
+        newNotifications = await _populateRelatedUsers(newNotifications);
+
         _allNotifications.addAll(newNotifications);
         _hasMoreNotifications.value =
             newNotifications.length >= _notificationsPerPage;
@@ -308,13 +374,30 @@ class InboxController extends GetxController {
   // ----- Follow User Management -----
   bool isUserFollowed(String userId) => _followedUsers.contains(userId);
 
-  void toggleFollowUser(String userId) {
-    if (_followedUsers.contains(userId)) {
-      _followedUsers.remove(userId);
-    } else {
-      _followedUsers.add(userId);
+  Future<void> toggleFollowUser(String userId) async {
+    if (userId.isEmpty || _followingInProgress.contains(userId)) return;
+
+    try {
+      _followingInProgress.add(userId);
+
+      if (_followedUsers.contains(userId)) {
+        await _followRepository.unfollowUser(userId);
+        _followedUsers.remove(userId);
+        LoggerHelper.info('Unfollowed user: $userId');
+      } else {
+        await _followRepository.followUser(userId);
+        _followedUsers.add(userId);
+        LoggerHelper.info('Followed user: $userId');
+      }
+    } catch (e) {
+      LoggerHelper.error('Failed to toggle follow for user $userId', e);
+    } finally {
+      _followingInProgress.remove(userId);
     }
   }
+
+  bool isFollowingInProgress(String userId) =>
+      _followingInProgress.contains(userId);
 
   // ----- Helper Methods -----
   void _setLoading(bool loading) {

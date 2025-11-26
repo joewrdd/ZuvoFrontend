@@ -5,6 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:giphy_get/l10n.dart';
 import 'package:zuvo/firebase_options.dart';
 import 'package:zuvo/ui/main/splash/wrapper.dart';
+import 'package:zuvo/utils/helpers/helper.dart';
 import '../bin/general_bindings.dart';
 import '../routes/app_routes.dart';
 import '../utils/theme/theme.dart';
@@ -20,6 +21,9 @@ Future<void> main() async {
   await dotenv.load();
   await GetStorage.init();
   await LocalStorage.init('zuvo_storage');
+
+  HelperFunctions.initializeAvatarPath();
+
   GiphyGetUILocalizations.delegate;
 
   runApp(const RootApp());

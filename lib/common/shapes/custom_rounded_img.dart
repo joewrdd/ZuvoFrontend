@@ -1,7 +1,6 @@
-import 'package:micro_loaders/widgets/dual_dot_loader.dart';
-import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:zuvo/utils/shimmers/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -78,19 +77,10 @@ class CustomRoundedImg extends StatelessWidget {
       },
       loadingBuilder: (context, child, loadingProgress) {
         if (loadingProgress == null) return child;
-        return Container(
-          color: Colors.grey[850]!.withValues(alpha: 0.5),
-          child: Center(
-            child: Padding(
-              padding: EdgeInsets.all(6.0),
-              child: CircleDualDotsLoader(
-                dotColor: ConstantColors.primary,
-                size: 12.5,
-                color: ConstantColors.primary,
-                duration: 2000,
-              ),
-            ),
-          ),
+        return CustomShimmerEffect(
+          width: width ?? double.infinity,
+          height: height ?? 200,
+          radius: borderRadius,
         );
       },
     );

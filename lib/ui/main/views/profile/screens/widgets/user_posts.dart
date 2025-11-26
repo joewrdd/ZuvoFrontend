@@ -6,6 +6,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import '../../controllers/profile_controller.dart';
+import '../post_detail_view.dart';
 
 class UserPosts extends StatelessWidget {
   const UserPosts({super.key});
@@ -132,9 +133,14 @@ class UserPosts extends StatelessWidget {
 
                 return GestureDetector(
                   onTap: () {
-                    // TODO:
-                    // Navigate to post detail
-                    // Get.toNamed('/post/${post.id}');
+                    Get.to(
+                      () => PostDetailView(
+                        post: post,
+                        heroTag: 'profile_post_${post.id}',
+                      ),
+                      transition: Transition.rightToLeft,
+                      duration: const Duration(milliseconds: 300),
+                    );
                   },
                   child: Container(
                     decoration: BoxDecoration(

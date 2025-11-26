@@ -79,7 +79,7 @@ class UserAvatars extends StatelessWidget {
               GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
-                  childAspectRatio: 0.58,
+                  childAspectRatio: 0.52,
                   mainAxisSpacing: 15,
                   crossAxisSpacing: 8,
                 ),

@@ -112,34 +112,38 @@ class LoginScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Obx(
-                    () => authController.emailError != null || authController.passwordError != null
-                        ? Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: ConstantSizes.defaultSpace / 2),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (authController.emailError != null)
-                                  Text(
-                                    authController.emailError!,
-                                    style: TextStyle(
-                                      color: Colors.red,
-                                      fontSize: 12,
-                                      fontFamily: 'SFProDisplay',
+                    () =>
+                        authController.emailError != null ||
+                                authController.passwordError != null
+                            ? Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: ConstantSizes.defaultSpace / 2,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (authController.emailError != null)
+                                    Text(
+                                      authController.emailError!,
+                                      style: TextStyle(
+                                        color: Colors.red,
+                                        fontSize: 12,
+                                        fontFamily: 'SFProDisplay',
+                                      ),
                                     ),
-                                  ),
-                                if (authController.passwordError != null)
-                                  Text(
-                                    authController.passwordError!,
-                                    style: TextStyle(
-                                      color: Colors.red,
-                                      fontSize: 12,
-                                      fontFamily: 'SFProDisplay',
+                                  if (authController.passwordError != null)
+                                    Text(
+                                      authController.passwordError!,
+                                      style: TextStyle(
+                                        color: Colors.red,
+                                        fontSize: 12,
+                                        fontFamily: 'SFProDisplay',
+                                      ),
                                     ),
-                                  ),
-                              ],
-                            ),
-                          )
-                        : const SizedBox.shrink(),
+                                ],
+                              ),
+                            )
+                            : const SizedBox.shrink(),
                   ),
                 ],
               ),
@@ -150,13 +154,16 @@ class LoginScreen extends StatelessWidget {
             OrDividerWidget(),
             const SizedBox(height: ConstantSizes.defaultSpace * 1.5),
             SocialAuthButtonsWidget(),
-            const SizedBox(height: ConstantSizes.spaceBtwSections * 8.5),
+            const SizedBox(height: ConstantSizes.spaceBtwSections * 7),
             Obx(
-              () => TappableContainerAnimated(
-                title: authController.isLoggingIn ? '' : 'Continue',
-                onTap: authController.login,
-                icon: Icons.abc,
-                isLoading: authController.isLoggingIn,
+              () => Padding(
+                padding: const EdgeInsets.only(left: 5.0, right: 5.0),
+                child: TappableContainerAnimated(
+                  title: authController.isLoggingIn ? '' : 'Continue',
+                  onTap: authController.login,
+                  icon: Icons.abc,
+                  isLoading: authController.isLoggingIn,
+                ),
               ),
             ),
           ],

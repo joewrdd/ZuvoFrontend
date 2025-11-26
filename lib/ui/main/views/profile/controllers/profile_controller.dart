@@ -76,12 +76,14 @@ class ProfileController extends GetxController {
 
       if (currentUser != null) {
         final response = await _userRepository.getUserStats(currentUser.id);
-        
+
         followersCount.value = response['followers_count'] ?? 0;
         followingCount.value = response['following_count'] ?? 0;
         postsCount.value = response['posts_count'] ?? 0;
-        
-        LoggerHelper.info('User stats loaded: Posts: ${postsCount.value}, Followers: ${followersCount.value}, Following: ${followingCount.value}');
+
+        LoggerHelper.info(
+          'User stats loaded: Posts: ${postsCount.value}, Followers: ${followersCount.value}, Following: ${followingCount.value}',
+        );
       }
     } catch (e) {
       LoggerHelper.error('Error loading user counts', e);
@@ -232,6 +234,21 @@ class ProfileController extends GetxController {
   String get formattedFollowersCount => _formatNumber(followersCount.value);
   String get formattedFollowingCount => _formatNumber(followingCount.value);
   String get formattedPostsCount => _formatNumber(postsCount.value);
+
+  void addNewPost(PostModel post) {
+    userPosts.insert(0, post); // Add to beginning of list
+    postsCount.value = postsCount.value + 1; // Update posts count
+    LoggerHelper.info('New post added to profile: ${post.id}');
+  }
+
+  Future<void> refreshAfterNewPost() async {
+    try {
+      await Future.wait([_loadCurrentUserPosts(), _loadUserCounts()]);
+      LoggerHelper.info('Profile refreshed after new post');
+    } catch (e) {
+      LoggerHelper.error('Error refreshing after new post', e);
+    }
+  }
 
   void clearData() {
     user.value = null;

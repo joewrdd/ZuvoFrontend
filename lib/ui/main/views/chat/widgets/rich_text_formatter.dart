@@ -1,5 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../../../../../routes/routes.dart';
 
 class RichTextFormatter extends StatelessWidget {
   final String text;
@@ -57,7 +59,6 @@ class RichTextFormatter extends StatelessWidget {
       lastIndex = match.end;
     }
 
-    // Add remaining text
     if (lastIndex < text.length) {
       spans.add(TextSpan(text: text.substring(lastIndex), style: baseStyle));
     }
@@ -68,9 +69,10 @@ class RichTextFormatter extends StatelessWidget {
   TapGestureRecognizer? _createTapRecognizer(String username) {
     return TapGestureRecognizer()
       ..onTap = () {
-        // TODO:
-        // Empty onTap - placeholder for future navigation
-        // Example: Get.toNamed('/profile', parameters: {'username': username});
+        Get.toNamed(
+          CustomRoutes.searchedProfile,
+          parameters: {'username': username},
+        );
       };
   }
 }

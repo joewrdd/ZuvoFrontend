@@ -10,6 +10,7 @@ import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/images.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
+import 'package:zuvo/utils/shimmers/shimmer.dart';
 
 class CommentsScreen extends StatelessWidget {
   final String postId;
@@ -106,12 +107,32 @@ class CommentsScreen extends StatelessWidget {
                       final validUrl = HelperFunctions.getValidImageUrl(
                         userController.currentUser?.profilePictureUrl,
                       );
-                      return CircleAvatar(
-                        radius: 18,
-                        backgroundImage: validUrl != null
-                            ? NetworkImage(validUrl)
-                            : AssetImage(ConstantImages.mainUser)
-                                as ImageProvider,
+                      return ClipOval(
+                        child: validUrl != null
+                            ? FadeInImage.assetNetwork(
+                                placeholder: ConstantImages.placeholderEmptyPost,
+                                image: validUrl,
+                                width: 36,
+                                height: 36,
+                                fit: BoxFit.cover,
+                                placeholderErrorBuilder: (context, error, stackTrace) {
+                                  return CircularShimmerEffect(radius: 18);
+                                },
+                                imageErrorBuilder: (context, error, stackTrace) {
+                                  return CircleAvatar(
+                                    radius: 18,
+                                    backgroundImage: AssetImage(
+                                      ConstantImages.placeholderEmptyPost,
+                                    ),
+                                  );
+                                },
+                              )
+                            : CircleAvatar(
+                                radius: 18,
+                                backgroundImage: AssetImage(
+                                  ConstantImages.placeholderEmptyPost,
+                                ),
+                              ),
                       );
                     },
                   ),

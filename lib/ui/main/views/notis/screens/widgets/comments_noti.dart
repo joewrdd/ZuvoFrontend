@@ -27,11 +27,15 @@ class CommentsNotiWidget extends StatelessWidget {
             children: [
               CustomCircularImage(
                 image:
-                    notification.relatedUser?.profilePictureUrl ??
+                    HelperFunctions.getValidImageUrl(
+                      notification.relatedUser?.profilePictureUrl,
+                    ) ??
                     ConstantImages.placeholderEmptyPost,
-                isNetworkImage: (notification.relatedUser?.profilePictureUrl ??
-                        '')
-                    .startsWith('http'),
+                isNetworkImage:
+                    HelperFunctions.getValidImageUrl(
+                      notification.relatedUser?.profilePictureUrl,
+                    ) !=
+                    null,
                 width: 40,
                 height: 40,
                 backgroundColor: Colors.transparent,
@@ -148,32 +152,38 @@ class CommentsNotiWidget extends StatelessWidget {
         const SizedBox(width: 10),
         Builder(
           builder: (context) {
-            final imageUrl = Formatter.getPostImageFromMetadata(notification.metadata);
+            final imageUrl = Formatter.getPostImageFromMetadata(
+              notification.metadata,
+            );
             return Container(
               width: 40,
               height: 40,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(6),
                 color: ConstantColors.darkerGrey.withValues(alpha: 0.3),
-                image: imageUrl != null
-                    ? () {
-                      final validUrl = HelperFunctions.getValidImageUrl(imageUrl);
-                      return validUrl != null
-                          ? DecorationImage(
-                              image: NetworkImage(validUrl),
-                              fit: BoxFit.cover,
-                            )
-                          : null;
-                    }()
-                    : null,
+                image:
+                    imageUrl != null
+                        ? () {
+                          final validUrl = HelperFunctions.getValidImageUrl(
+                            imageUrl,
+                          );
+                          return validUrl != null
+                              ? DecorationImage(
+                                image: NetworkImage(validUrl),
+                                fit: BoxFit.cover,
+                              )
+                              : null;
+                        }()
+                        : null,
               ),
-              child: imageUrl == null
-                  ? Icon(
-                      Icons.image_outlined,
-                      color: ConstantColors.darkerGrey,
-                      size: 20,
-                    )
-                  : null,
+              child:
+                  imageUrl == null
+                      ? Icon(
+                        Icons.image_outlined,
+                        color: ConstantColors.darkerGrey,
+                        size: 20,
+                      )
+                      : null,
             );
           },
         ),
