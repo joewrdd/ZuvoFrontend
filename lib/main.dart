@@ -41,9 +41,7 @@ class _RootAppState extends State<RootApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // Initialize payment callback handler
     PaymentCallbackHandler.initialize();
-    // Initialize deep link handler
     DeepLinkHandler.initialize();
   }
 
@@ -58,9 +56,7 @@ class _RootAppState extends State<RootApp> with WidgetsBindingObserver {
     super.didChangeAppLifecycleState(state);
 
     if (state == AppLifecycleState.resumed) {
-      // App came back from background - check for payment completion
       PaymentCallbackHandler.handleAppResume();
-      // Also handle deep link
       DeepLinkHandler.handleAppResume();
     }
   }
