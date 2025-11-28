@@ -13,7 +13,6 @@ import '../widgets/search_user_card.dart';
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key});
 
-  // TODO: Actual Images
   final List<String> sampleImages = const [
     'https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=400',
     'https://images.unsplash.com/photo-1513581166391-887a96ddeafd?w=400',

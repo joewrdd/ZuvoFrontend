@@ -4,6 +4,7 @@ import 'package:zuvo/data/services/interfaces/i_post_repository.dart';
 import 'package:zuvo/data/services/interfaces/i_like_repository.dart';
 import 'package:zuvo/data/services/interfaces/i_follow_repository.dart';
 import 'package:zuvo/data/services/interfaces/i_user_repository.dart';
+import 'package:zuvo/data/repositories/post_interaction_repository.dart';
 import 'package:zuvo/ui/main/views/post/models/post_model.dart';
 import 'package:zuvo/ui/main/views/auth/models/user_model.dart';
 import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
@@ -18,6 +19,8 @@ class HomeFeedController extends GetxController {
   final ILikeRepository _likeRepository = Get.find<ILikeRepository>();
   final IFollowRepository _followRepository = Get.find<IFollowRepository>();
   final IUserRepository _userRepository = Get.find<IUserRepository>();
+  final PostInteractionRepository _postInteractionRepo =
+      PostInteractionRepository.instance;
 
   AuthController get _authController => Get.find<AuthController>();
   final _localStorage = LocalStorage.instance();
@@ -196,7 +199,8 @@ class HomeFeedController extends GetxController {
           _feedPosts.addAll(posts);
         }
 
-        // Initialize like and comment counts from PostModel data
+        _postInteractionRepo.updatePosts(posts);
+
         for (final post in posts) {
           if (post.likeCount != null) {
             _postLikeCounts[post.id] = post.likeCount!;
@@ -406,8 +410,6 @@ class HomeFeedController extends GetxController {
         _bookmarkedPosts.add(postId);
       }
 
-      //TODO: bookmark functionality api
-
       _cacheUserPreferences();
       _setBookmarkingPost(false);
 
@@ -538,11 +540,11 @@ class HomeFeedController extends GetxController {
 
   //----- Helper Methods -----
   bool isPostLiked(String postId) {
-    return _likedPosts.contains(postId);
+    return _postInteractionRepo.isPostLiked(postId);
   }
 
   bool isPostBookmarked(String postId) {
-    return _bookmarkedPosts.contains(postId);
+    return _postInteractionRepo.isPostBookmarked(postId);
   }
 
   bool isUserFollowed(String userId) {
@@ -550,11 +552,23 @@ class HomeFeedController extends GetxController {
   }
 
   int getPostLikeCount(String postId) {
-    return _postLikeCounts[postId] ?? 0;
+    return _postInteractionRepo.getPostLikeCount(postId);
   }
 
   int getPostCommentCount(String postId) {
-    return _postCommentCounts[postId] ?? 0;
+    return _postInteractionRepo.getPostCommentCount(postId);
+  }
+
+  void initializePostCounts(PostModel post) {
+    if (post.likeCount != null) {
+      _postLikeCounts[post.id] = post.likeCount!;
+    }
+    if (post.commentCount != null) {
+      _postCommentCounts[post.id] = post.commentCount!;
+    }
+    if (post.isLikedByUser == true) {
+      _likedPosts.add(post.id);
+    }
   }
 
   void incrementPostCommentCount(String postId) {

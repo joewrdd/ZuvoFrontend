@@ -149,7 +149,12 @@ class HomeScreen extends StatelessWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    PostHeaderWidget(post: post),
+                    PostHeaderWidget(
+                      post: post,
+                      onTap: () {
+                        // TODO: Implement post options menu for feed/search posts
+                      },
+                    ),
                     const SizedBox(height: ConstantSizes.spaceBtwItemsSmall),
                     if (post.hasMedia) ...[
                       PostImageCarousel(post: post),

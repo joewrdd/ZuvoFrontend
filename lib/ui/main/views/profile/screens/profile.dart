@@ -113,19 +113,45 @@ class ProfileScreen extends StatelessWidget {
             // User Bio Section
             Obx(() {
               final user = controller.user.value;
-              if (user?.bio?.isNotEmpty == true) {
-                return Padding(
-                  padding: const EdgeInsets.only(left: ConstantSizes.md),
-                  child: Text(
-                    user!.bio!,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                );
-              }
-              return const SizedBox.shrink();
+              if (user == null) return const SizedBox.shrink();
+
+              return Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: ConstantSizes.md,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (user.firstName.isNotEmpty || user.lastName.isNotEmpty)
+                      Text(
+                        '${user.firstName} ${user.lastName}'.trim(),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color:
+                              isDark
+                                  ? ConstantColors.light
+                                  : ConstantColors.dark,
+                        ),
+                      ),
+
+                    if (user.bio?.isNotEmpty == true) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        user.bio!,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color:
+                              isDark
+                                  ? ConstantColors.light
+                                  : ConstantColors.dark,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              );
             }),
 
             SizedBox(height: ConstantSizes.spaceBtwItems / 1.75),

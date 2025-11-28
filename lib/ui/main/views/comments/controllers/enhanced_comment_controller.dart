@@ -195,8 +195,9 @@ class EnhancedCommentController extends GetxController {
   Future<void> loadMoreComments() async {
     if (_isLoadingMore.value ||
         !_hasMoreComments.value ||
-        _currentPostId.value.isEmpty)
+        _currentPostId.value.isEmpty) {
       return;
+    }
 
     try {
       _setLoadingMore(true);
@@ -292,8 +293,12 @@ class EnhancedCommentController extends GetxController {
 
   //----- Add Reply -----
   Future<void> addReply() async {
-    if (!canAddReply || !_validateReply() || _replyingToCommentId.value == null)
+    if (!canAddReply ||
+        !_validateReply() ||
+        _replyingToCommentId.value == null) {
+      LoggerHelper.warning('Reply validation failed');
       return;
+    }
 
     try {
       _setAddingReply(true);
@@ -442,7 +447,10 @@ class EnhancedCommentController extends GetxController {
 
   Future<void> saveEditComment() async {
     final commentId = _editingCommentId.value;
-    if (commentId == null || !_validateComment()) return;
+    if (commentId == null || !_validateComment()) {
+      LoggerHelper.warning('Comment validation failed');
+      return;
+    }
 
     try {
       _setEditingComment(true);

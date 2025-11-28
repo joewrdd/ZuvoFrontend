@@ -26,6 +26,8 @@ abstract class IAvatarRepository {
 
   Future<PaymentStatusResponse> getPaymentStatus(String transactionId);
 
+  Future<PaymentStatusResponse> verifyPayment(String transactionId);
+
   Future<List<PaymentStatusResponse>> getMyPayments();
 
   Future<AvatarOwnershipResponse> checkAvatarOwnership(String avatarId);

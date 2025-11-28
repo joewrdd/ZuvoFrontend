@@ -7,6 +7,7 @@ import 'package:zuvo/ui/main/views/home/screens/widgets/post_caption.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/user_interactions.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/post_image_carsoul.dart';
 import 'package:zuvo/ui/main/views/post/models/post_model.dart';
+import 'package:zuvo/ui/main/views/profile/screens/widgets/user_post_options_sheet.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
@@ -63,7 +64,23 @@ class PostDetailView extends StatelessWidget {
               padding: const EdgeInsets.symmetric(
                 horizontal: ConstantSizes.spaceBtwItemsSmall,
               ),
-              child: PostHeaderWidget(post: post),
+              child: PostHeaderWidget(
+                post: post,
+                onTap: () {
+                  showModalBottomSheet(
+                    backgroundColor:
+                        isDark
+                            ? const Color.fromARGB(255, 25, 26, 28)
+                            : ConstantColors.light,
+                    isScrollControlled: true,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    context: context,
+                    builder: (context) => UserPostOptionsSheet(post: post),
+                  );
+                },
+              ),
             ),
             const SizedBox(height: ConstantSizes.spaceBtwItemsSmall),
 

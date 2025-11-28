@@ -70,7 +70,7 @@ class SearchedPostDetailView extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(
                   horizontal: ConstantSizes.spaceBtwItemsSmall,
                 ),
-                child: PostHeaderWidget(post: post),
+                child: PostHeaderWidget(post: post, onTap: () {}),
               ),
               const SizedBox(height: ConstantSizes.spaceBtwItemsSmall),
 

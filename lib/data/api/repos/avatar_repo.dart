@@ -114,6 +114,17 @@ class AvatarRepository implements IAvatarRepository {
     }
   }
 
+  // POST /payments/verify/{transaction_id} - Checks with Dodo API directly
+  @override
+  Future<PaymentStatusResponse> verifyPayment(String transactionId) async {
+    try {
+      final response = await _apiClient.post('/payments/verify/$transactionId');
+      return PaymentStatusResponse.fromJson(response);
+    } catch (e) {
+      throw _handleError(e);
+    }
+  }
+
   // GET /payments/my-payments
   @override
   Future<List<PaymentStatusResponse>> getMyPayments() async {

@@ -9,8 +9,9 @@ import 'package:zuvo/utils/helpers/helper.dart';
 
 class PostHeaderWidget extends StatelessWidget {
   final PostModel post;
+  final Function() onTap;
 
-  const PostHeaderWidget({super.key, required this.post});
+  const PostHeaderWidget({super.key, required this.post, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -106,11 +107,18 @@ class PostHeaderWidget extends StatelessWidget {
             top: ConstantSizes.spaceBtwItemsSmall,
             right: ConstantSizes.spaceBtwItemsSmall,
           ),
-          child: Icon(
-            HugeIcons.strokeRoundedMoreHorizontalCircle01,
-            size: 13,
-            color:
-                isDark ? ConstantColors.fourthLight : ConstantColors.fourthDark,
+          child: GestureDetector(
+            onTap: () {
+              onTap();
+            },
+            child: Icon(
+              HugeIcons.strokeRoundedMoreHorizontalCircle01,
+              size: 13,
+              color:
+                  isDark
+                      ? ConstantColors.fourthLight
+                      : ConstantColors.fourthDark,
+            ),
           ),
         ),
       ],

@@ -1,5 +1,6 @@
 import '../exceptions.dart';
 import '../../../utils/enums/enums.dart';
+import '../../../utils/constants/apis.dart';
 import '../../services/interfaces/i_post_repository.dart';
 import '../../services/interfaces/i_api_client.dart';
 
@@ -27,7 +28,8 @@ class PostRepository implements IPostRepository {
         data: {
           'content': content,
           'media_urls': mediaUrls ?? [],
-          'post_type': mediaUrls != null && mediaUrls.isNotEmpty ? 'image' : 'text',
+          'post_type':
+              mediaUrls != null && mediaUrls.isNotEmpty ? 'image' : 'text',
           'visibility': visibility.value.toLowerCase(),
           'location': location,
         },
@@ -101,7 +103,7 @@ class PostRepository implements IPostRepository {
   @override
   Future<Map<String, dynamic>> deletePost(String postId) async {
     try {
-      final response = await _apiClient.delete('posts/$postId/');
+      final response = await _apiClient.delete(APIConstants.deletePost(postId));
       return response;
     } catch (e) {
       throw _handleError(e);

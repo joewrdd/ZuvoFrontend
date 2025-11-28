@@ -162,7 +162,6 @@ class AddLocationMbs extends StatelessWidget {
                   final location = locations[index];
                   return GestureDetector(
                     onTap: () {
-                      // TODO: Handle Result Addition
                       Get.back(result: location);
                     },
                     child: Container(

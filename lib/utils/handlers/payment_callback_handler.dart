@@ -11,6 +11,8 @@ import '../../data/services/interfaces/i_payment_service.dart';
 
 class PaymentCallbackHandler {
   static const String _pendingPaymentKey = 'pending_payment';
+  static const String _notificationShownKey = 'payment_notification_shown';
+  static bool _isChecking = false;
 
   /// Initialize payment callback handling
   static void initialize() {
@@ -28,6 +30,7 @@ class PaymentCallbackHandler {
     };
 
     GetStorage().write(_pendingPaymentKey, pendingPayment);
+    GetStorage().remove(_notificationShownKey); // Reset notification flag
     _logDebug('Marked payment as pending: $avatarId - $transactionId');
   }
 
@@ -35,9 +38,19 @@ class PaymentCallbackHandler {
   static void handleAppResume() {
     _logDebug('App resumed - checking for pending payments');
 
-    // Show user notification if there's a pending payment
+    // Prevent duplicate checks running at the same time
+    if (_isChecking) {
+      _logDebug('Already checking payment, skipping duplicate call');
+      return;
+    }
+
+    // Show user notification if there's a pending payment (only once)
     final pendingPayment = GetStorage().read(_pendingPaymentKey);
-    if (pendingPayment != null) {
+    final notificationAlreadyShown =
+        GetStorage().read(_notificationShownKey) == true;
+
+    if (pendingPayment != null && !notificationAlreadyShown) {
+      GetStorage().write(_notificationShownKey, true);
       showPaymentProcessingNotification();
     }
 
@@ -55,8 +68,11 @@ class PaymentCallbackHandler {
 
       if (pendingPayment == null) {
         _logDebug('No pending payment found');
+        _isChecking = false;
         return;
       }
+
+      _isChecking = true;
 
       final avatarId = pendingPayment['avatar_id'] as String?;
       final transactionId = pendingPayment['transaction_id'] as String?;
@@ -85,6 +101,7 @@ class PaymentCallbackHandler {
       );
     } catch (e) {
       _logError('Error checking pending payment: $e');
+      _isChecking = false;
     }
   }
 
@@ -112,10 +129,11 @@ class PaymentCallbackHandler {
       for (int attempt = 1; attempt <= maxRetries; attempt++) {
         try {
           _logDebug(
-            'Payment status check attempt $attempt/$maxRetries for $transactionId',
+            'Payment verify attempt $attempt/$maxRetries for $transactionId',
           );
 
-          final paymentStatus = await paymentService.checkPaymentStatus(
+          // Use verifyPayment which checks directly with Dodo API
+          final paymentStatus = await paymentService.verifyPayment(
             transactionId,
           );
 
@@ -302,6 +320,8 @@ class PaymentCallbackHandler {
   /// Clear pending payment data
   static void _clearPendingPayment() {
     GetStorage().remove(_pendingPaymentKey);
+    GetStorage().remove(_notificationShownKey);
+    _isChecking = false;
     _logDebug('Cleared pending payment data');
   }
 

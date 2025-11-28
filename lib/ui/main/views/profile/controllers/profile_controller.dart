@@ -159,7 +159,6 @@ class ProfileController extends GetxController {
   }
 
   void editProfile() {
-    // TODO: Navigate to edit profile screen
     LoggerHelper.info('Edit profile tapped');
   }
 
@@ -236,8 +235,8 @@ class ProfileController extends GetxController {
   String get formattedPostsCount => _formatNumber(postsCount.value);
 
   void addNewPost(PostModel post) {
-    userPosts.insert(0, post); // Add to beginning of list
-    postsCount.value = postsCount.value + 1; // Update posts count
+    userPosts.insert(0, post);
+    postsCount.value = postsCount.value + 1;
     LoggerHelper.info('New post added to profile: ${post.id}');
   }
 
@@ -247,6 +246,19 @@ class ProfileController extends GetxController {
       LoggerHelper.info('Profile refreshed after new post');
     } catch (e) {
       LoggerHelper.error('Error refreshing after new post', e);
+    }
+  }
+
+  Future<bool> deletePost(String postId) async {
+    try {
+      await _postRepository.deletePost(postId);
+      userPosts.removeWhere((post) => post.id == postId);
+      postsCount.value = postsCount.value - 1;
+      LoggerHelper.info('Post deleted: $postId');
+      return true;
+    } catch (e) {
+      LoggerHelper.error('Error deleting post', e);
+      return false;
     }
   }
 

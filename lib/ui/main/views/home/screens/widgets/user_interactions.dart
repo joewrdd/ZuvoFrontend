@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/ui/main/views/comments/comments.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/rive_like_button.dart';
-import 'package:zuvo/ui/main/views/home/controllers/home_feed_controller.dart';
 import 'package:zuvo/ui/main/views/post/models/post_model.dart';
+import 'package:zuvo/data/repositories/post_interaction_repository.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
@@ -17,7 +17,13 @@ class UserInteractionsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = HelperFunctions.isDarkMode(context);
-    final feedController = Get.find<HomeFeedController>();
+    final postRepo = PostInteractionRepository.instance;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!postRepo.isPostCached(post.id)) {
+        postRepo.updatePost(post);
+      }
+    });
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -30,14 +36,14 @@ class UserInteractionsWidget extends StatelessWidget {
                 Obx(
                   () => RiveLikeButton(
                     size: 26,
-                    initialLiked: feedController.isPostLiked(post.id),
-                    onLikeChanged: () => feedController.togglePostLike(post.id),
+                    initialLiked: postRepo.isPostLiked(post.id),
+                    onLikeChanged: () => postRepo.togglePostLike(post.id),
                   ),
                 ),
                 const SizedBox(width: 3),
                 Obx(
                   () => Text(
-                    '${feedController.getPostLikeCount(post.id)}',
+                    '${postRepo.getPostLikeCount(post.id)}',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -72,7 +78,7 @@ class UserInteractionsWidget extends StatelessWidget {
                 const SizedBox(width: 3),
                 Obx(
                   () => Text(
-                    '${feedController.getPostCommentCount(post.id)}',
+                    '${postRepo.getPostCommentCount(post.id)}',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -89,7 +95,7 @@ class UserInteractionsWidget extends StatelessWidget {
             Row(
               children: [
                 GestureDetector(
-                  onTap: () => feedController.sharePost(post.id),
+                  onTap: () => postRepo.sharePost(post.id),
                   child: Icon(LucideIcons.share2, size: 22),
                 ),
                 const SizedBox(width: 3),
@@ -109,15 +115,15 @@ class UserInteractionsWidget extends StatelessWidget {
           ],
         ),
         GestureDetector(
-          onTap: () => feedController.togglePostBookmark(post.id),
+          onTap: () => postRepo.togglePostBookmark(post.id),
           child: Obx(
             () => Icon(
-              feedController.isPostBookmarked(post.id)
+              postRepo.isPostBookmarked(post.id)
                   ? LucideIcons.bookmark400
                   : LucideIcons.bookmark,
               size: 23,
               color:
-                  feedController.isPostBookmarked(post.id)
+                  postRepo.isPostBookmarked(post.id)
                       ? ConstantColors.primary
                       : (isDark
                           ? ConstantColors.fourthLight

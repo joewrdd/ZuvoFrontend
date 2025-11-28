@@ -8,6 +8,8 @@ abstract class IPaymentService {
 
   Future<PaymentStatusResponse> checkPaymentStatus(String transactionId);
 
+  Future<PaymentStatusResponse> verifyPayment(String transactionId);
+
   Future<List<PaymentStatusResponse>> getPaymentHistory();
 
   Future<bool> doesUserOwnAvatar(String avatarId);

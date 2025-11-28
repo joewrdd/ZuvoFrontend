@@ -26,6 +26,7 @@ import '../data/api/repos/bot_repo.dart';
 import '../data/api/repos/notifications_repo.dart';
 import '../data/api/repos/websocket_repo.dart';
 import '../data/services/payment_service.dart';
+import '../data/repositories/post_interaction_repository.dart';
 import '../ui/main/views/auth/controllers/auth_controller.dart';
 
 class GeneralBindings extends Bindings {
@@ -101,6 +102,12 @@ class GeneralBindings extends Bindings {
 
     Get.put<IPaymentService>(
       PaymentService(Get.find<IAvatarRepository>()),
+      permanent: true,
+    );
+
+    // Shared Services
+    Get.put<PostInteractionRepository>(
+      PostInteractionRepository(),
       permanent: true,
     );
 

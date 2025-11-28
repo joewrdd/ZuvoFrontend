@@ -24,7 +24,6 @@ class LiquidPullRefreshController extends GetxController {
     if (isLoadingMore.value) return;
 
     isLoadingMore.value = true;
-    // TODO: Simulate API Call
     await Future.delayed(const Duration(seconds: 5));
     isLoadingMore.value = false;
   }

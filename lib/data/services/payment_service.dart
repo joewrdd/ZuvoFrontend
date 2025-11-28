@@ -36,6 +36,11 @@ class PaymentService implements IPaymentService {
   }
 
   @override
+  Future<PaymentStatusResponse> verifyPayment(String transactionId) async {
+    return await _avatarRepository.verifyPayment(transactionId);
+  }
+
+  @override
   Future<List<PaymentStatusResponse>> getPaymentHistory() async {
     return await _avatarRepository.getMyPayments();
   }

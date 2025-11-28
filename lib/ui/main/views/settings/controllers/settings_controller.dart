@@ -8,6 +8,7 @@ import 'package:zuvo/utils/popups/loaders.dart';
 import 'package:zuvo/utils/logging/logger.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/routes/routes.dart';
+import 'package:zuvo/data/repositories/post_interaction_repository.dart';
 
 //----- User-Specific Controllers to Delete on Logout -----
 import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
@@ -116,6 +117,13 @@ class SettingsController extends GetxController {
     try {
       if (Get.isRegistered<ProfileController>()) {
         Get.find<ProfileController>().clearData();
+      }
+    } catch (_) {}
+
+    //----- Clear PostInteractionRepository Cache -----
+    try {
+      if (Get.isRegistered<PostInteractionRepository>()) {
+        Get.find<PostInteractionRepository>().clearCache();
       }
     } catch (_) {}
 

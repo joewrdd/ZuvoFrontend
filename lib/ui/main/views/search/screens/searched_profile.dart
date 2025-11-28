@@ -120,7 +120,7 @@ class SearchedProfileScreen extends StatelessWidget {
                     return Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(
-                        horizontal: ConstantSizes.sm,
+                        horizontal: ConstantSizes.md,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
