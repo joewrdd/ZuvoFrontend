@@ -1,12 +1,13 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:zuvo/ui/main/views/post/models/post_model.dart';
-import 'package:zuvo/data/api/repos/like_repo.dart';
+import 'package:zuvo/data/services/interfaces/i_like_repository.dart';
 import 'package:zuvo/utils/logging/logger.dart';
 
 class PostInteractionRepository extends GetxService {
   static PostInteractionRepository get instance => Get.find();
 
-  LikeRepository get _likeRepo => Get.find<LikeRepository>();
+  ILikeRepository get _likeRepo => Get.find<ILikeRepository>();
 
   final RxMap<String, PostModel> _postCache = <String, PostModel>{}.obs;
   final RxSet<String> _likedPosts = <String>{}.obs;
@@ -65,7 +66,11 @@ class PostInteractionRepository extends GetxService {
 
     final cachedPost = _postCache[postId];
     if (cachedPost?.isLikedByUser == true) {
-      _likedPosts.add(postId);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!_likedPosts.contains(postId)) {
+          _likedPosts.add(postId);
+        }
+      });
       return true;
     }
 
