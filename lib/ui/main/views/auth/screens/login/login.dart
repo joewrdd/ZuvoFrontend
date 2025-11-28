@@ -33,7 +33,7 @@ class LoginScreen extends StatelessWidget {
         actions: [
           TappableTextButton(
             text: 'Sign  Up',
-            onTap: () => Get.toNamed(CustomRoutes.register),
+            onTap: () => Get.offNamed(CustomRoutes.register),
             fontSize: 14,
             textColor:
                 isDark ? ConstantColors.textWhite : ConstantColors.darkBlack,
@@ -76,8 +76,8 @@ class LoginScreen extends StatelessWidget {
                       right: ConstantSizes.defaultSpace / 2,
                     ),
                     child: CustomAuthFormField(
-                      title: 'Email or Username',
-                      example: 'e.g. "zuvo@gmail.com" or "zuvouser!"',
+                      title: 'Email',
+                      example: 'e.g. "zuvo@gmail.com"',
                       icon: HugeIcons.strokeRoundedUser03,
                       iconColor:
                           isDark

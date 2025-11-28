@@ -325,7 +325,7 @@ class AuthController extends GetxController {
     _isAuthenticated.value = false;
 
     await _clearAuthTokens();
-    _clearFormControllers();
+    clearFormControllers();
 
     Get.offAllNamed(CustomRoutes.login);
   }
@@ -346,8 +346,8 @@ class AuthController extends GetxController {
     await _tokenManager.deleteTokens();
   }
 
-  //----- Clear Form Controllers -----
-  void _clearFormControllers() {
+  //----- Clear Form Controllers (public for logout) -----
+  void clearFormControllers() {
     emailController.clear();
     passwordController.clear();
     confirmPasswordController.clear();

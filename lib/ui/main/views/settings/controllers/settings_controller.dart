@@ -8,7 +8,7 @@ import 'package:zuvo/utils/popups/loaders.dart';
 import 'package:zuvo/utils/logging/logger.dart';
 import 'package:zuvo/utils/helpers/helper.dart';
 import 'package:zuvo/routes/routes.dart';
-import 'package:zuvo/data/repositories/post_interaction_repository.dart';
+import 'package:zuvo/ui/main/views/post/repositories/post_interaction_repository.dart';
 
 //----- User-Specific Controllers to Delete on Logout -----
 import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
@@ -127,9 +127,15 @@ class SettingsController extends GetxController {
       }
     } catch (_) {}
 
-    //----- THEN: Delete All User-Specific Controllers -----
+    //----- Clear AuthController form data (it's permanent, not deleted) -----
+    try {
+      if (Get.isRegistered<AuthController>()) {
+        Get.find<AuthController>().clearFormControllers();
+      }
+    } catch (_) {}
+
+    //----- THEN: Delete All User-Specific Controllers (except AuthController) -----
     final controllers = <Function>[
-      () => Get.delete<AuthController>(force: true),
       () => Get.delete<NavigationController>(force: true),
       () => Get.delete<HomeFeedController>(force: true),
       () => Get.delete<HomePostController>(force: true),

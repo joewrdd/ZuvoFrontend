@@ -4,7 +4,7 @@ import 'package:zuvo/data/services/interfaces/i_post_repository.dart';
 import 'package:zuvo/data/services/interfaces/i_like_repository.dart';
 import 'package:zuvo/data/services/interfaces/i_follow_repository.dart';
 import 'package:zuvo/data/services/interfaces/i_user_repository.dart';
-import 'package:zuvo/data/repositories/post_interaction_repository.dart';
+import 'package:zuvo/ui/main/views/post/repositories/post_interaction_repository.dart';
 import 'package:zuvo/ui/main/views/post/models/post_model.dart';
 import 'package:zuvo/ui/main/views/auth/models/user_model.dart';
 import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';

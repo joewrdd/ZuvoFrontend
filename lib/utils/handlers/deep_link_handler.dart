@@ -37,7 +37,6 @@ class DeepLinkHandler {
         await Future.delayed(const Duration(milliseconds: 500));
 
         // Show user-friendly notification and trigger payment check
-        PaymentCallbackHandler.showPaymentProcessingNotification();
         await PaymentCallbackHandler.manualRefresh();
 
         // Reset processing flag after a delay

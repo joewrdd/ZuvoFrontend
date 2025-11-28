@@ -4,7 +4,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/ui/main/views/comments/comments.dart';
 import 'package:zuvo/ui/main/views/home/screens/widgets/rive_like_button.dart';
 import 'package:zuvo/ui/main/views/post/models/post_model.dart';
-import 'package:zuvo/data/repositories/post_interaction_repository.dart';
+import 'package:zuvo/ui/main/views/post/repositories/post_interaction_repository.dart';
 import 'package:zuvo/utils/constants/colors.dart';
 import 'package:zuvo/utils/constants/sizes.dart';
 import 'package:zuvo/utils/helpers/helper.dart';

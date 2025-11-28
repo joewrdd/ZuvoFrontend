@@ -1,10 +1,7 @@
 import 'dart:developer' as developer;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
-import 'package:zuvo/utils/constants/colors.dart';
 import '../../ui/main/views/avatar/controllers/avatar_shop_controller.dart';
 import '../../ui/main/views/avatar/controllers/avatar_buy_details_controller.dart';
 import '../../data/services/interfaces/i_payment_service.dart';
@@ -51,7 +48,6 @@ class PaymentCallbackHandler {
 
     if (pendingPayment != null && !notificationAlreadyShown) {
       GetStorage().write(_notificationShownKey, true);
-      showPaymentProcessingNotification();
     }
 
     // Immediate check when app resumes (user likely just returned from payment)
@@ -323,21 +319,6 @@ class PaymentCallbackHandler {
     GetStorage().remove(_notificationShownKey);
     _isChecking = false;
     _logDebug('Cleared pending payment data');
-  }
-
-  /// Show notification to user that payment is being processed
-  static void showPaymentProcessingNotification() {
-    Get.snackbar(
-      'Checking Payment...',
-      'Please wait while we verify your purchase',
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: ConstantColors.primary.withValues(alpha: 0.9),
-      colorText: ConstantColors.white,
-      duration: const Duration(seconds: 3),
-      icon: const Icon(LucideIcons.loader, color: ConstantColors.white),
-      margin: const EdgeInsets.all(16),
-    );
-    _logDebug('Showed automatic payment verification notification');
   }
 
   /// Manual refresh - call this if user pulls to refresh after payment

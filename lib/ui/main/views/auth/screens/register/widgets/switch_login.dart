@@ -13,7 +13,7 @@ class SwitchLoginWidget extends StatelessWidget {
     final isDark = HelperFunctions.isDarkMode(context);
     return GestureDetector(
       onTap: () {
-        Get.toNamed(CustomRoutes.login);
+        Get.offNamed(CustomRoutes.login);
       },
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,

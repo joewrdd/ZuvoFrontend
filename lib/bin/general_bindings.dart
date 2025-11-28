@@ -26,7 +26,7 @@ import '../data/api/repos/bot_repo.dart';
 import '../data/api/repos/notifications_repo.dart';
 import '../data/api/repos/websocket_repo.dart';
 import '../data/services/payment_service.dart';
-import '../data/repositories/post_interaction_repository.dart';
+import '../ui/main/views/post/repositories/post_interaction_repository.dart';
 import '../ui/main/views/auth/controllers/auth_controller.dart';
 
 class GeneralBindings extends Bindings {
@@ -111,7 +111,7 @@ class GeneralBindings extends Bindings {
       permanent: true,
     );
 
-    // Controllers
-    Get.lazyPut<AuthController>(() => AuthController(), fenix: true);
+    // Controllers - AuthController
+    Get.put<AuthController>(AuthController(), permanent: true);
   }
 }
