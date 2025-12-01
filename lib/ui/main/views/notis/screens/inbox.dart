@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:micro_loaders/widgets/circle_dots_loader.dart';
 import 'package:micro_loaders/widgets/dual_dot_loader.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:zuvo/common/buttons/tappable_button.dart';
 import 'package:zuvo/common/shapes/circular_image.dart';
 import 'package:zuvo/ui/main/views/auth/controllers/auth_controller.dart';
@@ -218,15 +219,53 @@ class InboxScreen extends StatelessWidget {
                       ),
                     )
                     : InkWell(
+                      highlightColor: Colors.transparent,
+                      splashColor: Colors.transparent,
+                      hoverColor: Colors.transparent,
                       onTap: controller.loadMoreNotifications,
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         child: Center(
-                          child: Text(
-                            'Load more',
-                            style: TextStyle(
-                              color: ConstantColors.primary,
-                              fontWeight: FontWeight.w600,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: ConstantColors.primary.withValues(
+                                alpha: 0.1,
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'Load More',
+                                  style: TextStyle(
+                                    color: ConstantColors.primary,
+                                    fontStyle: FontStyle.italic,
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 300),
+                                  child:
+                                      controller.isLoadingMore
+                                          ? Icon(
+                                            LucideIcons.loaderPinwheel,
+                                            size: 16,
+                                            color: ConstantColors.primary,
+                                          )
+                                          : Icon(
+                                            LucideIcons.loaderPinwheel,
+                                            size: 16,
+                                            color: ConstantColors.primary,
+                                          ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
