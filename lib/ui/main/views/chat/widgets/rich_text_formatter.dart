@@ -23,9 +23,7 @@ class RichTextFormatter extends StatelessWidget {
   TextSpan _buildFormattedText() {
     String cleanedText = _cleanText(text);
     final List<TextSpan> spans = [];
-    final RegExp pattern = RegExp(
-      r'@(\w+)|\*{1,2}([^*]+)\*{1,2}',
-    );
+    final RegExp pattern = RegExp(r'@(\w+)|\*{1,2}([^*]+)\*{1,2}');
 
     int lastIndex = 0;
 
@@ -43,7 +41,6 @@ class RichTextFormatter extends StatelessWidget {
       final String? boldText = match.group(2);
 
       if (username != null) {
-        // Handle @username mentions (tappable, blue)
         spans.add(
           TextSpan(
             text: '@$username',
@@ -55,7 +52,6 @@ class RichTextFormatter extends StatelessWidget {
           ),
         );
       } else if (boldText != null) {
-        // Handle regular bold text (not tappable)
         spans.add(
           TextSpan(
             text: boldText,
@@ -68,16 +64,16 @@ class RichTextFormatter extends StatelessWidget {
     }
 
     if (lastIndex < cleanedText.length) {
-      spans.add(TextSpan(text: cleanedText.substring(lastIndex), style: baseStyle));
+      spans.add(
+        TextSpan(text: cleanedText.substring(lastIndex), style: baseStyle),
+      );
     }
 
     return TextSpan(children: spans);
   }
 
   String _cleanText(String input) {
-    return input
-        .replaceAll('"', '')
-        .replaceAll(RegExp(r'-+'), '');
+    return input.replaceAll('"', '').replaceAll(RegExp(r'-+'), '');
   }
 
   TapGestureRecognizer? _createTapRecognizer(String username) {
