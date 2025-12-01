@@ -21,18 +21,19 @@ class RichTextFormatter extends StatelessWidget {
   }
 
   TextSpan _buildFormattedText() {
+    String cleanedText = _cleanText(text);
     final List<TextSpan> spans = [];
     final RegExp pattern = RegExp(
-      r'\*{1,2}@(\w+)\*{1,2}|\*{1,2}([^*]+)\*{1,2}',
+      r'@(\w+)|\*{1,2}([^*]+)\*{1,2}',
     );
 
     int lastIndex = 0;
 
-    for (final Match match in pattern.allMatches(text)) {
+    for (final Match match in pattern.allMatches(cleanedText)) {
       if (match.start > lastIndex) {
         spans.add(
           TextSpan(
-            text: text.substring(lastIndex, match.start),
+            text: cleanedText.substring(lastIndex, match.start),
             style: baseStyle,
           ),
         );
@@ -59,11 +60,17 @@ class RichTextFormatter extends StatelessWidget {
       lastIndex = match.end;
     }
 
-    if (lastIndex < text.length) {
-      spans.add(TextSpan(text: text.substring(lastIndex), style: baseStyle));
+    if (lastIndex < cleanedText.length) {
+      spans.add(TextSpan(text: cleanedText.substring(lastIndex), style: baseStyle));
     }
 
     return TextSpan(children: spans);
+  }
+
+  String _cleanText(String input) {
+    return input
+        .replaceAll('"', '')
+        .replaceAll(RegExp(r'-+'), '');
   }
 
   TapGestureRecognizer? _createTapRecognizer(String username) {
