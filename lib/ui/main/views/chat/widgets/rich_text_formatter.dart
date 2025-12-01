@@ -43,6 +43,7 @@ class RichTextFormatter extends StatelessWidget {
       final String? boldText = match.group(2);
 
       if (username != null) {
+        // Handle @username mentions (tappable, blue)
         spans.add(
           TextSpan(
             text: '@$username',
@@ -54,7 +55,13 @@ class RichTextFormatter extends StatelessWidget {
           ),
         );
       } else if (boldText != null) {
-        spans.add(TextSpan(text: boldText, style: baseStyle));
+        // Handle regular bold text (not tappable)
+        spans.add(
+          TextSpan(
+            text: boldText,
+            style: baseStyle.copyWith(fontWeight: FontWeight.bold),
+          ),
+        );
       }
 
       lastIndex = match.end;
