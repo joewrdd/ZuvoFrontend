@@ -38,6 +38,12 @@ class CustomTextField extends StatelessWidget {
           top: isDescription ? 30 : 10,
           bottom: 10,
         ),
+        errorStyle: TextStyle(
+          fontFamily: 'SFProDisplay',
+          fontSize: 10,
+          fontWeight: FontWeight.w400,
+          color: Colors.red,
+        ),
         fillColor: ConstantColors.thirdly.withValues(alpha: 0.1),
         filled: true,
         floatingLabelBehavior: FloatingLabelBehavior.never,
