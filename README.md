@@ -22,6 +22,6 @@
 
 
 <div align="center">
-  <p>Made with ❤️ by the Zuvo Team</p>
+  <p>Made with ❤️ by joewrdd</p>
   <p>© 2025 Zuvo. All rights reserved.</p>
 </div>
